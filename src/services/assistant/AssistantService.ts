@@ -173,6 +173,42 @@ Para uma pintura profissional sem desperdício:
     };
   }
 
+  // CASO 5: Elétrica, Fios, Chuveiros, Disjuntores e NBR 5410
+  if (
+    text.includes('fio') || text.includes('cabo') || text.includes('chuveiro') || 
+    text.includes('disjuntor') || text.includes('amperagem') || text.includes('corrente') || 
+    text.includes('nbr 5410') || text.includes('eletric') || text.includes('fiação') || 
+    text.includes('queda de tensao') || text.includes('queda de tensão') || text.includes('bitola')
+  ) {
+    return {
+      answer: `### ⚡ Dimensionamento Elétrico Técnico (Norma ABNT NBR 5410)
+
+O dimensionamento correto de condutores e disjuntores garante segurança contra aquecimentos e desarmes:
+
+1. **Chuveiros Elétricos (Circuito Exclusivo Obrigatório):**
+   - **5.500W em 127V:** Corrente nominal de **43,3A**. Exige cabo de **10,0 mm²** e disjuntor de **50A Curva B**.
+   - **5.500W em 220V:** Corrente de **25,0A**. Exige cabo de **4,0 mm²** e disjuntor de **32A Curva B**.
+   - **6.800W / 7.500W / 7.800W em 220V:** Corrente de **30,9A a 35,5A**. Exigem cabo de **6,0 mm²** (até ~25m) e disjuntor de **40A Curva B**.
+
+2. **Critério da Queda de Tensão ($\Delta V \le 2\% a 4\%$):**
+   - Pela NBR 5410, a queda de tensão acumulada do quadro até a carga terminal não pode ultrapassar 2% a 4%.
+   - Conforme a distância aumenta (acima de 20 metros), a bitola deve ser recalculada para evitar perda de rendimento e aquecimento no eletroduto.
+
+3. **Bitolas Mínimas por Tipo de Circuito:**
+   - **Iluminação:** Mínimo **1,5 mm²** (Disjuntor 10A ou 16A).
+   - **Tomadas Gerais (TUGs 10A):** Mínimo **2,5 mm²** (Disjuntor 16A ou 20A).
+   - **Tomadas Específicas (TUE 20A - Fornos, AirFryer, Micro-ondas):** Mínimo **4,0 mm²** (Disjuntor 25A).
+
+4. **Proteção Obrigatória:**
+   - Dispositivo **DR de 30mA** obrigatório para circuitos de áreas molhadas e externas.`,
+      suggestions: [
+        { label: '⚡ Dimensionador NBR 5410', actionKey: 'dimensionamento-eletrico' },
+        { label: '📋 Tabela de Corrente de Cargas', actionKey: 'dimensionamento-eletrico' },
+        { label: '💰 Preços de Cabos nas Lojas', actionKey: 'comparar_precos', actionParam: 'fio' }
+      ]
+    };
+  }
+
   // CASO 5: Saúde da Obra Atual
   if (currentWork && (text.includes('obra') || text.includes('andamento') || text.includes('status') || text.includes('financeiro'))) {
     const budget = currentWork.budget || 0;

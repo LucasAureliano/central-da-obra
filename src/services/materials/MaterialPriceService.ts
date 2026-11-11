@@ -133,10 +133,79 @@ const CLIENT_FALLBACK_CATALOG: { keywords: string[]; options: { supplier: string
     ]
   },
   {
-    keywords: ['fio', 'cabo', 'cabo flexivel', 'eletrico'],
+    keywords: ['fio 1.5', 'fio 1,5', 'cabo 1.5mm', 'cabo 1,5mm', 'cabo flexivel 1,5mm'],
     options: [
-      { supplier: 'Obramax', price: 179.90, unit: 'rolo 100m', tag: 'Melhor Preço', distance: '5.4 km', name: 'Cabo Flexível 2,5mm² 100m Sil' },
-      { supplier: 'Leroy Merlin', price: 199.90, unit: 'rolo 100m', tag: 'Loja Próxima', distance: '3.1 km', name: 'Cabo Flexível 2,5mm 100m Prysmian' }
+      { supplier: 'Obramax', price: 119.90, unit: 'rolo 100m', tag: 'Melhor Preço', distance: '5.4 km', name: 'Cabo Flexível 1,5mm² 750V 100m Sil' },
+      { supplier: 'Leroy Merlin', price: 139.90, unit: 'rolo 100m', tag: 'Loja Próxima', distance: '3.1 km', name: 'Cabo Flexível 1,5mm² 100m Prysmian Superastic' },
+      { supplier: 'Telhanorte', price: 1.45, unit: 'metro', tag: 'Fracionado', distance: '4.2 km', name: 'Cabo Flexível 1,5mm² por metro Cobrecom' }
+    ]
+  },
+  {
+    keywords: ['fio 2.5', 'fio 2,5', 'cabo 2.5mm', 'cabo 2,5mm', 'cabo flexivel 2,5mm', 'fio', 'cabo', 'cabo flexivel', 'eletrico'],
+    options: [
+      { supplier: 'Obramax', price: 179.90, unit: 'rolo 100m', tag: 'Melhor Preço', distance: '5.4 km', name: 'Cabo Flexível 2,5mm² 750V 100m Sil' },
+      { supplier: 'Leroy Merlin', price: 199.90, unit: 'rolo 100m', tag: 'Loja Próxima', distance: '3.1 km', name: 'Cabo Flexível 2,5mm² 100m Prysmian Superastic' },
+      { supplier: 'Telhanorte', price: 2.19, unit: 'metro', tag: 'Fracionado', distance: '4.2 km', name: 'Cabo Flexível 2,5mm² por metro Cobrecom' }
+    ]
+  },
+  {
+    keywords: ['fio 4mm', 'fio 4,0mm', 'cabo 4mm', 'cabo 4mm²', 'cabo flexivel 4mm'],
+    options: [
+      { supplier: 'Obramax', price: 289.00, unit: 'rolo 100m', tag: 'Melhor Preço', distance: '5.4 km', name: 'Cabo Flexível 4,0mm² 750V 100m Sil' },
+      { supplier: 'Leroy Merlin', price: 319.90, unit: 'rolo 100m', tag: 'Loja Próxima', distance: '3.1 km', name: 'Cabo Flexível 4,0mm² 100m Prysmian' },
+      { supplier: 'Telhanorte', price: 3.49, unit: 'metro', tag: 'Fracionado', distance: '4.2 km', name: 'Cabo Flexível 4mm² por metro Cobrecom' }
+    ]
+  },
+  {
+    keywords: ['fio 6mm', 'fio 6,0mm', 'cabo 6mm', 'cabo 6mm²', 'cabo flexivel 6mm', 'fio chuveiro', 'cabo chuveiro'],
+    options: [
+      { supplier: 'Obramax', price: 429.00, unit: 'rolo 100m', tag: 'Melhor Preço', distance: '5.4 km', name: 'Cabo Flexível 6,0mm² 750V 100m Sil' },
+      { supplier: 'Leroy Merlin', price: 479.90, unit: 'rolo 100m', tag: 'Loja Próxima', distance: '3.1 km', name: 'Cabo Flexível 6,0mm² 100m Prysmian' },
+      { supplier: 'Telhanorte', price: 5.15, unit: 'metro', tag: 'Fracionado', distance: '4.2 km', name: 'Cabo Flexível 6mm² por metro Cobrecom' }
+    ]
+  },
+  {
+    keywords: ['fio 10mm', 'fio 10,0mm', 'cabo 10mm', 'cabo 10mm²', 'cabo flexivel 10mm', 'fio 10'],
+    options: [
+      { supplier: 'Obramax', price: 739.00, unit: 'rolo 100m', tag: 'Melhor Preço', distance: '5.4 km', name: 'Cabo Flexível 10,0mm² 750V 100m Sil' },
+      { supplier: 'Leroy Merlin', price: 799.00, unit: 'rolo 100m', tag: 'Loja Próxima', distance: '3.1 km', name: 'Cabo Flexível 10mm² 100m Prysmian' },
+      { supplier: 'Telhanorte', price: 8.60, unit: 'metro', tag: 'Fracionado', distance: '4.2 km', name: 'Cabo Flexível 10mm² por metro Cobrecom' }
+    ]
+  },
+  {
+    keywords: ['fio 16mm', 'cabo 16mm', 'cabo flexivel 16mm', 'padrao entrada'],
+    options: [
+      { supplier: 'Obramax', price: 13.90, unit: 'metro', tag: 'Melhor Preço', distance: '5.4 km', name: 'Cabo Flexível 16,0mm² por metro Sil' },
+      { supplier: 'Leroy Merlin', price: 15.50, unit: 'metro', tag: 'Loja Próxima', distance: '3.1 km', name: 'Cabo Flexível 16,0mm² por metro Prysmian' }
+    ]
+  },
+  {
+    keywords: ['disjuntor', 'disjuntor din', 'disjuntor monopolar', 'disjuntor bipolar', 'disjuntor 20a', 'disjuntor 32a', 'disjuntor 40a', 'disjuntor 50a'],
+    options: [
+      { supplier: 'Obramax', price: 14.90, unit: 'un', tag: 'Melhor Preço', distance: '5.4 km', name: 'Disjuntor DIN Monopolar Curva C 20A Steck' },
+      { supplier: 'Leroy Merlin', price: 18.90, unit: 'un', tag: 'Loja Próxima', distance: '3.1 km', name: 'Disjuntor DIN Monopolar Curva B/C 32A Schneider' },
+      { supplier: 'Telhanorte', price: 39.90, unit: 'un', tag: 'Bipolar 220V', distance: '4.2 km', name: 'Disjuntor DIN Bipolar Curva C 40A/50A Steck' }
+    ]
+  },
+  {
+    keywords: ['eletroduto', 'conduite', 'corrugado', 'eletroduto corrugado', 'conduite 3/4', 'conduite 1 pol'],
+    options: [
+      { supplier: 'Obramax', price: 54.90, unit: 'rolo 50m', tag: 'Melhor Preço', distance: '5.4 km', name: 'Eletroduto Corrugado Amarelo Leve 3/4" (25mm) 50m Tigre' },
+      { supplier: 'Leroy Merlin', price: 89.90, unit: 'rolo 50m', tag: 'Reforçado Laranja', distance: '3.1 km', name: 'Eletroduto Corrugado Laranja Reforçado 1" (32mm) 50m Tigre' }
+    ]
+  },
+  {
+    keywords: ['dr', 'diferencial residual', 'interruptor dr', 'modulo dr'],
+    options: [
+      { supplier: 'Obramax', price: 89.90, unit: 'un', tag: 'Melhor Preço', distance: '5.4 km', name: 'Interruptor Diferencial Residual (DR) Bipolar 40A 30mA Steck' },
+      { supplier: 'Leroy Merlin', price: 149.90, unit: 'un', tag: 'Tetrapolar', distance: '3.1 km', name: 'Dispositivo DR Tetrapolar 63A 30mA Schneider' }
+    ]
+  },
+  {
+    keywords: ['dps', 'protetor de surto', 'dispositivo de surto', 'protetor raios'],
+    options: [
+      { supplier: 'Obramax', price: 34.90, unit: 'un', tag: 'Melhor Preço', distance: '5.4 km', name: 'Dispositivo DPS Monopolar Classe II 20kA 275V Clamper' },
+      { supplier: 'Leroy Merlin', price: 42.90, unit: 'un', tag: 'Loja Próxima', distance: '3.1 km', name: 'Dispositivo DPS Monopolar Classe II 45kA 275V Steck' }
     ]
   },
   {

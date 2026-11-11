@@ -32,6 +32,7 @@ const TechnicalCentral = lazy(() => import('./components/library/TechnicalCentra
 const InsightsCentral = lazy(() => import('./components/insights/InsightsCentral').then(m => ({ default: m.InsightsCentral })));
 const ProviderWorkDashboard = lazy(() => import('./components/provider/ProviderWorkDashboard').then(m => ({ default: m.ProviderWorkDashboard })));
 const CalculatorsWizard = lazy(() => import('./components/calculators_library/CalculatorsWizard').then(m => ({ default: m.CalculatorsWizard })));
+const WireSizingElectricianCalc = lazy(() => import('./components/calculators_library/WireSizingElectricianCalc').then(m => ({ default: m.WireSizingElectricianCalc })));
 const Reports = lazy(() => import('./components/Reports').then(m => ({ default: m.Reports })));
 
 // Connect Modules
@@ -419,6 +420,18 @@ function App() {
       setActiveTab('calculos');
       return;
     }
+    if (
+      title === 'dimensionamento-eletrico' || 
+      title === 'Dimensionamento Elétrico' || 
+      title === 'Dimensionamento Elétrico (NBR 5410)' || 
+      title === '⚡ Dimensionamento Elétrico NBR 5410' ||
+      title === 'Dimensionador Elétrico & Fios' ||
+      title === 'Dimensionador Elétrico' ||
+      title === 'Dimensionador de Fios & Cargas'
+    ) {
+      setActiveTab('dimensionamento-eletrico');
+      return;
+    }
     if (title === 'Relatórios' || title === 'Relatórios Técnicos PDF' || title === 'Relatórios Executivos PDF') {
       setActiveTab('relatorios');
       return;
@@ -626,6 +639,9 @@ function App() {
       case 'ferramentas': return <CalculatorsWizard key="ferramentas" onNavigate={handleNavigate} initialQuery={activeWizardQuery || undefined} />;
       case 'calculos': return <CalculatorsWizard key="calculos" onNavigate={handleNavigate} initialQuery={activeWizardQuery || undefined} />;
       case 'library': return <CalculatorLibrary key="library" onNavigate={handleNavigate} />;
+      case 'dimensionamento-eletrico':
+      case 'eletrica':
+        return <WireSizingElectricianCalc key="wire-sizing" onBack={() => handleNavigate('inicio')} onNavigate={handleNavigate} />;
       case 'insights': return <InsightsCentral key="insights" onBack={() => handleNavigate('inicio')} onNavigate={handleNavigate} />;
       case 'central-tecnica': return <TechnicalCentral key="central" onNavigate={handleNavigate} initialArticleId={activeArticleId || undefined} />;
       case 'relatorios': return <Reports key="relatorios" />;

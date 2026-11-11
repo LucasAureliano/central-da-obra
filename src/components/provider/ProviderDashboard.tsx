@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { collection, query, onSnapshot, where } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { useAuth } from '../../contexts/AuthContext';
-import { AlertCircle, Activity, Briefcase, FileText, Plus, CalendarDays } from 'lucide-react';
+import { AlertCircle, Activity, Briefcase, FileText, Plus, CalendarDays, Zap } from 'lucide-react';
 import { formatDate } from '../../utils/formatters';
 
 // Basic TiltCard mockup since we can't easily import the exact one from Dashboard without refactoring
@@ -158,6 +158,9 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
 
   const fmt = (val: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
 
+  const userSpecialty = String((profile as any)?.specialty || localStorage.getItem('pendingSpecialty') || '').toLowerCase();
+  const isElectrician = userSpecialty.includes('eletric') || userSpecialty.includes('elétric');
+
   return (
     <div style={{ padding: '24px 20px', paddingBottom: 24 }}>
       <div style={{ marginBottom: 24, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
@@ -170,7 +173,70 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
           </div>
         </div>
       </div>
-  
+
+      {/* DESTAQUE ELETRICISTA NBR 5410 */}
+      {isElectrician && (
+        <div style={{ marginBottom: 28 }}>
+          <div 
+            onClick={() => onNavigate('dimensionamento-eletrico')}
+            style={{ 
+              padding: '20px 22px', 
+              borderRadius: 20, 
+              background: 'linear-gradient(135deg, #1E1B4B 0%, #312E81 50%, #4338CA 100%)',
+              border: '1px solid #6366F1',
+              color: '#FFFFFF',
+              cursor: 'pointer',
+              boxShadow: '0 8px 24px rgba(79, 70, 229, 0.25)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 16,
+              flexWrap: 'wrap'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ 
+                width: 48, height: 48, borderRadius: 14, 
+                background: 'linear-gradient(135deg, #F59E0B, #EAB308)', 
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                boxShadow: '0 4px 12px rgba(245, 158, 11, 0.4)',
+                flexShrink: 0
+              }}>
+                <Zap size={26} color="#FFFFFF" />
+              </div>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                  <span style={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', backgroundColor: 'rgba(245, 158, 11, 0.25)', color: '#FDE68A', padding: '2px 8px', borderRadius: 999 }}>
+                    ⚡ Especial Eletricista NBR 5410
+                  </span>
+                </div>
+                <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800, color: '#FFFFFF' }}>
+                  Dimensionamento de Fios & Tabela de Cargas
+                </h3>
+                <p style={{ margin: '4px 0 0 0', fontSize: 12, color: '#C7D2FE' }}>
+                  Cálculo de bitola por metragem, queda de tensão, disjuntores DIN e cotação de cabos
+                </p>
+              </div>
+            </div>
+            <button 
+              style={{
+                padding: '9px 16px',
+                borderRadius: 10,
+                background: '#F59E0B',
+                color: '#1E1B4B',
+                fontWeight: 800,
+                fontSize: 12,
+                border: 'none',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap'
+              }}
+            >
+              Calcular Fiação →
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* INSIGHTS */}
       {insights.length > 0 && (
         <>
@@ -337,16 +403,30 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
 
       {/* CENTRAL DE CÁLCULOS */}
       <h2 style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-main)', marginBottom: 16 }}>Central de Cálculos</h2>
-      <div style={{ marginBottom: 32 }} onClick={() => onNavigate('calculos')}>
-        <TiltCard style={{ padding: 20, borderRadius: 16, background: 'linear-gradient(135deg, var(--color-primary), #60A5FA)', color: '#FFF', display: 'flex', alignItems: 'center', gap: 16 }}>
-          <div style={{ width: 48, height: 48, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Activity size={24} color="#FFF" />
-          </div>
-          <div>
-            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>Assistentes Pro</h3>
-            <p style={{ margin: '4px 0 0 0', fontSize: 13, opacity: 0.9 }}>Calculadoras de materiais e serviços</p>
-          </div>
-        </TiltCard>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16, marginBottom: 32 }}>
+        <div onClick={() => onNavigate('calculos')}>
+          <TiltCard style={{ padding: 20, borderRadius: 16, background: 'linear-gradient(135deg, var(--color-primary), #60A5FA)', color: '#FFF', display: 'flex', alignItems: 'center', gap: 16 }}>
+            <div style={{ width: 48, height: 48, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Activity size={24} color="#FFF" />
+            </div>
+            <div>
+              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>Assistentes Pro</h3>
+              <p style={{ margin: '4px 0 0 0', fontSize: 13, opacity: 0.9 }}>Calculadoras de materiais e serviços</p>
+            </div>
+          </TiltCard>
+        </div>
+
+        <div onClick={() => onNavigate('dimensionamento-eletrico')}>
+          <TiltCard style={{ padding: 20, borderRadius: 16, background: 'linear-gradient(135deg, #1E1B4B, #4F46E5)', color: '#FFF', display: 'flex', alignItems: 'center', gap: 16 }}>
+            <div style={{ width: 48, height: 48, borderRadius: 12, backgroundColor: 'rgba(245, 158, 11, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Zap size={24} color="#FDE68A" />
+            </div>
+            <div>
+              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800 }}>Dimensionador Elétrico</h3>
+              <p style={{ margin: '4px 0 0 0', fontSize: 13, opacity: 0.9 }}>Fios, chuveiros, cargas & NBR 5410</p>
+            </div>
+          </TiltCard>
+        </div>
       </div>
 
       {/* DICAS */}

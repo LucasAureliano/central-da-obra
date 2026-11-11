@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { 
   Sparkles, ArrowRight, MessageSquare, Calculator, ShoppingCart, 
   Trash2, Copy, Check, FileText, Camera as CameraIcon, X as XIcon, 
-  Building2, Store, Plus, CheckCircle2, AlertCircle, ExternalLink, Crown 
+  Building2, Store, Plus, CheckCircle2, AlertCircle, ExternalLink, Crown, Zap 
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { takePicture } from '../../utils/nativeCamera';
@@ -103,13 +103,20 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
           : `Sou seu copiloto de obras e economia! Posso transcrever notas fiscais de compras, calcular materiais e encontrar os menores preços nas lojas mais próximas.`;
       };
 
+      const spec = String((profile as any)?.specialty || localStorage.getItem('pendingSpecialty') || '').toLowerCase();
+      const isElectrician = spec.includes('eletric') || spec.includes('elétric');
+
       setMessages([{
         role: 'assistant',
         text: `Olá! Sou a **CentralObra AI 2.0**. ${getRoleGreeting()}\n\nComo posso ajudar você agora?`,
         suggestions: [
+          ...(isElectrician ? [
+            { label: '⚡ Dimensionamento Elétrico NBR 5410', action: () => onNavigate('dimensionamento-eletrico'), icon: <Zap size={16} /> }
+          ] : []),
           { label: '📷 Transcrever Nota / Orçamento', action: () => handleCameraUpload('Transcreva esta nota fiscal e extraia os itens com valores para minha obra.'), icon: <FileText size={16} /> },
           { label: '📐 Calculadoras de Materiais', action: () => onNavigate('calculos'), icon: <Calculator size={16} /> },
-          { label: '💰 Comparar Preços nas Lojas', action: () => handleSend('Quais são os preços de cimento, areia e brita nas lojas mais próximas?'), icon: <Store size={16} /> }
+          { label: '⚡ Fios, Chuveiros & Cargas', action: () => onNavigate('dimensionamento-eletrico'), icon: <Zap size={16} /> },
+          { label: '💰 Comparar Preços nas Lojas', action: () => handleSend('Quais são os preços de cimento, areia e cabos nas lojas mais próximas?'), icon: <Store size={16} /> }
         ]
       }]);
     }
@@ -257,6 +264,7 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
       case 'criar_obra': return <Building2 size={16} />;
       case 'comparar_precos': return <Store size={16} />;
       case 'calculos': return <Calculator size={16} />;
+      case 'dimensionamento-eletrico': return <Zap size={16} />;
       case 'compras': return <ShoppingCart size={16} />;
       default: return <Sparkles size={16} />;
     }

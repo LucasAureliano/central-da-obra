@@ -46,6 +46,7 @@ import {
   HelpCircle,
   Crown,
   MapPin,
+  Zap,
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 
@@ -311,6 +312,7 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
           items: [
             { icon: <Sparkles size={20} />, label: 'Assistente Inteligente', color: '#10B981', action: () => onMenuSelect('Assistente') },
             { icon: <Calculator size={20} />, label: 'Central de Cálculos', color: '#3B82F6', action: () => onMenuSelect('Calculadoras') },
+            { icon: <Zap size={20} />, label: 'Dimensionador Elétrico & Fios', color: '#F59E0B', action: () => onMenuSelect('dimensionamento-eletrico') },
             { icon: <BookOpen size={20} />, label: 'Biblioteca Técnica', color: '#8B5CF6', action: () => onMenuSelect('Biblioteca & Normas') },
             { icon: <Palette size={20} />, label: 'Tendências', color: '#D946EF', action: () => onMenuSelect('Tendências') },
           ]
@@ -338,11 +340,17 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
     }
 
     if (activeRole === 'service') {
+      const serviceSpecialty = String((profile as any)?.specialty || localStorage.getItem('pendingSpecialty') || '').toLowerCase();
+      const isElectrician = serviceSpecialty.includes('eletric') || serviceSpecialty.includes('elétric');
+
       return [
         {
           title: 'Gestão & Negócios',
           items: [
             { icon: <Briefcase size={20} />, label: 'Minha Empresa', color: '#F59E0B', action: () => onMenuSelect('inicio') },
+            ...(isElectrician ? [
+              { icon: <Zap size={20} />, label: '⚡ Dimensionamento Elétrico NBR 5410', color: '#F59E0B', action: () => onMenuSelect('dimensionamento-eletrico') }
+            ] : []),
             { icon: <Plus size={20} />, label: 'Nova Obra', color: '#8B5CF6', action: () => onMenuSelect('Controle de Projetos') },
             { icon: <FileText size={20} />, label: 'Notas da Obra', color: '#EC4899', action: () => onMenuSelect('notas') },
             { icon: <CalendarDays size={20} />, label: 'Agenda', color: '#3B82F6', action: () => onMenuSelect('Agenda') },
@@ -350,6 +358,9 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
             { icon: <Receipt size={20} />, label: 'Recebimentos', color: '#10B981', action: () => onMenuSelect('Recebimentos') },
             { icon: <Users size={20} />, label: 'Meus Clientes', color: '#8B5CF6', action: () => onMenuSelect('Clientes') },
             { icon: <Calculator size={20} />, label: 'Central de Cálculos', color: '#3B82F6', action: () => onMenuSelect('Calculadoras') },
+            ...(!isElectrician ? [
+              { icon: <Zap size={20} />, label: 'Dimensionador Elétrico & Fios', color: '#F59E0B', action: () => onMenuSelect('dimensionamento-eletrico') }
+            ] : []),
             { icon: <Sparkles size={20} />, label: 'Dicas', color: '#10B981', action: () => onMenuSelect('Dicas') },
           ]
         },
@@ -406,6 +417,7 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
           title: 'Ferramentas',
           items: [
             { icon: <Calculator size={20} />, label: 'Calculadoras Técnicas', color: '#3B82F6', action: () => onMenuSelect('Calculadoras') },
+            { icon: <Zap size={20} />, label: 'Dimensionamento Elétrico (NBR 5410)', color: '#F59E0B', action: () => onMenuSelect('dimensionamento-eletrico') },
             { icon: <FileText size={20} />, label: 'Relatórios Técnicos PDF', color: '#F43F5E', action: () => onMenuSelect('Relatórios') },
           ]
         },

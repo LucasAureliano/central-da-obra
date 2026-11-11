@@ -16,8 +16,9 @@ import { DrywallCalc } from './DrywallCalc';
 import { PlasterCalc } from './PlasterCalc';
 import { LightingCalc } from './LightingCalc';
 import { BlondelCalc } from './BlondelCalc';
+import { WireSizingElectricianCalc } from './WireSizingElectricianCalc';
 
-type CalcId = 'masonry' | 'concrete-mix' | 'isolated-footing' | 'floor' | 'paint' | 'texture' | 'roofing' | 'waterproofing' | 'electrical' | 'plumbing' | 'drywall' | 'plaster' | 'lighting' | 'blondel' | null;
+type CalcId = 'masonry' | 'concrete-mix' | 'isolated-footing' | 'floor' | 'paint' | 'texture' | 'roofing' | 'waterproofing' | 'electrical' | 'wire-sizing' | 'plumbing' | 'drywall' | 'plaster' | 'lighting' | 'blondel' | null;
 
 interface CalculatorsWizardProps {
   onNavigate: (tab: string, param?: string) => void;
@@ -41,6 +42,7 @@ export function CalculatorsWizard({ onNavigate, initialQuery }: CalculatorsWizar
     { id: 'drywall', title: 'Drywall', desc: 'Chapas e perfis', icon: <Layers size={24} color="#64748B" />, cat: 'Gesso' },
     { id: 'plaster', title: 'Gesso', desc: 'Plaquinhas e sanca', icon: <Sparkles size={24} color="#94A3B8" />, cat: 'Gesso' },
     { id: 'waterproofing', title: 'Impermeabilização', desc: 'Áreas molhadas', icon: <Umbrella size={24} color="#06B6D4" />, cat: 'Impermeabilização' },
+    { id: 'wire-sizing', title: 'Dimensionamento de Fios & Cargas', desc: 'NBR 5410, Metragem, Queda de Tensão & Chuveiros', icon: <Zap size={24} color="#F59E0B" />, cat: 'Instalações' },
     { id: 'electrical', title: 'Elétrica', desc: 'Fios e conduítes', icon: <Zap size={24} color="#F59E0B" />, cat: 'Instalações' },
     { id: 'plumbing', title: 'Hidráulica', desc: 'Água e esgoto', icon: <Droplets size={24} color="#0EA5E9" />, cat: 'Instalações' },
     { id: 'texture', title: 'Textura e Grafiato', desc: 'Acabamentos', icon: <Brush size={24} color="#F43F5E" />, cat: 'Acabamentos' },
@@ -48,7 +50,7 @@ export function CalculatorsWizard({ onNavigate, initialQuery }: CalculatorsWizar
     { id: 'blondel', title: 'Escada (Blondel)', desc: 'Degraus e pisada', icon: <Ruler size={24} color="#8B5CF6" />, cat: 'Arquitetura' }
   ] as const;
 
-  const complexIds = ['concrete-mix', 'isolated-footing', 'electrical', 'plumbing', 'blondel'];
+  const complexIds = ['concrete-mix', 'isolated-footing', 'blondel'];
   const allowedDb = profile?.role === 'owner' 
     ? db.filter(c => !complexIds.includes(c.id))
     : db;
@@ -61,6 +63,7 @@ export function CalculatorsWizard({ onNavigate, initialQuery }: CalculatorsWizar
   if (activeCalc === 'texture') return <TextureCalc onBack={() => setActiveCalc(null)} />;
   if (activeCalc === 'roofing') return <RoofingCalc onBack={() => setActiveCalc(null)} onNavigate={onNavigate} />;
   if (activeCalc === 'waterproofing') return <WaterproofingCalc onBack={() => setActiveCalc(null)} />;
+  if (activeCalc === 'wire-sizing') return <WireSizingElectricianCalc onBack={() => setActiveCalc(null)} onNavigate={onNavigate} />;
   if (activeCalc === 'electrical') return <ElectricalCalc onBack={() => setActiveCalc(null)} />;
   if (activeCalc === 'plumbing') return <PlumbingCalc onBack={() => setActiveCalc(null)} />;
   if (activeCalc === 'drywall') return <DrywallCalc onBack={() => setActiveCalc(null)} />;

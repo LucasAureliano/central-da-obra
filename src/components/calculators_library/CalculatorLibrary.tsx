@@ -26,6 +26,7 @@ import { PlasteringCalc } from './PlasteringCalc';
 import { CountertopCalc } from './CountertopCalc';
 import { WaterTankCalc } from './WaterTankCalc';
 import { SolarPowerCalc } from './SolarPowerCalc';
+import { WireSizingElectricianCalc } from './WireSizingElectricianCalc';
 // import { ProjectWizard } from '../interiordesign/ProjectWizard';
 
 export type CalcId = 
@@ -35,8 +36,8 @@ export type CalcId =
   | 'floor' | 'paint' | 'texture' | 'baseboard' | 'wallpaper' | 'countertop'
   // Cobertura & Impermeabilização
   | 'roofing' | 'waterproofing'
-  // Instalações (Elétrica, Hidráulica, Clima, Solar)
-  | 'electrical' | 'plumbing' | 'air-conditioning' | 'water-tank' | 'solar-power'
+  // Instalações (Elétrica, Hidráulica, Clima, Solar, Dimensionamento Fios NBR 5410)
+  | 'electrical' | 'wire-sizing' | 'plumbing' | 'air-conditioning' | 'water-tank' | 'solar-power'
   // Gesso
   | 'drywall' | 'plaster' | 'plastering'
   // Arquitetura & Interiores
@@ -72,6 +73,7 @@ export function CalculatorLibrary({ onNavigate }: CalculatorLibraryProps) {
     { id: 'waterproofing', title: 'Impermeabilização', desc: 'Lajes e Áreas Molhadas', icon: <Umbrella size={24} color="#06B6D4" />, cat: 'Cobertura & Impermeabilização' },
 
     // Instalações
+    { id: 'wire-sizing', title: 'Dimensionamento de Fios & Cargas', desc: 'NBR 5410, Metragem, Queda de Tensão & Chuveiros', icon: <Zap size={24} color="#F59E0B" />, cat: 'Instalações' },
     { id: 'electrical', title: 'Elétrica Básica', desc: 'Pontos, Eletrodutos e Cabos', icon: <Zap size={24} color="#F59E0B" />, cat: 'Instalações' },
     { id: 'plumbing', title: 'Hidrossanitário', desc: 'Água Fria, Quente e Esgoto', icon: <Droplets size={24} color="#0EA5E9" />, cat: 'Instalações' },
     { id: 'air-conditioning', title: 'Ar Condicionado (BTUs)', desc: 'Dimensionamento térmico', icon: <Wind size={24} color="#3B82F6" />, cat: 'Instalações' },
@@ -100,6 +102,7 @@ export function CalculatorLibrary({ onNavigate }: CalculatorLibraryProps) {
   if (activeCalc === 'texture') return <TextureCalc onBack={() => setActiveCalc(null)} />;
   if (activeCalc === 'roofing') return <RoofingCalc onBack={() => setActiveCalc(null)} onNavigate={onNavigate} />;
   if (activeCalc === 'waterproofing') return <WaterproofingCalc onBack={() => setActiveCalc(null)} />;
+  if (activeCalc === 'wire-sizing') return <WireSizingElectricianCalc onBack={() => setActiveCalc(null)} onNavigate={onNavigate} />;
   if (activeCalc === 'electrical') return <ElectricalCalc onBack={() => setActiveCalc(null)} />;
   if (activeCalc === 'plumbing') return <PlumbingCalc onBack={() => setActiveCalc(null)} />;
   if (activeCalc === 'drywall') return <DrywallCalc onBack={() => setActiveCalc(null)} />;
