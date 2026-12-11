@@ -51,16 +51,16 @@ function CRMBusinessWidget({ onNavigate }: { onNavigate: (tab: string) => void }
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.1 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24, border: '1px solid rgba(59, 130, 246, 0.2)' }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
         <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
-          <Users size={18} color="#3B82F6" style={{ flexShrink: 0 }} />
+          <Users size={18} color="#608BB8" style={{ flexShrink: 0 }} />
           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>Funil de Negócios (CRM)</span>
         </h3>
         <button
           onClick={() => onNavigate('crm')}
-          style={{ background: 'none', border: 'none', color: '#3B82F6', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Ver Todos <ChevronRight size={14} />
         </button>
@@ -123,37 +123,36 @@ function MeasurementWidget({ onNavigate }: { onNavigate: (tab: string) => void }
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.15 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
         <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-          <Ruler size={18} color="#8B5CF6" />
+          <Ruler size={18} color="var(--color-primary)" />
           Boletim de Medição
         </h3>
         <button
           onClick={() => onNavigate('medicao')}
-          style={{ background: 'none', border: 'none', color: '#8B5CF6', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
         >
           Nova Medição <ChevronRight size={14} />
         </button>
       </div>
 
-      <p style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 12, lineHeight: 1.4 }}>
+      <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginBottom: 12, lineHeight: 1.45 }}>
         Registre o quanto você já executou de cada serviço para solicitar a parcela de pagamento do cliente.
       </p>
 
-      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <Percent size={18} color="#10B981" />
-          <div>
-            <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Reboco - Sala</span>
-            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Status atual: 50%</span>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+          <Percent size={18} color="var(--color-success)" style={{ flexShrink: 0 }} />
+          <div style={{ minWidth: 0 }}>
+            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Reboco - Sala</span>
+            <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Status atual: 50%</span>
           </div>
         </div>
         <button
           onClick={() => onNavigate('medicao')}
-          className="btn-primary"
-          style={{ padding: '6px 12px', borderRadius: 10, fontSize: 12, backgroundColor: '#8B5CF6', color: '#FFF', border: 'none', cursor: 'pointer' }}
+          className="btn-subtle"
         >
           Atualizar
         </button>
@@ -172,11 +171,11 @@ function PortfolioWidget({ onNavigate }: { onNavigate: (tab: string) => void }) 
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.2 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
         <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-          <Camera size={18} color="#EC4899" />
+          <Camera size={18} color="var(--color-primary)" />
           Portfólio & Vendas
         </h3>
       </div>
@@ -185,28 +184,28 @@ function PortfolioWidget({ onNavigate }: { onNavigate: (tab: string) => void }) 
         <button
           className="metric-tile"
           onClick={() => onNavigate('portfolio')}
-          style={{ padding: 14, borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, cursor: 'pointer' }}
+          style={{ padding: 14, borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, cursor: 'pointer' }}
         >
-          <div style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: 'rgba(236, 72, 153, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Camera size={14} color="#EC4899" />
+          <div style={{ width: 30, height: 30, borderRadius: 8, backgroundColor: 'rgba(96, 139, 184, 0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Camera size={15} color="#608BB8" />
           </div>
           <div style={{ textAlign: 'left' }}>
-            <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Galeria</span>
-            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Obras entregues</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Galeria</span>
+            <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Obras entregues</span>
           </div>
         </button>
 
         <button
           className="metric-tile"
           onClick={() => onNavigate('novo-orcamento')}
-          style={{ padding: 14, borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, cursor: 'pointer' }}
+          style={{ padding: 14, borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, cursor: 'pointer' }}
         >
-          <div style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: 'rgba(245, 158, 11, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <FileOutput size={14} color="#F59E0B" />
+          <div style={{ width: 30, height: 30, borderRadius: 8, backgroundColor: 'var(--color-primary-alpha)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <FileOutput size={15} color="var(--color-primary)" />
           </div>
           <div style={{ textAlign: 'left' }}>
-            <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Proposta PDF</span>
-            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Gerar orçamento</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Proposta PDF</span>
+            <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Gerar orçamento</span>
           </div>
         </button>
       </div>
@@ -263,9 +262,9 @@ export function ProfessionalDashboard({ onNavigate }: { onNavigate: (tab: string
             className="glass-panel"
             style={{
               padding: '18px 20px',
-              borderRadius: 20,
+              borderRadius: 18,
               cursor: 'pointer',
-              borderColor: 'rgba(245, 158, 11, 0.35)',
+              borderColor: 'var(--border-glow)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -276,16 +275,16 @@ export function ProfessionalDashboard({ onNavigate }: { onNavigate: (tab: string
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0, flex: '1 1 220px' }}>
               <div style={{
                 width: 44, height: 44, borderRadius: 12,
-                background: 'rgba(245, 158, 11, 0.16)',
-                border: '1px solid rgba(245, 158, 11, 0.3)',
-                color: '#F59E0B',
+                background: 'var(--color-primary-alpha)',
+                border: '1px solid var(--border-glow)',
+                color: 'var(--color-primary)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 flexShrink: 0,
               }}>
-                <Zap size={22} />
+                <Zap size={20} />
               </div>
               <div style={{ minWidth: 0 }}>
-                <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: 'var(--text-main)' }}>
+                <h3 style={{ margin: 0, fontSize: 15.5, fontWeight: 700, color: 'var(--text-main)' }}>
                   Dimensionamento Elétrico NBR 5410
                 </h3>
                 <p style={{ margin: '3px 0 0 0', fontSize: 12.5, color: 'var(--text-muted)' }}>
@@ -293,15 +292,7 @@ export function ProfessionalDashboard({ onNavigate }: { onNavigate: (tab: string
                 </p>
               </div>
             </div>
-            <span style={{
-              padding: '8px 14px',
-              borderRadius: 10,
-              backgroundColor: 'var(--color-primary)',
-              color: '#FFF',
-              fontSize: 12.5,
-              fontWeight: 700,
-              whiteSpace: 'nowrap',
-            }}>
+            <span className="btn-primary" style={{ height: 36, padding: '0 14px', borderRadius: 10, fontSize: 12.5 }}>
               Calcular fios
             </span>
           </motion.div>

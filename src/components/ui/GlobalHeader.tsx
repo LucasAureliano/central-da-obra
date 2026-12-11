@@ -56,11 +56,11 @@ export function GlobalHeader({
           <motion.button 
             className="btn-icon" 
             style={{ 
-              width: 42, 
-              height: 42, 
-              borderRadius: 21,
-              backgroundColor: 'var(--bg-card-glass-hover)',
-              border: '1px solid var(--border-subtle)',
+              width: 40, 
+              height: 40, 
+              borderRadius: 12,
+              background: 'var(--surface-tile-bg)',
+              border: '1px solid var(--surface-tile-border)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -69,7 +69,7 @@ export function GlobalHeader({
               overflow: 'hidden'
             }} 
             onClick={toggleTheme}
-            whileHover={{ scale: 1.08, backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-strong)' }}
+            whileHover={{ scale: 1.05, borderColor: 'var(--border-strong)' }}
             whileTap={{ scale: 0.92, rotate: 180 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             aria-label="Alternar tema"
@@ -80,10 +80,10 @@ export function GlobalHeader({
                 initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
                 animate={{ opacity: 1, rotate: 0, scale: 1 }}
                 exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.2 }}
                 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
-                {theme === 'dark' ? <Sun size={19} color="#F59E0B" /> : <Moon size={19} color="#6366F1" />}
+                {theme === 'dark' ? <Sun size={18} color="#D99B38" /> : <Moon size={18} color="var(--text-main)" />}
               </motion.div>
             </AnimatePresence>
           </motion.button>
@@ -92,60 +92,60 @@ export function GlobalHeader({
           <motion.button 
             className="btn-icon" 
             style={{ 
-              width: 42, 
-              height: 42, 
-              borderRadius: 21, 
+              width: 40, 
+              height: 40, 
+              borderRadius: 12, 
               position: 'relative',
-              backgroundColor: 'var(--bg-card-glass-hover)',
-              border: '1px solid var(--border-subtle)',
+              background: 'var(--surface-tile-bg)',
+              border: '1px solid var(--surface-tile-border)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: 'var(--text-main)'
             }}
             onClick={() => setIsNotificationsOpen(true)}
-            whileHover={{ scale: 1.08, backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-strong)' }}
+            whileHover={{ scale: 1.05, borderColor: 'var(--border-strong)' }}
             whileTap={{ scale: 0.92 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             aria-label="Notificações"
           >
-            <Bell size={19} />
+            <Bell size={18} />
             {!isGuest && (
-              <span style={{ position: 'absolute', top: 9, right: 9, width: 8, height: 8, borderRadius: 4, backgroundColor: 'var(--color-primary)', display: 'flex' }}>
+              <span style={{ position: 'absolute', top: 8, right: 8, width: 7, height: 7, borderRadius: 4, backgroundColor: 'var(--color-primary)', display: 'flex' }}>
                 <span 
                   style={{ 
                     position: 'absolute', 
                     inset: -2, 
                     borderRadius: 999, 
                     backgroundColor: 'var(--color-primary)', 
-                    opacity: 0.75, 
-                    animation: 'ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite' 
+                    opacity: 0.65, 
+                    animation: 'ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite' 
                   }} 
                 />
               </span>
             )}
           </motion.button>
 
-          {/* User Profile Avatar with Spring and Ring Glow */}
+          {/* User Profile Avatar */}
           <motion.button 
-            whileHover={{ scale: 1.08, boxShadow: '0 0 16px var(--color-primary-glow)' }}
-            whileTap={{ scale: 0.92 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.94 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             style={{ 
               width: 40, 
               height: 40, 
-              borderRadius: 20, 
-              backgroundColor: user ? 'var(--color-primary)' : 'var(--bg-elevated)',
-              color: user ? '#FFFFFF' : 'var(--text-muted)',
+              borderRadius: 12, 
+              background: 'linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface-solid) 100%)',
+              color: 'var(--text-main)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontWeight: 700,
-              fontSize: 15,
-              border: '2px solid var(--border-subtle)',
+              fontSize: 14,
+              border: user ? '1.5px solid var(--color-primary)' : '1px solid var(--border-strong)',
               cursor: 'pointer',
               padding: 0,
-              boxShadow: user ? '0 2px 10px rgba(255, 107, 0, 0.25)' : 'none'
+              boxShadow: 'inset 0 1px 0 var(--surface-card-highlight)'
             }}
             onClick={onOpenMenu}
             aria-label="Abrir menu do perfil"

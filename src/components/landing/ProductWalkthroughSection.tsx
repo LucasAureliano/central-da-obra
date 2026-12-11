@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ClipboardList, Calculator, FileText, Users, ArrowRight, CheckCircle2 } from 'lucide-react';
 
-export interface WalkthroughModule {
+interface WalkthroughModule {
   id: string;
   tabLabel: string;
   title: string;
@@ -11,6 +11,9 @@ export interface WalkthroughModule {
   ctaLabel: string;
   ctaHref?: string;
   icon: React.ComponentType<{ size?: number; color?: string }>;
+  mockupTitle: string;
+  mockupTag: string;
+  mockupRows: { label: string; value: string; highlight?: boolean }[];
 }
 
 const MODULES: WalkthroughModule[] = [
@@ -27,6 +30,13 @@ const MODULES: WalkthroughModule[] = [
     ],
     ctaLabel: 'Começar minha obra',
     icon: ClipboardList,
+    mockupTitle: 'Lançamentos Recentes • Obra Principal',
+    mockupTag: 'Saldo dentro da meta',
+    mockupRows: [
+      { label: 'Cimento CP-II (45 sacos)', value: 'R$ 1.575,00' },
+      { label: 'Mão de obra — Reboco térreo', value: 'R$ 4.800,00' },
+      { label: 'Saldo disponível no orçamento', value: 'R$ 77.600,00', highlight: true },
+    ],
   },
   {
     id: 'calculadoras',
@@ -42,6 +52,13 @@ const MODULES: WalkthroughModule[] = [
     ctaLabel: 'Abrir calculadoras grátis',
     ctaHref: '/calculadoras',
     icon: Calculator,
+    mockupTitle: 'Exemplo: Alvenaria & Revestimento (24 m²)',
+    mockupTag: 'Margem +10%',
+    mockupRows: [
+      { label: 'Blocos cerâmicos 14×19×29', value: '660 un' },
+      { label: 'Argamassa de assentamento', value: '8 sacos' },
+      { label: 'Estimativa média de materiais', value: 'R$ 2.140,00', highlight: true },
+    ],
   },
   {
     id: 'orcamentos',
@@ -56,10 +73,17 @@ const MODULES: WalkthroughModule[] = [
     ],
     ctaLabel: 'Criar meu orçamento',
     icon: FileText,
+    mockupTitle: 'Proposta Comercial • Cliente Aprovado',
+    mockupTag: 'PDF + Logomarca',
+    mockupRows: [
+      { label: 'Instalação elétrica e quadro', value: 'R$ 3.900,00' },
+      { label: 'Troca de disjuntores e aterramento', value: 'R$ 1.450,00' },
+      { label: 'Valor total da proposta', value: 'R$ 5.350,00', highlight: true },
+    ],
   },
   {
     id: 'connect',
-    tabLabel: 'Connect',
+    tabLabel: 'CentralObra Connect',
     title: 'Encontre profissionais ou divulgue seu trabalho',
     summary:
       'Perfil público com portfólio, especialidades e avaliações reais de obras entregues para gerar novos contratos.',
@@ -70,6 +94,13 @@ const MODULES: WalkthroughModule[] = [
     ],
     ctaLabel: 'Criar perfil no Connect',
     icon: Users,
+    mockupTitle: 'Perfil Público • Destaque Regional',
+    mockupTag: 'Verificado',
+    mockupRows: [
+      { label: 'Especialidade principal', value: 'Elétrica & Automação' },
+      { label: 'Avaliações de clientes reais', value: '4,9 / 5,0' },
+      { label: 'Orçamentos solicitados (mês)', value: '18 contatos', highlight: true },
+    ],
   },
 ];
 
@@ -86,174 +117,211 @@ export function ProductWalkthroughSection({
 }: ProductWalkthroughSectionProps) {
   const current = MODULES.find((m) => m.id === activeTab) || MODULES[0];
 
-  const handleSpotlightMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
-
   return (
-    <section className="landing-section" id="o-que-faz">
+    <section className="landing-section landing-section--tinted" id="o-que-faz">
       <div className="landing-container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-        >
+        <div className="section-header-left">
+          <div className="lp-eyebrow">
+            <span className="lp-eyebrow-line" />
+            <span>O que a plataforma resolve</span>
+          </div>
           <h2 className="landing-section-title">
-            O que o aplicativo <span className="text-gradient">faz na prática</span>
+            Ferramentas conectadas do planejamento à entrega
           </h2>
           <p className="landing-section-subtitle">
-            Selecione uma função abaixo para ver como a CentralObra funciona no dia a dia.
+            Selecione um módulo abaixo para ver como a CentralObra organiza cada etapa na prática.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="walkthrough-grid">
-          {/* Left: Interactive Selector List */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {MODULES.map((mod) => {
-              const active = mod.id === current.id;
-              return (
-                <button
-                  key={mod.id}
-                  type="button"
-                  onClick={() => onTabChange(mod.id)}
-                  style={{
-                    position: 'relative',
-                    textAlign: 'left',
-                    padding: '16px 18px',
-                    borderRadius: 18,
-                    border: active ? '1px solid rgba(255, 107, 0, 0.45)' : '1px solid var(--surface-card-border)',
-                    background: 'transparent',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 14,
-                    color: 'var(--text-main)',
-                    overflow: 'hidden',
-                  }}
-                >
-                  {active && (
-                    <motion.div
-                      layoutId="walkthrough-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        background: 'var(--surface-card-bg)',
-                        boxShadow: 'inset 0 1px 0 var(--surface-card-highlight), var(--shadow-card)',
-                        borderRadius: 18,
-                        zIndex: 0,
-                      }}
-                    />
-                  )}
-                  <div
-                    style={{
-                      position: 'relative',
-                      zIndex: 1,
-                      width: 40,
-                      height: 40,
-                      borderRadius: 12,
-                      background: active ? 'rgba(255, 107, 0, 0.16)' : 'var(--surface-tile-bg)',
-                      color: active ? '#FF6B00' : 'var(--text-muted)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <mod.icon size={20} />
-                  </div>
-                  <div style={{ position: 'relative', zIndex: 1, minWidth: 0, flex: 1 }}>
-                    <div style={{ fontSize: 15.5, fontWeight: 700, color: 'var(--text-main)' }}>
-                      {mod.tabLabel}
-                    </div>
-                    <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 2 }}>
-                      {mod.steps[0]}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right: Animated Detail Card */}
-          <div className="lp-card" onMouseMove={handleSpotlightMove} style={{ justifyContent: 'space-between' }}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={current.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 18 }}
+        {/* Horizontal Segmented Tab Bar */}
+        <div
+          className="hide-scrollbar"
+          style={{
+            display: 'flex',
+            gap: 8,
+            marginBottom: 28,
+            paddingBottom: 12,
+            borderBottom: '1px solid var(--border-subtle)',
+            overflowX: 'auto',
+          }}
+        >
+          {MODULES.map((mod) => {
+            const active = mod.id === current.id;
+            return (
+              <button
+                key={mod.id}
+                type="button"
+                onClick={() => onTabChange(mod.id)}
+                style={{
+                  position: 'relative',
+                  padding: '10px 16px',
+                  borderRadius: 10,
+                  border: active ? '1px solid var(--border-strong)' : '1px solid transparent',
+                  background: 'transparent',
+                  color: active ? 'var(--text-main)' : 'var(--text-muted)',
+                  fontSize: 13.5,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div
+                {active && (
+                  <motion.span
+                    layoutId="walkthrough-pill"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                     style={{
-                      width: 44,
-                      height: 44,
-                      borderRadius: 14,
-                      background: 'rgba(255, 107, 0, 0.14)',
-                      border: '1px solid rgba(255, 107, 0, 0.28)',
-                      color: '#FF6B00',
+                      position: 'absolute',
+                      inset: 0,
+                      borderRadius: 10,
+                      background: 'var(--surface-card-bg)',
+                      boxShadow: 'inset 0 1px 0 var(--surface-card-highlight)',
+                      zIndex: 0,
+                    }}
+                  />
+                )}
+                <mod.icon size={15} color={active ? 'var(--color-primary)' : 'currentColor'} />
+                <span style={{ position: 'relative', zIndex: 1 }}>{mod.tabLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="showcase-grid"
+          >
+            {/* Left: Sequential Workflow & Direct Action */}
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 22 }}>
+              <div>
+                <h3 style={{ fontSize: 'clamp(21px, 2.5vw, 26px)', fontWeight: 700, color: 'var(--text-main)', marginBottom: 10 }}>
+                  {current.title}
+                </h3>
+                <p style={{ fontSize: 15, color: 'var(--text-muted)', lineHeight: 1.6, margin: 0 }}>
+                  {current.summary}
+                </p>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {current.steps.map((step, i) => (
+                  <div
+                    key={step}
+                    className="metric-tile"
+                    style={{
+                      padding: '12px 14px',
                       display: 'flex',
                       alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
+                      gap: 12,
                     }}
                   >
-                    <current.icon size={22} />
-                  </div>
-                  <span style={{ fontSize: 13, fontWeight: 700, color: '#FF6B00', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    {current.tabLabel}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-main)', marginBottom: 8 }}>
-                    {current.title}
-                  </h3>
-                  <p style={{ fontSize: 15, color: 'var(--text-muted)', lineHeight: 1.55, margin: 0 }}>
-                    {current.summary}
-                  </p>
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
-                  {current.steps.map((step) => (
-                    <div
-                      key={step}
-                      className="metric-tile"
+                    <span
+                      className="mono-num"
                       style={{
-                        padding: '12px 14px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 10,
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: 'var(--color-primary)',
+                        background: 'var(--color-primary-alpha)',
+                        padding: '3px 7px',
+                        borderRadius: 6,
+                        flexShrink: 0,
                       }}
                     >
-                      <CheckCircle2 size={17} color="#10B981" style={{ flexShrink: 0 }} />
-                      <span style={{ fontSize: 14, color: 'var(--text-main)', fontWeight: 500 }}>{step}</span>
-                    </div>
-                  ))}
-                </div>
+                      0{i + 1}
+                    </span>
+                    <span style={{ fontSize: 13.5, color: 'var(--text-main)', fontWeight: 500 }}>{step}</span>
+                  </div>
+                ))}
+              </div>
 
-                <div style={{ marginTop: 'auto', paddingTop: 6 }}>
-                  {current.ctaHref ? (
-                    <a href={current.ctaHref} className="btn-landing-primary" style={{ width: '100%' }}>
-                      {current.ctaLabel} <ArrowRight size={17} />
-                    </a>
-                  ) : (
-                    <button type="button" onClick={onAction} className="btn-landing-primary" style={{ width: '100%' }}>
-                      {current.ctaLabel} <ArrowRight size={17} />
-                    </button>
-                  )}
+              <div>
+                {current.ctaHref ? (
+                  <a href={current.ctaHref} className="btn-landing-primary">
+                    {current.ctaLabel} <ArrowRight size={16} />
+                  </a>
+                ) : (
+                  <button type="button" onClick={onAction} className="btn-landing-primary">
+                    {current.ctaLabel} <ArrowRight size={16} />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Right: Module Preview Panel */}
+            <div className="lp-card" style={{ justifyContent: 'space-between', gap: 18 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingBottom: 14, borderBottom: '1px solid var(--border-subtle)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                  <div
+                    style={{
+                      width: 36,
+                      height: 36,
+                      borderRadius: 10,
+                      background: 'var(--color-primary-alpha)',
+                      border: '1px solid var(--border-glow)',
+                      color: 'var(--color-primary)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <current.icon size={18} />
+                  </div>
+                  <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-main)' }}>
+                    {current.mockupTitle}
+                  </span>
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
+                <span className="status-chip status-active" style={{ fontSize: 11, flexShrink: 0 }}>
+                  <CheckCircle2 size={12} /> {current.mockupTag}
+                </span>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {current.mockupRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className="metric-tile"
+                    style={{
+                      padding: '14px 16px',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 12,
+                      borderColor: row.highlight ? 'var(--border-glow)' : undefined,
+                    }}
+                  >
+                    <span style={{ fontSize: 13.5, color: row.highlight ? 'var(--text-main)' : 'var(--text-muted)', fontWeight: row.highlight ? 600 : 500 }}>
+                      {row.label}
+                    </span>
+                    <span
+                      className="mono-num"
+                      style={{
+                        fontSize: 14,
+                        fontWeight: 700,
+                        color: row.highlight ? 'var(--color-primary)' : 'var(--text-main)',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {row.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div style={{ fontSize: 12, color: 'var(--text-muted)', paddingTop: 10, borderTop: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                <span>Sincronizado entre celular e navegador</span>
+                <span className="mono-num" style={{ color: 'var(--text-main)' }}>PWA Offline ativo</span>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

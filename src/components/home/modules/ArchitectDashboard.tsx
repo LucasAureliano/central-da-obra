@@ -18,16 +18,16 @@ function InteriorDesignWidget({ onNavigate }: { onNavigate: (tab: string) => voi
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.15 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
         <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
-          <Palette size={18} color="#D946EF" style={{ flexShrink: 0 }} />
+          <Palette size={18} color="var(--color-primary)" style={{ flexShrink: 0 }} />
           <span>Studio de Interiores</span>
         </h3>
         <button
           onClick={() => onNavigate('studio-interiores')}
-          style={{ background: 'none', border: 'none', color: '#D946EF', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Explorar <ChevronRight size={14} />
         </button>
@@ -66,84 +66,84 @@ function EngineeringProjectsWidget({ onNavigate }: { onNavigate: (tab: string) =
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.2 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
         <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-          <Zap size={18} color="#0EA5E9" />
+          <Zap size={18} color="#608BB8" />
           Projetos Complementares
         </h3>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 10 }}>
         {/* Luminotécnico */}
-        <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ backgroundColor: 'rgba(245, 158, 11, 0.1)', padding: 8, borderRadius: 10 }}>
-              <Lightbulb size={20} color="#F59E0B" />
+        <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+            <div style={{ backgroundColor: 'rgba(201, 149, 66, 0.14)', padding: 8, borderRadius: 10, flexShrink: 0 }}>
+              <Lightbulb size={18} color="#C99542" />
             </div>
-            <div>
-              <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Luminotécnico</span>
-              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Cálculo de Lux e Lumens</span>
+            <div style={{ minWidth: 0 }}>
+              <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Luminotécnico</span>
+              <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Cálculo de Lux e Lumens</span>
             </div>
           </div>
-          <button onClick={() => onNavigate('projeto-luminotecnico')} className="btn-primary" style={{ padding: '6px 12px', borderRadius: 10, fontSize: 12, backgroundColor: '#F59E0B' }}>Abrir</button>
+          <button onClick={() => onNavigate('projeto-luminotecnico')} className="btn-subtle" style={{ flexShrink: 0 }}>Abrir</button>
         </div>
 
         {/* Elétrico */}
-        <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ backgroundColor: 'rgba(234, 179, 8, 0.1)', padding: 8, borderRadius: 10 }}>
-              <Zap size={20} color="#EAB308" />
+        <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+            <div style={{ backgroundColor: 'var(--color-primary-alpha)', padding: 8, borderRadius: 10, flexShrink: 0 }}>
+              <Zap size={18} color="var(--color-primary)" />
             </div>
-            <div>
-              <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Elétrico</span>
-              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Quadro de Cargas, TUGs</span>
+            <div style={{ minWidth: 0 }}>
+              <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Elétrico</span>
+              <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Quadro de Cargas, TUGs</span>
             </div>
           </div>
-          <button onClick={() => onNavigate('projeto-eletrico')} className="btn-primary" style={{ padding: '6px 12px', borderRadius: 10, fontSize: 12, backgroundColor: '#EAB308' }}>Abrir</button>
+          <button onClick={() => onNavigate('projeto-eletrico')} className="btn-subtle" style={{ flexShrink: 0 }}>Abrir</button>
         </div>
 
         {/* Hidráulico */}
-        <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ backgroundColor: 'rgba(14, 165, 233, 0.1)', padding: 8, borderRadius: 10 }}>
-              <Droplet size={20} color="#0EA5E9" />
+        <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+            <div style={{ backgroundColor: 'rgba(96, 139, 184, 0.14)', padding: 8, borderRadius: 10, flexShrink: 0 }}>
+              <Droplet size={18} color="#608BB8" />
             </div>
-            <div>
-              <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Hidráulico</span>
-              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Mapeamento de Pontos</span>
+            <div style={{ minWidth: 0 }}>
+              <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Hidráulico</span>
+              <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Mapeamento de Pontos</span>
             </div>
           </div>
-          <button onClick={() => onNavigate('projeto-hidraulico')} className="btn-primary" style={{ padding: '6px 12px', borderRadius: 10, fontSize: 12, backgroundColor: '#0EA5E9' }}>Abrir</button>
+          <button onClick={() => onNavigate('projeto-hidraulico')} className="btn-subtle" style={{ flexShrink: 0 }}>Abrir</button>
         </div>
 
         {/* Automação */}
-        <div style={{ padding: 14, backgroundColor: 'rgba(16, 185, 129, 0.05)', borderRadius: 16, border: '1px solid rgba(16, 185, 129, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ backgroundColor: 'rgba(16, 185, 129, 0.1)', padding: 8, borderRadius: 10 }}>
-              <Cpu size={20} color="#10B981" />
+        <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+            <div style={{ backgroundColor: 'rgba(77, 163, 130, 0.14)', padding: 8, borderRadius: 10, flexShrink: 0 }}>
+              <Cpu size={18} color="#4DA382" />
             </div>
-            <div>
-              <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Automação (Smart)</span>
-              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Dispositivos e Cenas</span>
+            <div style={{ minWidth: 0 }}>
+              <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Automação (Smart)</span>
+              <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Dispositivos e Cenas</span>
             </div>
           </div>
-          <button onClick={() => onNavigate('projeto-automacao')} className="btn-primary" style={{ padding: '6px 12px', borderRadius: 10, fontSize: 12, backgroundColor: '#10B981' }}>Abrir</button>
+          <button onClick={() => onNavigate('projeto-automacao')} className="btn-subtle" style={{ flexShrink: 0 }}>Abrir</button>
         </div>
 
         {/* Marcenaria */}
-        <div style={{ padding: 14, backgroundColor: 'rgba(139, 92, 246, 0.05)', borderRadius: 16, border: '1px solid rgba(139, 92, 246, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ backgroundColor: 'rgba(139, 92, 246, 0.1)', padding: 8, borderRadius: 10 }}>
-              <Hammer size={20} color="#8B5CF6" />
+        <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+            <div style={{ backgroundColor: 'rgba(139, 149, 165, 0.14)', padding: 8, borderRadius: 10, flexShrink: 0 }}>
+              <Hammer size={18} color="#8B95A5" />
             </div>
-            <div>
-              <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Marcenaria</span>
-              <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Móveis Sob Medida</span>
+            <div style={{ minWidth: 0 }}>
+              <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Marcenaria</span>
+              <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Móveis Sob Medida</span>
             </div>
           </div>
-          <button onClick={() => onNavigate('projeto-marcenaria')} className="btn-primary" style={{ padding: '6px 12px', borderRadius: 10, fontSize: 12, backgroundColor: '#8B5CF6' }}>Abrir</button>
+          <button onClick={() => onNavigate('projeto-marcenaria')} className="btn-subtle" style={{ flexShrink: 0 }}>Abrir</button>
         </div>
       </div>
     </motion.div>
@@ -160,27 +160,27 @@ function SiteVisitsWidget({ onNavigate }: { onNavigate: (tab: string) => void })
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.1 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
         <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
-          <MapPin size={18} color="#8B5CF6" style={{ flexShrink: 0 }} />
+          <MapPin size={18} color="var(--color-primary)" style={{ flexShrink: 0 }} />
           <span>Acompanhamento de Obras</span>
         </h3>
         <button
           onClick={() => onNavigate('acompanhamento-obras')}
-          style={{ background: 'none', border: 'none', color: '#8B5CF6', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Visitas <ChevronRight size={14} />
         </button>
       </div>
 
-      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <div style={{ minWidth: 0 }}>
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Visitas Técnicas & Laudos PDF</span>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Registro de campo e relatórios técnicos</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Visitas Técnicas & Laudos PDF</span>
+          <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Registro de campo e relatórios técnicos</span>
         </div>
-        <button onClick={() => onNavigate('acompanhamento-obras')} className="btn-primary" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12, whiteSpace: 'nowrap', flexShrink: 0 }}>
+        <button onClick={() => onNavigate('acompanhamento-obras')} className="btn-subtle" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
           + Visita
         </button>
       </div>
@@ -198,27 +198,27 @@ function InspectionsWidget({ onNavigate }: { onNavigate: (tab: string) => void }
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.15 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
         <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
-          <ClipboardList size={18} color="#3B82F6" style={{ flexShrink: 0 }} />
+          <ClipboardList size={18} color="#608BB8" style={{ flexShrink: 0 }} />
           <span>Vistorias Técnicas</span>
         </h3>
         <button
           onClick={() => onNavigate('vistorias')}
-          style={{ background: 'none', border: 'none', color: '#3B82F6', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Ver Todas <ChevronRight size={14} />
         </button>
       </div>
 
-      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <div style={{ minWidth: 0 }}>
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Checklist por Disciplina</span>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Fundação, estrutura, acabamento e instalações</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Checklist por Disciplina</span>
+          <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Fundação, estrutura, acabamento e instalações</span>
         </div>
-        <button onClick={() => onNavigate('vistorias')} className="btn-primary" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12, whiteSpace: 'nowrap', flexShrink: 0 }}>
+        <button onClick={() => onNavigate('vistorias')} className="btn-subtle" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
           Vistorias
         </button>
       </div>

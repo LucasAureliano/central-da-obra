@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { 
   Zap, ArrowLeft, Info, CheckCircle2, AlertTriangle, ShieldCheck, 
   Ruler, ShoppingCart, Search, Flame, Wind, Droplet, Sparkles, 
-  Layers, Download, Save, RefreshCw, Check, Building2, Store, HelpCircle 
+  Layers, Download, Save, RefreshCw, Check, Building2, Store, HelpCircle, SlidersHorizontal 
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../contexts/AuthContext';
@@ -686,13 +686,13 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
               <ArrowLeft size={18} />
             </button>
           )}
-          <div style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: 'rgba(234, 179, 8, 0.15)', color: '#EAB308', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-            <Zap size={22} />
+          <div style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: 'var(--color-primary-alpha)', border: '1px solid var(--border-glow)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <Zap size={20} />
           </div>
           <div style={{ minWidth: 0, flex: 1 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <h1 style={{ fontSize: 'clamp(18px, 4.5vw, 22px)', fontWeight: 800, margin: 0, color: 'var(--text-main)' }}>Dimensionador Elétrico & Cargas</h1>
-              <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 8, backgroundColor: 'rgba(234, 179, 8, 0.15)', color: '#EAB308', fontWeight: 800, whiteSpace: 'nowrap' }}>
+              <span className="mono-num" style={{ fontSize: 11, padding: '2px 8px', borderRadius: 8, backgroundColor: 'var(--color-primary-alpha)', border: '1px solid var(--border-glow)', color: 'var(--color-primary)', fontWeight: 700, whiteSpace: 'nowrap' }}>
                 NBR 5410
               </span>
             </div>
@@ -725,17 +725,17 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
         </div>
       </div>
 
-      {/* NAVIGATION TABS */}
-      <div className="hide-scrollbar" style={{ display: 'flex', gap: 8, marginBottom: 20, borderBottom: '1px solid var(--border-subtle)', paddingBottom: 10, overflowX: 'auto', width: '100%' }}>
+      {/* NAVIGATION TABS — Segmented Control */}
+      <div className="hide-scrollbar" style={{ display: 'flex', gap: 6, marginBottom: 20, padding: 5, borderRadius: 14, background: 'var(--surface-tile-bg)', border: '1px solid var(--surface-tile-border)', overflowX: 'auto', width: '100%' }}>
         <button
           onClick={() => setActiveTab('dimensionador')}
           style={{
-            padding: '10px 14px',
-            borderRadius: 12,
+            padding: '9px 14px',
+            borderRadius: 10,
             border: 'none',
-            background: activeTab === 'dimensionador' ? 'var(--color-primary)' : 'transparent',
+            background: activeTab === 'dimensionador' ? 'var(--color-primary-gradient)' : 'transparent',
             color: activeTab === 'dimensionador' ? '#FFF' : 'var(--text-muted)',
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 13,
             display: 'flex',
             alignItems: 'center',
@@ -746,18 +746,18 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
             flexShrink: 0
           }}
         >
-          <Zap size={16} /> Dimensionador NBR 5410
+          <Zap size={15} /> Dimensionador NBR 5410
         </button>
 
         <button
           onClick={() => setActiveTab('aparelhos')}
           style={{
-            padding: '10px 14px',
-            borderRadius: 12,
+            padding: '9px 14px',
+            borderRadius: 10,
             border: 'none',
-            background: activeTab === 'aparelhos' ? 'var(--color-primary)' : 'transparent',
+            background: activeTab === 'aparelhos' ? 'var(--color-primary-gradient)' : 'transparent',
             color: activeTab === 'aparelhos' ? '#FFF' : 'var(--text-muted)',
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 13,
             display: 'flex',
             alignItems: 'center',
@@ -768,18 +768,18 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
             flexShrink: 0
           }}
         >
-          <Search size={16} /> Tabela de Cargas ({APPLIANCE_DATABASE.length})
+          <Search size={15} /> Tabela de Cargas ({APPLIANCE_DATABASE.length})
         </button>
 
         <button
           onClick={() => { setActiveTab('materiais'); fetchPrices(); }}
           style={{
-            padding: '10px 14px',
-            borderRadius: 12,
+            padding: '9px 14px',
+            borderRadius: 10,
             border: 'none',
-            background: activeTab === 'materiais' ? 'var(--color-primary)' : 'transparent',
+            background: activeTab === 'materiais' ? 'var(--color-primary-gradient)' : 'transparent',
             color: activeTab === 'materiais' ? '#FFF' : 'var(--text-muted)',
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 13,
             display: 'flex',
             alignItems: 'center',
@@ -790,7 +790,7 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
             flexShrink: 0
           }}
         >
-          <ShoppingCart size={16} /> Materiais & Preços
+          <ShoppingCart size={15} /> Materiais & Preços
         </button>
       </div>
 
@@ -802,52 +802,58 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             
             {/* Quick Presets of Common Showers and Appliances */}
-            <div className="glass-panel" style={{ padding: 20, borderRadius: 20, border: '1px solid var(--border-subtle)' }}>
+            <div className="glass-panel" style={{ padding: 20, borderRadius: 18 }}>
               <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 0.5, display: 'block', marginBottom: 12 }}>
                 1. Seleção Rápida de Aparelho / Carga
               </label>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, maxHeight: 180, overflowY: 'auto', paddingRight: 4 }}>
-                {APPLIANCE_DATABASE.slice(0, 10).map(app => (
-                  <button
-                    key={app.id}
-                    onClick={() => handleSelectAppliance(app)}
-                    style={{
-                      padding: '8px 12px',
-                      borderRadius: 10,
-                      border: selectedApplianceId === app.id && !isCustomPower ? '2px solid #EAB308' : '1px solid var(--border-subtle)',
-                      backgroundColor: selectedApplianceId === app.id && !isCustomPower ? 'rgba(234, 179, 8, 0.15)' : 'var(--bg-elevated)',
-                      color: selectedApplianceId === app.id && !isCustomPower ? '#EAB308' : 'var(--text-main)',
-                      fontSize: 12,
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      textAlign: 'left'
-                    }}
-                  >
-                    {app.name}
-                  </button>
-                ))}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, maxHeight: 248, overflowY: 'auto', paddingRight: 4, paddingBottom: 6 }}>
+                {APPLIANCE_DATABASE.slice(0, 10).map(app => {
+                  const selected = selectedApplianceId === app.id && !isCustomPower;
+                  return (
+                    <button
+                      key={app.id}
+                      onClick={() => handleSelectAppliance(app)}
+                      style={{
+                        padding: '8px 12px',
+                        borderRadius: 10,
+                        border: selected ? '1.5px solid var(--color-primary)' : '1px solid var(--surface-tile-border)',
+                        background: selected ? 'var(--color-primary-alpha)' : 'var(--surface-tile-bg)',
+                        color: selected ? 'var(--color-primary)' : 'var(--text-main)',
+                        fontSize: 12,
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        textAlign: 'left'
+                      }}
+                    >
+                      {app.name}
+                    </button>
+                  );
+                })}
                 
                 <button
                   onClick={() => setIsCustomPower(true)}
                   style={{
                     padding: '8px 12px',
                     borderRadius: 10,
-                    border: isCustomPower ? '2px solid var(--color-primary)' : '1px dashed var(--border-subtle)',
-                    backgroundColor: isCustomPower ? 'var(--color-primary-alpha)' : 'var(--bg-elevated)',
+                    border: isCustomPower ? '1.5px solid var(--color-primary)' : '1px dashed var(--border-strong)',
+                    background: isCustomPower ? 'var(--color-primary-alpha)' : 'var(--surface-tile-bg)',
                     color: isCustomPower ? 'var(--color-primary)' : 'var(--text-muted)',
                     fontSize: 12,
-                    fontWeight: 700,
-                    cursor: 'pointer'
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6
                   }}
                 >
-                  ✏️ Digitar Potência Manual (W)
+                  <SlidersHorizontal size={13} /> Digitar Potência Manual (W)
                 </button>
               </div>
             </div>
 
             {/* Inputs Card */}
-            <div className="glass-panel" style={{ padding: 20, borderRadius: 20, border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div className="glass-panel" style={{ padding: 20, borderRadius: 18, display: 'flex', flexDirection: 'column', gap: 16 }}>
               <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 0.5 }}>
                 2. Parâmetros Elétricos e Metragem
               </label>
@@ -906,7 +912,7 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
                     <Ruler size={14} color="var(--color-primary)" />
                     Distância do Quadro até o Ponto (Metragem)
                   </label>
-                  <strong style={{ fontSize: 14, color: '#EAB308' }}>{lengthMeters} metros</strong>
+                  <strong className="mono-num" style={{ fontSize: 13.5, color: 'var(--color-primary)' }}>{lengthMeters} metros</strong>
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -963,9 +969,9 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
                     style={{
                       padding: '8px 12px',
                       borderRadius: 10,
-                      border: maxDropPercent === 2.0 ? '2px solid #10B981' : '1px solid var(--border-subtle)',
-                      backgroundColor: maxDropPercent === 2.0 ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-elevated)',
-                      color: maxDropPercent === 2.0 ? '#10B981' : 'var(--text-main)',
+                      border: maxDropPercent === 2.0 ? '1.5px solid var(--color-success)' : '1px solid var(--surface-tile-border)',
+                      backgroundColor: maxDropPercent === 2.0 ? 'var(--color-success-bg)' : 'var(--surface-tile-bg)',
+                      color: maxDropPercent === 2.0 ? 'var(--color-success)' : 'var(--text-main)',
                       fontSize: 12,
                       fontWeight: 700,
                       cursor: 'pointer',

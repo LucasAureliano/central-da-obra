@@ -109,7 +109,7 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
         : {};
 
       return (
-        <div className="glass-panel" style={{ padding: 18, borderRadius: 24, marginBottom: 16, borderLeft: '4px solid var(--color-primary)' }}>
+        <div className="glass-panel" style={{ padding: 18, borderRadius: 18, marginBottom: 16, borderLeft: '3px solid var(--color-primary)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}>
               <div style={{ width: 48, height: 48, borderRadius: 12, backgroundColor: 'var(--color-primary-alpha)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, ...photoStyle }}>
@@ -152,16 +152,16 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
 
     if (activeRole === 'service') {
       return (
-        <div className="glass-panel" style={{ padding: 18, borderRadius: 24, marginBottom: 16, borderLeft: '4px solid #F59E0B' }}>
+        <div className="glass-panel" style={{ padding: 18, borderRadius: 18, marginBottom: 16, borderLeft: '3px solid var(--color-primary)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-            <div style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(245, 158, 11, 0.15)', color: '#F59E0B', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 18, overflow: 'hidden' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: 'var(--color-primary-alpha)', border: '1px solid var(--border-glow)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 17, overflow: 'hidden' }}>
               {photoUrl ? <img src={photoUrl} alt="Perfil" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : userName.charAt(0).toUpperCase()}
             </div>
             <div>
               <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>{userName}</h3>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 2 }}>
-                <span style={{ fontSize: 11, fontWeight: 700, color: '#F59E0B' }}>Prestador de Serviços</span>
-                <span style={{ fontSize: 10, backgroundColor: 'rgba(245, 158, 11, 0.2)', color: '#F59E0B', padding: '1px 6px', borderRadius: 6, fontWeight: 800 }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)' }}>Prestador de Serviços</span>
+                <span style={{ fontSize: 10, backgroundColor: 'var(--color-primary-alpha)', color: 'var(--color-primary)', padding: '1px 7px', borderRadius: 6, fontWeight: 700 }}>
                   {profile?.plan === 'pro' ? 'Conta Pro' : profile?.plan === 'business' ? 'Conta Business' : 'Conta Grátis'}
                 </span>
               </div>
@@ -173,9 +173,9 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
 
     if (activeRole === 'architect' || activeRole === 'engineer') {
       return (
-        <div className="glass-panel" style={{ padding: 18, borderRadius: 24, marginBottom: 16, borderLeft: '4px solid #8B5CF6' }}>
+        <div className="glass-panel" style={{ padding: 18, borderRadius: 18, marginBottom: 16, borderLeft: '3px solid var(--color-primary)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-            <div style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(139, 92, 246, 0.15)', color: '#8B5CF6', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 18, overflow: 'hidden' }}>
+            <div style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: 'rgba(96, 139, 184, 0.14)', border: '1px solid var(--surface-tile-border)', color: '#608BB8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 17, overflow: 'hidden' }}>
               {photoUrl ? <img src={photoUrl} alt="Perfil" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : userName.charAt(0).toUpperCase()}
             </div>
             <div>
@@ -183,8 +183,8 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
               <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 2 }}>
                 {profile?.creaCau ? (
                   <>
-                    <ShieldCheck size={13} color="#8B5CF6" />
-                    <span style={{ fontSize: 11, fontWeight: 700, color: '#8B5CF6' }}>CAU / CREA Verificado</span>
+                    <ShieldCheck size={13} color="#608BB8" />
+                    <span style={{ fontSize: 11, fontWeight: 700, color: '#608BB8' }}>CAU / CREA Verificado</span>
                   </>
                 ) : (
                   <>
@@ -205,14 +205,14 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
 
     if (activeRole === 'builder') {
       return (
-        <div className="glass-panel" style={{ padding: 18, borderRadius: 24, marginBottom: 16, borderLeft: '4px solid #3B82F6' }}>
+        <div className="glass-panel" style={{ padding: 18, borderRadius: 18, marginBottom: 16, borderLeft: '3px solid #608BB8' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-            <div style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(59, 130, 246, 0.15)', color: '#3B82F6', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              {photoUrl ? <img src={photoUrl} alt="Perfil" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Building2 size={24} />}
+            <div style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: 'rgba(96, 139, 184, 0.14)', border: '1px solid var(--surface-tile-border)', color: '#608BB8', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+              {photoUrl ? <img src={photoUrl} alt="Perfil" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Building2 size={22} />}
             </div>
             <div>
               <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>{(profile as any)?.companyName || user?.displayName || user?.email?.split('@')[0] || 'Minha Empresa'}</h3>
-              <span style={{ fontSize: 11, fontWeight: 700, color: '#3B82F6' }}>Enterprise ERP</span>
+              <span style={{ fontSize: 11, fontWeight: 700, color: '#608BB8' }}>Enterprise ERP</span>
             </div>
           </div>
 
@@ -354,7 +354,7 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
             { icon: <Plus size={20} />, label: 'Nova Obra', color: '#8B5CF6', action: () => onMenuSelect('Controle de Projetos') },
             { icon: <FileText size={20} />, label: 'Notas da Obra', color: '#EC4899', action: () => onMenuSelect('notas') },
             { icon: <CalendarDays size={20} />, label: 'Agenda', color: '#3B82F6', action: () => onMenuSelect('Agenda') },
-            { icon: <FileText size={20} />, label: 'Orçamentos', color: '#FF6B00', action: () => onMenuSelect('Orcamentos') },
+            { icon: <FileText size={20} />, label: 'Orçamentos', color: 'var(--color-primary)', action: () => onMenuSelect('Orcamentos') },
             { icon: <Receipt size={20} />, label: 'Recebimentos', color: '#10B981', action: () => onMenuSelect('Recebimentos') },
             { icon: <Users size={20} />, label: 'Meus Clientes', color: '#8B5CF6', action: () => onMenuSelect('Clientes') },
             { icon: <Calculator size={20} />, label: 'Central de Cálculos', color: '#3B82F6', action: () => onMenuSelect('Calculadoras') },
@@ -395,7 +395,7 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
             { icon: <CalendarDays size={20} />, label: 'Agenda Técnica', color: '#F59E0B', action: () => onMenuSelect('Agenda') },
             { icon: <ClipboardCheck size={20} />, label: 'Vistorias Técnicas', color: '#10B981', action: () => onMenuSelect('Vistorias') },
             { icon: <Camera size={20} />, label: 'Diário Técnico', color: '#EC4899', action: () => onMenuSelect('Diário Técnico') },
-            { icon: <FileText size={20} />, label: 'Orçamentos', color: '#FF6B00', action: () => onMenuSelect('Orcamentos') },
+            { icon: <FileText size={20} />, label: 'Orçamentos', color: 'var(--color-primary)', action: () => onMenuSelect('Orcamentos') },
             { icon: <Receipt size={20} />, label: 'Financeiro', color: '#10B981', action: () => onMenuSelect('Financeiro') },
           ]
         },
@@ -450,7 +450,7 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
           title: 'Gestão Corporativa',
           items: [
             { icon: <Building2 size={20} />, label: 'Centro de Operações', color: '#3B82F6', action: () => onMenuSelect('Centro de Operações') },
-            { icon: <Briefcase size={20} />, label: 'Gerenciamento de Obras', color: '#FF6B00', action: () => onMenuSelect('Obras') },
+            { icon: <Briefcase size={20} />, label: 'Gerenciamento de Obras', color: 'var(--color-primary)', action: () => onMenuSelect('Obras') },
               { icon: <FileText size={20} />, label: 'Notas da Obra', color: '#EC4899', action: () => onMenuSelect('notas') },
             { icon: <Users size={20} />, label: 'Equipes & Mão de Obra', color: '#8B5CF6', action: () => onMenuSelect('Equipe') },
             { icon: <ShoppingCart size={20} />, label: 'Centro de Materiais', color: '#F59E0B', action: () => onMenuSelect('Centro de Compras') },

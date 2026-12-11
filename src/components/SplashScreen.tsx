@@ -44,7 +44,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
           justifyContent: 'center', 
           flexDirection: 'column', 
           gap: 36,
-          background: 'radial-gradient(circle at 50% 45%, #181a24 0%, #0a0b0e 100%)',
+          background: 'radial-gradient(circle at 50% 45%, #171B22 0%, #0D0F13 100%)',
           zIndex: 9999,
           position: 'fixed',
           inset: 0,
@@ -65,7 +65,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               width: 260,
               height: 260,
               borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(255, 107, 0, 0.35) 0%, rgba(255, 107, 0, 0.08) 50%, transparent 72%)',
+              background: 'radial-gradient(circle, rgba(217, 119, 69, 0.22) 0%, rgba(217, 119, 69, 0.05) 52%, transparent 72%)',
               filter: 'blur(32px)',
               zIndex: 0,
               pointerEvents: 'none'
@@ -86,7 +86,7 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               width: 220,
               height: 220,
               borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, transparent 68%)',
+              background: 'radial-gradient(circle, rgba(148, 163, 184, 0.16) 0%, transparent 68%)',
               filter: 'blur(28px)',
               zIndex: 0,
               pointerEvents: 'none'
@@ -106,8 +106,8 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               width: 150,
               height: 150,
               borderRadius: '50%',
-              border: '1.5px solid rgba(255, 107, 0, 0.5)',
-              boxShadow: '0 0 20px rgba(255, 107, 0, 0.4)',
+              border: '1.5px solid rgba(217, 119, 69, 0.38)',
+              boxShadow: '0 0 16px rgba(217, 119, 69, 0.22)',
               zIndex: 0,
               pointerEvents: 'none'
             }}
@@ -179,8 +179,8 @@ export function SplashScreen({ onComplete }: SplashScreenProps) {
               transition={{ ease: "easeOut" }}
               style={{ 
                 height: '100%', 
-                background: 'linear-gradient(90deg, #FF6B00 0%, #FFA057 100%)',
-                boxShadow: '0 0 12px rgba(255, 107, 0, 0.8)',
+                background: 'linear-gradient(90deg, #C56738 0%, #E08657 100%)',
+                boxShadow: '0 0 10px rgba(217, 119, 69, 0.45)',
                 borderRadius: 999
               }}
             />

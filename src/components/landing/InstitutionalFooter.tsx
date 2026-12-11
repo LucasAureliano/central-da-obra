@@ -87,7 +87,7 @@ export function InstitutionalFooter({ onLogin, onNavigate }: InstitutionalFooter
                 </a>
               </li>
               <li>
-                <a href="/calculadoras" className="footer-link" style={{ color: '#FF8533', fontWeight: 600 }}>
+                <a href="/calculadoras" className="footer-link" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>
                   Calculadoras Grátis
                 </a>
               </li>

@@ -102,17 +102,18 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
 
         <div style={{ padding: 16, borderTop: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0, background: 'var(--surface-tile-bg)' }}>
           <div style={{ 
-            width: 32, 
-            height: 32, 
-            borderRadius: 16, 
-            backgroundColor: user ? 'var(--color-primary)' : 'var(--bg-glass)',
-            color: user ? '#FFF' : 'var(--text-muted)',
+            width: 34, 
+            height: 34, 
+            borderRadius: 10, 
+            background: 'linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-surface-solid) 100%)',
+            color: 'var(--text-main)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontWeight: 700,
-            fontSize: 14,
-            border: '1px solid var(--border-subtle)'
+            fontSize: 13,
+            border: user ? '1.5px solid var(--color-primary)' : '1px solid var(--border-strong)',
+            flexShrink: 0
           }}>
             {user && user.email ? user.email[0].toUpperCase() : 'U'}
           </div>
@@ -136,11 +137,11 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
-              initial={{ opacity: 0, y: 15, scale: 0.98, filter: 'blur(4px)' }}
-              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -15, scale: 0.98, filter: 'blur(4px)' }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              style={{ minHeight: '100%', display: 'flex', flexDirection: 'column' }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              style={{ minHeight: '100%', height: activeTab === 'assistente' ? '100%' : undefined, display: 'flex', flexDirection: 'column' }}
             >
               {children}
             </motion.div>

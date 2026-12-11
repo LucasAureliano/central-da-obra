@@ -123,7 +123,9 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
   }, [currentWork, messages.length, profile]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (messages.length > 1 || isTyping) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }, [messages, isTyping]);
 
   const resizeImage = (file: File): Promise<string> => {
@@ -431,7 +433,7 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
   };
 
   const quickChips = [
-    { text: "📷 Transcrever Nota / Orçamento", isSpecial: true },
+    { text: "Transcrever Nota / Orçamento", isSpecial: true },
     { text: "Traço de concreto para laje", isPremium: false },
     { text: "Quantos tijolos por m²?", isPremium: false },
     { text: "Rendimento de tinta por lata", isPremium: false },
@@ -443,25 +445,20 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
       initial={{ opacity: 0 }} 
       animate={{ opacity: 1 }} 
       className="screen-content" 
-      style={{ position: 'relative', display: 'flex', flexDirection: 'column', maxWidth: 920, margin: '0 auto', width: '100%', minHeight: '100%', background: 'transparent' }}
+      style={{ position: 'relative', display: 'flex', flexDirection: 'column', maxWidth: 920, margin: '0 auto', width: '100%', flex: 1, minHeight: 0, height: '100%', overflow: 'hidden', background: 'transparent' }}
     >
-      {/* Background radial glows */}
-      <div style={{ position: 'absolute', top: -80, right: -80, width: 320, height: 320, background: 'radial-gradient(circle, var(--color-primary-alpha) 0%, transparent 70%)', filter: 'blur(45px)', zIndex: 0, pointerEvents: 'none' }} />
-      <div style={{ position: 'absolute', bottom: 120, left: -80, width: 280, height: 280, background: 'radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%)', filter: 'blur(45px)', zIndex: 0, pointerEvents: 'none' }} />
-
-      {/* Header Estilo ChatGPT / Gemini */}
-      <div className="glass-panel" style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 20, borderBottom: '1px solid var(--border-subtle)', backdropFilter: 'blur(16px)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <motion.div 
-            whileHover={{ scale: 1.08, rotate: 10 }}
-            style={{ width: 42, height: 42, borderRadius: 21, backgroundColor: 'var(--color-primary-alpha)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 14px var(--color-primary-glow)' }}
+      {/* Header */}
+      <div className="glass-panel" style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0, zIndex: 20, borderRadius: 0, borderTop: 'none', borderLeft: 'none', borderRight: 'none', borderBottom: '1px solid var(--border-subtle)', boxShadow: 'none' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+          <div
+            style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: 'var(--color-primary-alpha)', border: '1px solid var(--border-glow)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
           >
-            <Sparkles size={22} />
-          </motion.div>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <h2 style={{ fontSize: 17, fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>CentralObra AI 2.0</h2>
-              <span style={{ fontSize: 10, padding: '2px 8px', borderRadius: 12, backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#10B981', fontWeight: 800, letterSpacing: 0.5 }}>
+            <Sparkles size={20} />
+          </div>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <h2 style={{ fontSize: 16.5, fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>CentralObra AI 2.0</h2>
+              <span style={{ fontSize: 10, padding: '2px 8px', borderRadius: 999, backgroundColor: 'var(--color-success-bg)', color: 'var(--color-success)', fontWeight: 700, letterSpacing: 0.4 }}>
                 ONLINE
               </span>
             </div>
@@ -471,11 +468,11 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
           <button 
             onClick={clearChat}
             title="Limpar conversa"
-            style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', borderRadius: 10, background: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', color: 'var(--text-muted)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+            className="btn-subtle"
           >
             <Trash2 size={14} />
             <span className="desktop-only">Nova Conversa</span>
@@ -484,7 +481,7 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
       </div>
 
       {/* Chat Area */}
-      <div style={{ flex: 1, overflowY: 'auto', padding: '24px 20px 24px 20px', display: 'flex', flexDirection: 'column', gap: 20 }} className="hide-scrollbar">
+      <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '20px 18px', display: 'flex', flexDirection: 'column', gap: 18 }} className="hide-scrollbar">
         {messages.map((msg, i) => (
           <motion.div 
             key={i}
@@ -501,16 +498,16 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
             }}
           >
             <div style={{ 
-              padding: msg.role === 'user' ? '12px 18px' : '20px', 
-              borderRadius: 22, 
-              borderBottomRightRadius: msg.role === 'user' ? 4 : 22,
-              borderBottomLeftRadius: msg.role === 'assistant' ? 4 : 22,
-              backgroundColor: msg.role === 'user' ? 'var(--color-primary)' : 'var(--bg-elevated)',
+              padding: msg.role === 'user' ? '12px 16px' : '18px', 
+              borderRadius: 18, 
+              borderBottomRightRadius: msg.role === 'user' ? 4 : 18,
+              borderBottomLeftRadius: msg.role === 'assistant' ? 4 : 18,
+              background: msg.role === 'user' ? 'var(--color-primary-gradient)' : 'var(--surface-card-bg)',
               color: msg.role === 'user' ? '#FFF' : 'var(--text-main)',
-              fontSize: 15,
+              fontSize: 14.5,
               lineHeight: 1.6,
-              border: msg.role === 'assistant' ? '1px solid var(--border-subtle)' : 'none',
-              boxShadow: msg.role === 'user' ? '0 6px 18px var(--color-primary-glow)' : '0 4px 16px rgba(0,0,0,0.06)',
+              border: msg.role === 'assistant' ? '1px solid var(--surface-card-border)' : '1px solid rgba(255,255,255,0.12)',
+              boxShadow: 'var(--shadow-card)',
               position: 'relative'
             }}>
               {msg.imageUrl && (
@@ -759,8 +756,8 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Input Area Estilo ChatGPT / Gemini */}
-      <div className="glass-panel" style={{ padding: '14px 16px 32px 16px', borderTop: '1px solid var(--border-subtle)', zIndex: 10, borderRadius: '24px 24px 0 0', marginTop: 'auto', backdropFilter: 'blur(20px)' }}>
+      {/* Input Area */}
+      <div className="glass-panel" style={{ padding: '12px 16px 24px 16px', flexShrink: 0, borderTop: '1px solid var(--border-subtle)', borderLeft: 'none', borderRight: 'none', borderBottom: 'none', zIndex: 10, borderRadius: '18px 18px 0 0', marginTop: 'auto', boxShadow: 'none' }}>
         
         {/* Quick Chips no topo do input */}
         <div style={{ display: 'flex', overflowX: 'auto', gap: 8, paddingBottom: 12 }} className="hide-scrollbar">
@@ -778,13 +775,13 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
                   handleSend(chip.text);
                 }
               }}
-              style={{
+                style={{
                 whiteSpace: 'nowrap',
-                padding: '8px 14px',
-                borderRadius: 16,
-                backgroundColor: chip.isSpecial ? 'rgba(16, 185, 129, 0.12)' : chip.isPremium ? 'rgba(245, 158, 11, 0.08)' : 'var(--bg-elevated)',
-                border: chip.isSpecial ? '1px solid rgba(16, 185, 129, 0.3)' : chip.isPremium ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid var(--border-subtle)',
-                color: chip.isSpecial ? '#10B981' : chip.isPremium ? '#F59E0B' : 'var(--text-main)',
+                padding: '7px 13px',
+                borderRadius: 10,
+                background: 'var(--surface-tile-bg)',
+                border: chip.isSpecial ? '1px solid var(--border-glow)' : '1px solid var(--surface-tile-border)',
+                color: chip.isSpecial ? 'var(--color-primary)' : chip.isPremium ? 'var(--color-warning)' : 'var(--text-main)',
                 fontSize: 12,
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -849,12 +846,13 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
               onClick={() => handleSend()}
               disabled={!query.trim() && !attachment}
               style={{ 
-                width: 44, height: 44, borderRadius: 22, 
-                backgroundColor: (query.trim() || attachment) ? 'var(--color-primary)' : 'var(--bg-surface)', 
+                width: 44, height: 44, borderRadius: 14, 
+                background: (query.trim() || attachment) ? 'var(--color-primary-gradient)' : 'var(--surface-tile-bg)', 
                 color: (query.trim() || attachment) ? '#FFF' : 'var(--text-muted)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                border: 'none', cursor: (query.trim() || attachment) ? 'pointer' : 'not-allowed',
-                boxShadow: (query.trim() || attachment) ? '0 4px 14px var(--color-primary-glow)' : 'none',
+                border: (query.trim() || attachment) ? '1px solid rgba(255,255,255,0.14)' : '1px solid var(--surface-tile-border)',
+                cursor: (query.trim() || attachment) ? 'pointer' : 'not-allowed',
+                boxShadow: (query.trim() || attachment) ? '0 4px 12px rgba(0, 0, 0, 0.2)' : 'none',
                 transition: 'all 0.2s'
               }}
             >
@@ -888,8 +886,8 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
                 </button>
               </div>
 
-              <p style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.5, marginBottom: 16 }}>
-                Selecione em qual obra deseja lançar os **{targetTranscription.items.length} itens** da nota no valor de **R$ {targetTranscription.totalAmount?.toFixed(2)}**:
+              <p style={{ fontSize: 13.5, color: 'var(--text-muted)', lineHeight: 1.5, marginBottom: 16 }}>
+                Selecione em qual obra deseja lançar os <strong style={{ color: 'var(--text-main)' }}>{targetTranscription.items.length} itens</strong> da nota no valor de <strong className="mono-num" style={{ color: 'var(--text-main)' }}>R$ {targetTranscription.totalAmount?.toFixed(2)}</strong>:
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 24, maxHeight: 240, overflowY: 'auto' }}>

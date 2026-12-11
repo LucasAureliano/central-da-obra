@@ -33,21 +33,21 @@ export function CalculatorsWizard({ onNavigate, initialQuery }: CalculatorsWizar
   const [search, setSearch] = useState(initialQuery || '');
 
   const db = [
-    { id: 'paint', title: 'Pintura', desc: 'Paredes, tetos e fachadas', icon: <PaintRoller size={24} color="#EC4899" />, cat: 'Acabamentos' },
-    { id: 'floor', title: 'Piso e Porcelanato', desc: 'Revestimentos cerâmicos', icon: <LayoutGrid size={24} color="#10B981" />, cat: 'Acabamentos' },
-    { id: 'concrete-mix', title: 'Traço de Concreto', desc: 'Cimento, areia e brita', icon: <Droplet size={24} color="#3B82F6" />, cat: 'Estrutura' },
-    { id: 'masonry', title: 'Alvenaria', desc: 'Blocos e tijolos', icon: <BrickWall size={24} color="#F59E0B" />, cat: 'Alvenaria' },
-    { id: 'isolated-footing', title: 'Fundação / Sapata', desc: 'Cálculo de base', icon: <Box size={24} color="#8B5CF6" />, cat: 'Estrutura' },
-    { id: 'roofing', title: 'Cobertura', desc: 'Telhas e estrutura', icon: <Home size={24} color="#EAB308" />, cat: 'Cobertura' },
-    { id: 'drywall', title: 'Drywall', desc: 'Chapas e perfis', icon: <Layers size={24} color="#64748B" />, cat: 'Gesso' },
-    { id: 'plaster', title: 'Gesso', desc: 'Plaquinhas e sanca', icon: <Sparkles size={24} color="#94A3B8" />, cat: 'Gesso' },
-    { id: 'waterproofing', title: 'Impermeabilização', desc: 'Áreas molhadas', icon: <Umbrella size={24} color="#06B6D4" />, cat: 'Impermeabilização' },
-    { id: 'wire-sizing', title: 'Dimensionamento de Fios & Cargas', desc: 'NBR 5410, Metragem, Queda de Tensão & Chuveiros', icon: <Zap size={24} color="#F59E0B" />, cat: 'Instalações' },
-    { id: 'electrical', title: 'Elétrica', desc: 'Fios e conduítes', icon: <Zap size={24} color="#F59E0B" />, cat: 'Instalações' },
-    { id: 'plumbing', title: 'Hidráulica', desc: 'Água e esgoto', icon: <Droplets size={24} color="#0EA5E9" />, cat: 'Instalações' },
-    { id: 'texture', title: 'Textura e Grafiato', desc: 'Acabamentos', icon: <Brush size={24} color="#F43F5E" />, cat: 'Acabamentos' },
-    { id: 'lighting', title: 'Iluminação', desc: 'Cálculo luminotécnico', icon: <Lightbulb size={24} color="#F59E0B" />, cat: 'Arquitetura' },
-    { id: 'blondel', title: 'Escada (Blondel)', desc: 'Degraus e pisada', icon: <Ruler size={24} color="#8B5CF6" />, cat: 'Arquitetura' }
+    { id: 'paint', title: 'Pintura', desc: 'Paredes, tetos e fachadas', icon: <PaintRoller size={22} color="#D97745" />, cat: 'Acabamentos' },
+    { id: 'floor', title: 'Piso e Porcelanato', desc: 'Revestimentos cerâmicos', icon: <LayoutGrid size={22} color="#4DA382" />, cat: 'Acabamentos' },
+    { id: 'concrete-mix', title: 'Traço de Concreto', desc: 'Cimento, areia e brita', icon: <Droplet size={22} color="#608BB8" />, cat: 'Estrutura' },
+    { id: 'masonry', title: 'Alvenaria', desc: 'Blocos e tijolos', icon: <BrickWall size={22} color="#C99542" />, cat: 'Alvenaria' },
+    { id: 'isolated-footing', title: 'Fundação / Sapata', desc: 'Cálculo de base', icon: <Box size={22} color="#8B95A5" />, cat: 'Estrutura' },
+    { id: 'roofing', title: 'Cobertura', desc: 'Telhas e estrutura', icon: <Home size={22} color="#C99542" />, cat: 'Cobertura' },
+    { id: 'drywall', title: 'Drywall', desc: 'Chapas e perfis', icon: <Layers size={22} color="#8B95A5" />, cat: 'Gesso' },
+    { id: 'plaster', title: 'Gesso', desc: 'Plaquinhas e sanca', icon: <Sparkles size={22} color="#8B95A5" />, cat: 'Gesso' },
+    { id: 'waterproofing', title: 'Impermeabilização', desc: 'Áreas molhadas', icon: <Umbrella size={22} color="#608BB8" />, cat: 'Impermeabilização' },
+    { id: 'wire-sizing', title: 'Dimensionamento de Fios & Cargas', desc: 'NBR 5410, Metragem, Queda de Tensão & Chuveiros', icon: <Zap size={22} color="#D97745" />, cat: 'Instalações' },
+    { id: 'electrical', title: 'Elétrica', desc: 'Fios e conduítes', icon: <Zap size={22} color="#C99542" />, cat: 'Instalações' },
+    { id: 'plumbing', title: 'Hidráulica', desc: 'Água e esgoto', icon: <Droplets size={22} color="#608BB8" />, cat: 'Instalações' },
+    { id: 'texture', title: 'Textura e Grafiato', desc: 'Acabamentos', icon: <Brush size={22} color="#D97745" />, cat: 'Acabamentos' },
+    { id: 'lighting', title: 'Iluminação', desc: 'Cálculo luminotécnico', icon: <Lightbulb size={22} color="#C99542" />, cat: 'Arquitetura' },
+    { id: 'blondel', title: 'Escada (Blondel)', desc: 'Degraus e pisada', icon: <Ruler size={22} color="#8B95A5" />, cat: 'Arquitetura' }
   ] as const;
 
   const complexIds = ['concrete-mix', 'isolated-footing', 'blondel'];
@@ -91,7 +91,7 @@ export function CalculatorsWizard({ onNavigate, initialQuery }: CalculatorsWizar
       </div>
 
       <div style={{ padding: '20px 16px', paddingBottom: 110, flex: 1, width: '100%', boxSizing: 'border-box' }}>
-        <div className="glass-panel" style={{ padding: '10px 16px', borderRadius: 100, display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
+        <div className="glass-panel" style={{ padding: '10px 14px', borderRadius: 14, display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
           <Search size={18} color="var(--color-primary)" style={{ flexShrink: 0 }} />
           <input 
             type="text" 
@@ -101,49 +101,49 @@ export function CalculatorsWizard({ onNavigate, initialQuery }: CalculatorsWizar
             style={{ border: 'none', background: 'transparent', outline: 'none', color: 'var(--text-main)', flex: 1, minWidth: 0, fontSize: 15 }}
           />
           {search && (
-            <button onClick={() => setSearch('')} style={{ background: 'var(--bg-elevated)', border: 'none', width: 28, height: 28, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', cursor: 'pointer', flexShrink: 0 }}>
+            <button onClick={() => setSearch('')} style={{ background: 'var(--bg-elevated)', border: 'none', width: 28, height: 28, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', cursor: 'pointer', flexShrink: 0 }}>
               <X size={16} />
             </button>
           )}
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 310px), 1fr))', gap: 12 }}>
           <AnimatePresence>
             {filtered.map((item, index) => (
               <motion.button 
                 key={item.id}
-                variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } } }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.2, delay: index * 0.03 }}
+                variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } } }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.2, delay: index * 0.025 }}
                 onClick={() => setActiveCalc(item.id)}
                 className="glass-panel spotlight-card"
                 style={{
-                  display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderRadius: 20,
+                  display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderRadius: 16,
                   cursor: 'pointer', textAlign: 'left', width: '100%', boxSizing: 'border-box'
                 }}
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <div style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: 'var(--surface-tile-bg)', border: '1px solid var(--surface-tile-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: 42, height: 42, borderRadius: 12, background: 'var(--surface-tile-bg)', border: '1px solid var(--surface-tile-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   {item.icon}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>{item.title}</h3>
                   <p style={{ fontSize: 12.5, color: 'var(--text-muted)', margin: '2px 0 0 0' }}>{item.desc}</p>
                 </div>
-                <div style={{ padding: '4px 10px', borderRadius: 100, backgroundColor: 'var(--surface-tile-bg)', border: '1px solid var(--surface-tile-border)', fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', flexShrink: 0, whiteSpace: 'nowrap' }}>
+                <div style={{ padding: '4px 10px', borderRadius: 999, background: 'var(--surface-tile-bg)', border: '1px solid var(--surface-tile-border)', fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', flexShrink: 0, whiteSpace: 'nowrap' }}>
                   {item.cat}
                 </div>
               </motion.button>
             ))}
           </AnimatePresence>
-          {filtered.length === 0 && (
-            <div style={{ textAlign: 'center', padding: 40 }}>
-              <Calculator size={48} color="var(--text-muted)" style={{ opacity: 0.5, marginBottom: 16 }} />
-              <p style={{ color: 'var(--text-muted)', fontSize: 15 }}>Nenhum cálculo encontrado para "{search}"</p>
-            </div>
-          )}
         </div>
+        {filtered.length === 0 && (
+          <div style={{ textAlign: 'center', padding: 40 }}>
+            <Calculator size={48} color="var(--text-muted)" style={{ opacity: 0.5, marginBottom: 16 }} />
+            <p style={{ color: 'var(--text-muted)', fontSize: 15 }}>Nenhum cálculo encontrado para "{search}"</p>
+          </div>
+        )}
       </div>
     </div>
   );

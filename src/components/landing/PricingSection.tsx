@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Crown, Building2 } from 'lucide-react';
+import { Check, Crown, Building2 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { PLANS_CONFIG } from '../../config/plans';
 
@@ -31,111 +31,110 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
 
   const formatMoney = (v: number) => v.toFixed(2).replace('.', ',');
 
-  const handleSpotlightMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-  };
-
   return (
-    <section className="landing-section" id="planos">
+    <section className="landing-section landing-section--tinted" id="planos">
       <div className="landing-container">
-        <div className="section-header" style={{ marginBottom: 38 }}>
-          <h2 className="landing-section-title">
-            Planos claros e <span className="text-gradient">sem surpresas</span>
-          </h2>
-          <p className="landing-section-subtitle">
-            Comece no gratuito e faça upgrade apenas quando precisar de mais obras ou recursos.
-          </p>
-
-          <div style={{ display: 'flex', justifyContent: 'center', marginTop: 24 }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                backgroundColor: 'var(--surface-tile-bg)',
-                padding: 4,
-                borderRadius: 999,
-                border: '1px solid var(--surface-card-border)',
-              }}
-            >
-              {(['mensal', 'anual'] as const).map((cycle) => {
-                const active = billingCycle === cycle;
-                return (
-                  <button
-                    key={cycle}
-                    type="button"
-                    onClick={() => setBillingCycle(cycle)}
-                    style={{
-                      position: 'relative',
-                      padding: '9px 20px',
-                      borderRadius: 999,
-                      fontSize: 14,
-                      fontWeight: 700,
-                      border: 'none',
-                      background: 'transparent',
-                      color: active ? '#FFF' : 'var(--text-muted)',
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 6,
-                    }}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="billing-pill"
-                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                        style={{
-                          position: 'absolute',
-                          inset: 0,
-                          borderRadius: 999,
-                          background: 'var(--color-primary)',
-                          zIndex: 0,
-                        }}
-                      />
-                    )}
-                    <span style={{ position: 'relative', zIndex: 1 }}>
-                      {cycle === 'mensal' ? 'Mensal' : 'Anual'}
-                    </span>
-                    {cycle === 'anual' && (
-                      <span
-                        style={{
-                          position: 'relative',
-                          zIndex: 1,
-                          backgroundColor: active ? 'rgba(255,255,255,0.22)' : 'rgba(16,185,129,0.14)',
-                          color: active ? '#FFF' : '#10B981',
-                          padding: '2px 7px',
-                          borderRadius: 999,
-                          fontSize: 10.5,
-                          fontWeight: 800,
-                        }}
-                      >
-                        -20%
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 20, marginBottom: 40 }}>
+          <div className="section-header-left" style={{ marginBottom: 0 }}>
+            <div className="lp-eyebrow">
+              <span className="lp-eyebrow-line" />
+              <span>Planos e valores</span>
             </div>
+            <h2 className="landing-section-title">
+              Comece grátis e escale quando precisar
+            </h2>
+            <p className="landing-section-subtitle">
+              Sem fidelidade no plano mensal. Troque de plano ou cancele direto no menu do app.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'inline-flex',
+              background: 'var(--surface-tile-bg)',
+              padding: 4,
+              borderRadius: 12,
+              border: '1px solid var(--surface-card-border)',
+            }}
+          >
+            {(['mensal', 'anual'] as const).map((cycle) => {
+              const active = billingCycle === cycle;
+              return (
+                <button
+                  key={cycle}
+                  type="button"
+                  onClick={() => setBillingCycle(cycle)}
+                  style={{
+                    position: 'relative',
+                    padding: '8px 16px',
+                    borderRadius: 9,
+                    fontSize: 13.5,
+                    fontWeight: 600,
+                    border: 'none',
+                    background: 'transparent',
+                    color: active ? '#FFF' : 'var(--text-muted)',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                  }}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="billing-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        borderRadius: 9,
+                        background: 'var(--color-primary-gradient)',
+                        zIndex: 0,
+                      }}
+                    />
+                  )}
+                  <span style={{ position: 'relative', zIndex: 1 }}>
+                    {cycle === 'mensal' ? 'Mensal' : 'Anual'}
+                  </span>
+                  {cycle === 'anual' && (
+                    <span
+                      className="mono-num"
+                      style={{
+                        position: 'relative',
+                        zIndex: 1,
+                        backgroundColor: active ? 'rgba(255,255,255,0.22)' : 'var(--color-success-bg)',
+                        color: active ? '#FFF' : 'var(--color-success)',
+                        padding: '2px 6px',
+                        borderRadius: 6,
+                        fontSize: 10.5,
+                        fontWeight: 700,
+                      }}
+                    >
+                      -20%
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
         <div className="pricing-grid">
           {/* FREE */}
-          <div className="lp-card" onMouseMove={handleSpotlightMove}>
-            <h3 style={{ fontSize: 19, fontWeight: 800, color: 'var(--text-main)' }}>Gratuito</h3>
+          <div className="lp-card">
+            <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-main)' }}>Gratuito</h3>
             <p style={{ fontSize: 13.5, color: 'var(--text-muted)', marginTop: 4, marginBottom: 18 }}>
               Para testar e organizar 1 obra.
             </p>
-            <div style={{ marginBottom: 22 }}>
-              <span style={{ fontSize: 34, fontWeight: 900, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ marginBottom: 20 }}>
+              <span className="mono-num" style={{ fontSize: 30, fontWeight: 700, color: 'var(--text-main)' }}>
                 R$ 0
               </span>
-              <span style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>/mês</span>
+              <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>/mês</span>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 11, flex: 1 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
               {['1 Obra Ativa', 'Calculadoras Básicas', 'Financeiro Simples', 'PDF com Logomarca'].map((f) => (
-                <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                  <CheckCircle2 size={16} color="var(--text-muted)" style={{ flexShrink: 0, opacity: 0.7 }} />
+                <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Check size={15} color="var(--text-muted)" style={{ flexShrink: 0 }} />
                   <span style={{ fontSize: 13.5, color: 'var(--text-main)' }}>{f}</span>
                 </div>
               ))}
@@ -143,7 +142,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             <button
               type="button"
               className="btn-landing-secondary"
-              style={{ width: '100%', marginTop: 24, height: 44, borderRadius: 12 }}
+              style={{ width: '100%', marginTop: 24, height: 42 }}
               onClick={onSubscribe}
             >
               Começar Grátis
@@ -151,21 +150,21 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           </div>
 
           {/* BASIC */}
-          <div className="lp-card" onMouseMove={handleSpotlightMove}>
-            <h3 style={{ fontSize: 19, fontWeight: 800, color: 'var(--text-main)' }}>Básico</h3>
+          <div className="lp-card">
+            <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-main)' }}>Básico</h3>
             <p style={{ fontSize: 13.5, color: 'var(--text-muted)', marginTop: 4, marginBottom: 18 }}>
               Para reformas e serviços recorrentes.
             </p>
-            <div style={{ marginBottom: 22 }}>
-              <span style={{ fontSize: 32, fontWeight: 900, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ marginBottom: 20 }}>
+              <span className="mono-num" style={{ fontSize: 28, fontWeight: 700, color: 'var(--text-main)' }}>
                 R$ {formatMoney(billingCycle === 'anual' ? starterYearly : starterMonthly)}
               </span>
-              <span style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>/mês</span>
+              <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>/mês</span>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 11, flex: 1 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
               {['3 Obras Simultâneas', '15 Orçamentos / mês', '30 Clientes no CRM', 'Selo Verificado Connect'].map((f) => (
-                <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                  <CheckCircle2 size={16} color="#3B82F6" style={{ flexShrink: 0 }} />
+                <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Check size={15} color="#608BB8" style={{ flexShrink: 0 }} />
                   <span style={{ fontSize: 13.5, color: 'var(--text-main)' }}>{f}</span>
                 </div>
               ))}
@@ -173,7 +172,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             <button
               type="button"
               className="btn-landing-secondary"
-              style={{ width: '100%', marginTop: 24, height: 44, borderRadius: 12 }}
+              style={{ width: '100%', marginTop: 24, height: 42 }}
               onClick={onSubscribe}
             >
               Assinar Básico
@@ -183,47 +182,48 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           {/* PRO */}
           <div
             className="lp-card"
-            onMouseMove={handleSpotlightMove}
             style={{
-              border: '1.5px solid rgba(255, 107, 0, 0.58)',
-              boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 36px -10px rgba(255, 107, 0, 0.22)',
+              border: '1px solid rgba(217, 119, 69, 0.45)',
+              background:
+                'linear-gradient(180deg, rgba(217, 119, 69, 0.08) 0%, transparent 45%), var(--surface-card-bg)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-              <h3 style={{ fontSize: 20, fontWeight: 900, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 6 }}>
-                PRO <Crown size={17} color="#F59E0B" />
+              <h3 style={{ fontSize: 19, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                PRO <Crown size={16} color="var(--color-primary)" />
               </h3>
               <span
                 style={{
-                  background: 'var(--color-primary)',
-                  color: '#FFF',
-                  padding: '3px 9px',
-                  borderRadius: 999,
-                  fontSize: 10.5,
-                  fontWeight: 800,
+                  background: 'var(--color-primary-alpha)',
+                  border: '1px solid var(--border-glow)',
+                  color: 'var(--color-primary)',
+                  padding: '3px 8px',
+                  borderRadius: 6,
+                  fontSize: 11,
+                  fontWeight: 700,
                 }}
               >
                 Recomendado
               </span>
             </div>
             <p style={{ fontSize: 13.5, color: 'var(--text-muted)', marginTop: 4, marginBottom: 18 }}>
-              Uso completo com IA, PDF e destaque.
+              Uso completo com leitura de notas, PDF e destaque.
             </p>
-            <div style={{ marginBottom: 22 }}>
-              <span style={{ fontSize: 34, fontWeight: 900, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ marginBottom: 20 }}>
+              <span className="mono-num" style={{ fontSize: 30, fontWeight: 700, color: 'var(--text-main)' }}>
                 R$ {formatMoney(billingCycle === 'anual' ? proYearly : proMonthly)}
               </span>
-              <span style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>/mês</span>
+              <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>/mês</span>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 11, flex: 1 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
               {[
                 '10 Obras + PDF White-Label',
                 'Orçamentos Ilimitados',
-                'Copilot IA + Leitura de Notas',
+                'Assistente + Leitura de Notas',
                 'Destaque no Radar Connect',
               ].map((f) => (
-                <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                  <CheckCircle2 size={16} color="#10B981" style={{ flexShrink: 0 }} />
+                <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Check size={15} color="var(--color-success)" style={{ flexShrink: 0 }} />
                   <span style={{ fontSize: 13.5, color: 'var(--text-main)', fontWeight: 600 }}>{f}</span>
                 </div>
               ))}
@@ -231,7 +231,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             <button
               type="button"
               className="btn-landing-primary"
-              style={{ width: '100%', marginTop: 24, height: 44, borderRadius: 12 }}
+              style={{ width: '100%', marginTop: 24, height: 42 }}
               onClick={onSubscribe}
             >
               Assinar PRO
@@ -239,28 +239,28 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
           </div>
 
           {/* BUSINESS */}
-          <div className="lp-card" onMouseMove={handleSpotlightMove}>
-            <h3 style={{ fontSize: 19, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 6 }}>
-              Business <Building2 size={17} color="#8B5CF6" />
+          <div className="lp-card">
+            <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 6 }}>
+              Business <Building2 size={16} color="#C99542" />
             </h3>
             <p style={{ fontSize: 13.5, color: 'var(--text-muted)', marginTop: 4, marginBottom: 18 }}>
               Para construtoras e escritórios.
             </p>
-            <div style={{ marginBottom: 22 }}>
-              <span style={{ fontSize: 32, fontWeight: 900, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>
+            <div style={{ marginBottom: 20 }}>
+              <span className="mono-num" style={{ fontSize: 28, fontWeight: 700, color: 'var(--text-main)' }}>
                 R$ {formatMoney(billingCycle === 'anual' ? businessYearly : businessMonthly)}
               </span>
-              <span style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>/mês</span>
+              <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>/mês</span>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 11, flex: 1 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
               {[
                 'Obras Ilimitadas',
                 'Equipes e Permissões',
                 'BI Curva S & DRE por Obra',
                 'Posição TOP 1 Regional',
               ].map((f) => (
-                <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                  <CheckCircle2 size={16} color="#8B5CF6" style={{ flexShrink: 0 }} />
+                <div key={f} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <Check size={15} color="#C99542" style={{ flexShrink: 0 }} />
                   <span style={{ fontSize: 13.5, color: 'var(--text-main)' }}>{f}</span>
                 </div>
               ))}
@@ -268,7 +268,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({
             <button
               type="button"
               className="btn-landing-secondary"
-              style={{ width: '100%', marginTop: 24, height: 44, borderRadius: 12 }}
+              style={{ width: '100%', marginTop: 24, height: 42 }}
               onClick={onSubscribe}
             >
               Assinar Business

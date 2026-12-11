@@ -14,27 +14,27 @@ function OperationsCenterWidget({ onNavigate }: { onNavigate: (tab: string) => v
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.1 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
         <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
-          <MapPin size={18} color="#3B82F6" style={{ flexShrink: 0 }} />
+          <MapPin size={18} color="#608BB8" style={{ flexShrink: 0 }} />
           <span>Centro de Operações</span>
         </h3>
         <button
           onClick={() => onNavigate('centro-operacoes')}
-          style={{ background: 'none', border: 'none', color: '#3B82F6', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Abrir <ChevronRight size={14} />
         </button>
       </div>
 
-      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div>
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Comando Geral das Obras</span>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Indicadores em tempo real e mão de obra</span>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ minWidth: 0 }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Comando Geral das Obras</span>
+          <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Indicadores em tempo real e mão de obra</span>
         </div>
-        <button onClick={() => onNavigate('centro-operacoes')} className="btn-primary" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12 }}>
+        <button onClick={() => onNavigate('centro-operacoes')} className="btn-subtle" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
           Abrir
         </button>
       </div>
@@ -50,27 +50,27 @@ function CorporateFinanceWidget({ onNavigate }: { onNavigate: (tab: string) => v
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.15 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-          <DollarSign size={18} color="#10B981" />
-          Financeiro Corporativo
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
+          <DollarSign size={18} color="var(--color-success)" style={{ flexShrink: 0 }} />
+          <span>Financeiro Corporativo</span>
         </h3>
         <button
           onClick={() => onNavigate('financeiro-corporativo')}
-          style={{ background: 'none', border: 'none', color: '#10B981', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           DRE & Fluxo <ChevronRight size={14} />
         </button>
       </div>
 
-      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div>
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>DRE por Centro de Custo</span>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Margem de lucro por obra e despesas</span>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ minWidth: 0 }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>DRE por Centro de Custo</span>
+          <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Margem de lucro por obra e despesas</span>
         </div>
-        <button onClick={() => onNavigate('financeiro-corporativo')} className="btn-primary" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12, backgroundColor: '#10B981', border: 'none' }}>
+        <button onClick={() => onNavigate('financeiro-corporativo')} className="btn-subtle" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
           Ver DRE
         </button>
       </div>
@@ -86,27 +86,27 @@ function TeamsWidget({ onNavigate }: { onNavigate: (tab: string) => void }) {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.2 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-          <Users size={18} color="#8B5CF6" />
-          Equipes & Mão de Obra
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
+          <Users size={18} color="var(--color-primary)" style={{ flexShrink: 0 }} />
+          <span>Equipes & Mão de Obra</span>
         </h3>
         <button
           onClick={() => onNavigate('equipe')}
-          style={{ background: 'none', border: 'none', color: '#8B5CF6', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Alocar Equipes <ChevronRight size={14} />
         </button>
       </div>
 
-      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div>
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Distribuição nos Canteiros</span>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Movimentação e cadastro de equipes</span>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ minWidth: 0 }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Distribuição nos Canteiros</span>
+          <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Movimentação e cadastro de equipes</span>
         </div>
-        <button onClick={() => onNavigate('equipe')} className="btn-primary" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12 }}>
+        <button onClick={() => onNavigate('equipe')} className="btn-subtle" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
           Equipes
         </button>
       </div>
@@ -122,27 +122,27 @@ function ProcurementWidget({ onNavigate }: { onNavigate: (tab: string) => void }
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.25 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-          <ShoppingCart size={18} color="#F59E0B" />
-          Centro de Compras
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
+          <ShoppingCart size={18} color="#C99542" style={{ flexShrink: 0 }} />
+          <span>Centro de Compras</span>
         </h3>
         <button
           onClick={() => onNavigate('centro-compras')}
-          style={{ background: 'none', border: 'none', color: '#F59E0B', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Ver Cotações <ChevronRight size={14} />
         </button>
       </div>
 
-      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div>
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Fluxo em 6 Etapas</span>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Da solicitação até a conferência de insumos</span>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ minWidth: 0 }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Fluxo em 6 Etapas</span>
+          <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Da solicitação até a conferência de insumos</span>
         </div>
-        <button onClick={() => onNavigate('centro-compras')} className="btn-primary" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12, backgroundColor: '#F59E0B', border: 'none', color: '#FFF' }}>
+        <button onClick={() => onNavigate('centro-compras')} className="btn-subtle" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
           Compras
         </button>
       </div>
@@ -158,27 +158,27 @@ function BIWidget({ onNavigate }: { onNavigate: (tab: string) => void }) {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
         <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
-          <BarChart3 size={18} color="#06B6D4" style={{ flexShrink: 0 }} />
+          <BarChart3 size={18} color="#608BB8" style={{ flexShrink: 0 }} />
           <span>Indicadores BI (Curva S)</span>
         </h3>
         <button
           onClick={() => onNavigate('indicadores-bi')}
-          style={{ background: 'none', border: 'none', color: '#06B6D4', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Curva S <ChevronRight size={14} />
         </button>
       </div>
 
-      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div>
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Avanço Físico x Financeiro</span>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Desempenho consolidado de obras</span>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ minWidth: 0 }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Avanço Físico x Financeiro</span>
+          <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Desempenho consolidado de obras</span>
         </div>
-        <button onClick={() => onNavigate('indicadores-bi')} className="btn-primary" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12 }}>
+        <button onClick={() => onNavigate('indicadores-bi')} className="btn-subtle" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
           Abrir BI
         </button>
       </div>
@@ -194,27 +194,27 @@ function CorporateScheduleWidget({ onNavigate }: { onNavigate: (tab: string) => 
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.27 }}
       className="glass-panel"
-      style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
+      style={{ padding: 20, borderRadius: 18, marginBottom: 24 }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-          <Calendar size={18} color="#EAB308" />
-          Agenda Corporativa
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
+          <Calendar size={18} color="#C99542" style={{ flexShrink: 0 }} />
+          <span>Agenda Corporativa</span>
         </h3>
         <button
           onClick={() => onNavigate('agenda-completa')}
-          style={{ background: 'none', border: 'none', color: '#EAB308', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
+          style={{ background: 'none', border: 'none', color: 'var(--color-primary)', fontSize: 13, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Eventos Globais <ChevronRight size={14} />
         </button>
       </div>
 
-      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div>
-          <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Reuniões, Concretagens e Compras</span>
-          <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Cronograma executivo</span>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ minWidth: 0 }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>Reuniões, Concretagens e Compras</span>
+          <span style={{ fontSize: 11.5, color: 'var(--text-muted)' }}>Cronograma executivo</span>
         </div>
-        <button onClick={() => onNavigate('agenda-completa')} className="btn-primary" style={{ padding: '8px 14px', borderRadius: 10, fontSize: 12 }}>
+        <button onClick={() => onNavigate('agenda-completa')} className="btn-subtle" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
           Abrir Agenda
         </button>
       </div>

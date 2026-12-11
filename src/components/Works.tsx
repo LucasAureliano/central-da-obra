@@ -194,14 +194,14 @@ export function Works({ onWorkSelect }: WorksProps) {
         </div>
       ) : works.length === 0 ? (
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '12px 0 80px 0' }}>
-          <div className="glass-panel" style={{ width: '100%', maxWidth: 420, padding: '32px 24px', borderRadius: 24, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-            <div style={{ width: 80, height: 80, borderRadius: 40, backgroundColor: 'var(--color-primary-alpha)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20, boxShadow: '0 10px 30px rgba(255, 107, 0, 0.18)' }}>
-              {isOwner ? <Home size={40} color="var(--color-primary)" /> : <HardHat size={40} color="var(--color-primary)" />}
+          <div className="glass-panel" style={{ width: '100%', maxWidth: 420, padding: '28px 24px', borderRadius: 18, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+            <div style={{ width: 64, height: 64, borderRadius: 18, backgroundColor: 'var(--color-primary-alpha)', border: '1px solid var(--border-glow)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 18 }}>
+              {isOwner ? <Home size={30} color="var(--color-primary)" /> : <HardHat size={30} color="var(--color-primary)" />}
             </div>
-            <h2 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-main)', marginBottom: 10 }}>
+            <h2 style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-main)', marginBottom: 8 }}>
               {isOwner ? 'Nenhuma Obra Cadastrada' : 'Nenhuma Obra Ativa'}
             </h2>
-            <p style={{ fontSize: 15, color: 'var(--text-muted)', maxWidth: 320, lineHeight: 1.55, margin: '0 0 24px 0' }}>
+            <p style={{ fontSize: 14, color: 'var(--text-muted)', maxWidth: 320, lineHeight: 1.55, margin: '0 0 22px 0' }}>
               {isOwner 
                 ? 'Comece adicionando sua construção para acompanhar progresso, custos e cronograma.'
                 : 'Centralize a gestão de custos, equipes e cronogramas. Comece agora adicionando seu primeiro projeto.'}
@@ -209,11 +209,11 @@ export function Works({ onWorkSelect }: WorksProps) {
             <button 
               onClick={() => setIsModalOpen(true)}
               className="btn-primary hover-scale" 
-              style={{ width: '100%', height: 52, borderRadius: 16, fontSize: 15, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, boxShadow: '0 8px 24px rgba(255, 107, 0, 0.25)' }}
+              style={{ width: '100%', height: 48, borderRadius: 12, fontSize: 14.5, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
             >
-              <Plus size={20} />
+              <Plus size={18} />
               <span>{isOwner ? 'Criar Minha Obra' : 'Criar Minha Primeira Obra'}</span>
-              <ArrowRight size={18} />
+              <ArrowRight size={17} />
             </button>
           </div>
         </div>
@@ -251,12 +251,12 @@ export function Works({ onWorkSelect }: WorksProps) {
                   <div className={`card-premium card-premium-interactive animate-stagger-${Math.min((index + 1), 5)}`} style={{ padding: 0, position: 'relative' }} onClick={() => onWorkSelect(work.id)}>
                   
                   {/* Image Header */}
-                  <div style={{ height: 120, position: 'relative', borderTopLeftRadius: 24, borderTopRightRadius: 24, overflow: 'hidden' }}>
+                  <div style={{ height: 120, position: 'relative', borderTopLeftRadius: 18, borderTopRightRadius: 18, overflow: 'hidden' }}>
                     {work.image ? (
                       <img src={work.image} alt={work.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
-                      <div style={{ width: '100%', height: '100%', backgroundColor: work.colorTheme || 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        {isOwner ? <Home size={40} color="rgba(255,255,255,0.8)" /> : <HardHat size={40} color="rgba(255,255,255,0.8)" />}
+                      <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #242A36 0%, #161A22 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        {isOwner ? <Home size={36} color="rgba(255,255,255,0.28)" /> : <HardHat size={36} color="rgba(255,255,255,0.28)" />}
                       </div>
                     )}
                     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%)' }} />

@@ -98,7 +98,7 @@ export function LandingPage({ onLogin, onRegister, theme, onToggleTheme }: Landi
 
       <PricingSection onSubscribe={onRegister} />
 
-      <FaqSection />
+      <FaqSection onRegister={onRegister} />
 
       <InstitutionalFooter theme={theme} onLogin={onLogin} onNavigate={(page) => setSubPage(page)} />
     </div>

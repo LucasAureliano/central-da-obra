@@ -10,10 +10,10 @@ export function CalculatorsCentralWidget({ onNavigate }: CalculatorsCentralWidge
   const [searchTerm, setSearchTerm] = useState('');
 
   const shortcuts = [
-    { id: 'pintura', name: 'Pintura', icon: PaintBucket, color: '#3B82F6' },
-    { id: 'piso', name: 'Piso / Revestimento', icon: Grid, color: '#F59E0B' },
-    { id: 'concreto', name: 'Concreto', icon: Box, color: '#6366F1' },
-    { id: 'alvenaria', name: 'Alvenaria', icon: BoxSelect, color: '#10B981' },
+    { id: 'pintura', name: 'Pintura', icon: PaintBucket, color: '#608BB8' },
+    { id: 'piso', name: 'Piso / Revestimento', icon: Grid, color: '#C99542' },
+    { id: 'concreto', name: 'Concreto', icon: Box, color: '#D97745' },
+    { id: 'alvenaria', name: 'Alvenaria', icon: BoxSelect, color: '#4DA382' },
   ];
 
   const handleSearch = (e: React.FormEvent) => {
@@ -29,7 +29,7 @@ export function CalculatorsCentralWidget({ onNavigate }: CalculatorsCentralWidge
       animate={{ opacity: 1, scale: 1 }} 
       transition={{ delay: 0.1 }}
       className="glass-panel" 
-      style={{ padding: 24, borderRadius: 24, marginBottom: 24, position: 'relative', overflow: 'hidden' }}
+      style={{ padding: 22, borderRadius: 18, marginBottom: 24, position: 'relative', overflow: 'hidden' }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
         <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8 }}>

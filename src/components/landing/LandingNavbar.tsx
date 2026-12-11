@@ -47,36 +47,34 @@ export function LandingNavbar({
           <motion.a
             href="/"
             style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
             <Logo variant="horizontal" theme={theme} />
           </motion.a>
           <div className="desktop-only">
-            <motion.button
+            <button
               type="button"
               className="btn-icon"
               style={{
-                width: 38,
-                height: 38,
-                borderRadius: 19,
+                width: 36,
+                height: 36,
+                borderRadius: 10,
                 color: 'var(--text-main)',
                 background: 'var(--surface-tile-bg)',
                 border: '1px solid var(--surface-card-border)',
               }}
               onClick={handleThemeToggle}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.9, rotate: 180 }}
               aria-label="Alternar tema claro ou escuro"
             >
-              {theme === 'dark' ? <Sun size={18} color="#FFB800" /> : <Moon size={18} color="#4F46E5" />}
-            </motion.button>
+              {theme === 'dark' ? <Sun size={16} color="#D99B38" /> : <Moon size={16} color="var(--text-main)" />}
+            </button>
           </div>
         </div>
 
         <div className="nav-center mobile-hidden">
           <a href="/#o-que-faz" onClick={(e) => handleScrollTo(e, 'o-que-faz')} className="landing-nav-link">
-            O que faz
+            Plataforma
           </a>
           <a href="/#para-quem" onClick={(e) => handleScrollTo(e, 'para-quem')} className="landing-nav-link">
             Para quem
@@ -84,57 +82,55 @@ export function LandingNavbar({
           <a href="/#planos" onClick={(e) => handleScrollTo(e, 'planos')} className="landing-nav-link">
             Planos
           </a>
+          <a href="/#faq" onClick={(e) => handleScrollTo(e, 'faq')} className="landing-nav-link">
+            Dúvidas
+          </a>
         </div>
 
         <div className="nav-right mobile-hidden">
-          <motion.button
+          <button
             type="button"
             onClick={onLogin}
             className="landing-nav-link"
             style={{ color: 'var(--text-main)', fontWeight: 600, padding: '8px 12px' }}
-            whileTap={{ scale: 0.96 }}
           >
             Entrar
-          </motion.button>
-          <motion.button
+          </button>
+          <button
             type="button"
             onClick={onRegister}
             className="btn-landing-primary"
-            style={{ height: 40, padding: '0 18px', fontSize: 14 }}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.96 }}
+            style={{ height: 38, padding: '0 16px', fontSize: 13.5, borderRadius: 10 }}
           >
-            Começar grátis
-          </motion.button>
+            Criar conta
+          </button>
         </div>
 
         <div className="nav-mobile-only">
-          <motion.button
+          <button
             type="button"
             className="btn-icon"
             style={{
-              width: 38,
-              height: 38,
-              borderRadius: 19,
+              width: 36,
+              height: 36,
+              borderRadius: 10,
               color: 'var(--text-main)',
               background: 'var(--surface-tile-bg)',
               border: '1px solid var(--surface-card-border)',
             }}
             onClick={handleThemeToggle}
-            whileTap={{ scale: 0.9, rotate: 180 }}
             aria-label="Alternar tema"
           >
-            {theme === 'dark' ? <Sun size={18} color="#FFB800" /> : <Moon size={18} color="#4F46E5" />}
-          </motion.button>
-          <motion.button
+            {theme === 'dark' ? <Sun size={16} color="#D99B38" /> : <Moon size={16} color="var(--text-main)" />}
+          </button>
+          <button
             type="button"
             onClick={onLogin}
             className="btn-landing-primary"
-            style={{ height: 38, padding: '0 16px', fontSize: 13.5 }}
-            whileTap={{ scale: 0.96 }}
+            style={{ height: 36, padding: '0 14px', fontSize: 13, borderRadius: 10 }}
           >
             Entrar
-          </motion.button>
+          </button>
         </div>
       </div>
     </nav>

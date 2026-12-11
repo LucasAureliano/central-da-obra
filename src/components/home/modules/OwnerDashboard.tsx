@@ -32,22 +32,23 @@ function RaioXModal({ isOpen, onClose, _primaryWork, stagesInfo, budget, spent }
         </button>
         
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
-          <div style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: 'rgba(59, 130, 246, 0.15)', color: '#3B82F6', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Activity size={24} />
+          <div style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: 'rgba(96, 139, 184, 0.14)', border: '1px solid var(--surface-tile-border)', color: '#608BB8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Activity size={22} />
           </div>
           <div>
-            <h2 style={{ fontSize: 20, fontWeight: 900, color: 'var(--text-main)', margin: 0 }}>Raio-X da Obra</h2>
+            <h2 style={{ fontSize: 19, fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>Raio-X da Obra</h2>
             <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>Diagnóstico instantâneo</p>
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {/* Diagnóstico Financeiro */}
-          <div style={{ padding: 14, borderRadius: 16, backgroundColor: 'var(--bg-elevated)', borderLeft: `4px solid ${balance >= 0 ? '#10B981' : '#EF4444'}` }}>
-            <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--text-main)', display: 'block', marginBottom: 2 }}>
-              {balance >= 0 ? '🟢 Financeiro Saudável' : '🔴 Orçamento Ultrapassado'}
+          <div className="metric-tile" style={{ padding: 14, borderRadius: 14, borderLeft: `3px solid ${balance >= 0 ? 'var(--color-success)' : 'var(--color-danger)'}` }}>
+            <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
+              <CheckCircle size={15} color={balance >= 0 ? 'var(--color-success)' : 'var(--color-danger)'} />
+              {balance >= 0 ? 'Financeiro Saudável' : 'Orçamento Ultrapassado'}
             </span>
-            <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.45 }}>
               {balance >= 0 
                 ? `Você tem um saldo positivo de ${formatCurrency(balance)} para concluir a obra.` 
                 : `Você ultrapassou o orçamento em ${formatCurrency(Math.abs(balance))}.`}
@@ -55,24 +56,26 @@ function RaioXModal({ isOpen, onClose, _primaryWork, stagesInfo, budget, spent }
           </div>
 
           {/* Diagnóstico de Cronograma */}
-          <div style={{ padding: 14, borderRadius: 16, backgroundColor: 'var(--bg-elevated)', borderLeft: `4px solid ${stagesInfo.nextStage ? '#F59E0B' : '#10B981'}` }}>
-            <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--text-main)', display: 'block', marginBottom: 2 }}>
-              {stagesInfo.nextStage ? '🟡 Cronograma em Andamento' : '🟢 Cronograma Concluído'}
+          <div className="metric-tile" style={{ padding: 14, borderRadius: 14, borderLeft: `3px solid ${stagesInfo.nextStage ? 'var(--color-warning)' : 'var(--color-success)'}` }}>
+            <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
+              <Activity size={15} color={stagesInfo.nextStage ? 'var(--color-warning)' : 'var(--color-success)'} />
+              {stagesInfo.nextStage ? 'Cronograma em Andamento' : 'Cronograma Concluído'}
             </span>
-            <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.45 }}>
               {stagesInfo.nextStage 
                 ? `A etapa atual é "${stagesInfo.nextStage}". Faltam ${stagesInfo.total - stagesInfo.completed} etapas.` 
                 : 'Todas as etapas cadastradas foram concluídas.'}
             </span>
           </div>
 
-          {/* Compras Pendentes (Mockado simples pro contexto atual) */}
-          <div style={{ padding: 14, borderRadius: 16, backgroundColor: 'var(--bg-elevated)', borderLeft: '4px solid #F59E0B' }}>
-            <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--text-main)', display: 'block', marginBottom: 2 }}>
-              🟡 Compras
+          {/* Compras Pendentes */}
+          <div className="metric-tile" style={{ padding: 14, borderRadius: 14, borderLeft: '3px solid var(--color-warning)' }}>
+            <span style={{ fontSize: 13.5, fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
+              <ShoppingCart size={15} color="var(--color-warning)" />
+              Lista de Compras
             </span>
-            <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>
-              Existem compras pendentes de aprovação que podem impactar a próxima etapa.
+            <span style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.45 }}>
+              Acompanhe os materiais pendentes de compra antes do início da próxima etapa.
             </span>
           </div>
         </div>
@@ -120,24 +123,24 @@ function MinhaObraWidget({ onNavigate, primaryWork, totalSpent }: { onNavigate: 
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.1 }}
       className="glass-panel"
-      style={{ borderRadius: 24, marginBottom: 24, overflow: 'hidden' }}
+      style={{ borderRadius: 18, marginBottom: 24, overflow: 'hidden' }}
     >
       {/* Banner */}
       <div style={{ height: 120, position: 'relative' }}>
         {primaryWork.image ? (
           <img src={primaryWork.image} alt={primaryWork.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         ) : (
-          <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${primaryWork.colorTheme || '#3B82F6'}, ${primaryWork.colorTheme || '#3B82F6'}CC)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Home size={40} color="rgba(255,255,255,0.3)" />
+          <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #242A36 0%, #161A22 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Home size={38} color="rgba(255,255,255,0.28)" />
           </div>
         )}
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 60%, transparent 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(13,15,19,0.75) 0%, rgba(13,15,19,0.22) 60%, transparent 100%)' }} />
         
         {/* Name + Badge */}
         <div style={{ position: 'absolute', bottom: 12, left: 16, right: 16 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-            <Star size={12} color="#FCD34D" fill="#FCD34D" />
-            <span style={{ fontSize: 10, fontWeight: 700, color: '#FCD34D', textTransform: 'uppercase', letterSpacing: 1 }}>Obra Principal</span>
+            <Star size={12} color="#D99B38" fill="#D99B38" />
+            <span style={{ fontSize: 10, fontWeight: 700, color: '#D99B38', textTransform: 'uppercase', letterSpacing: 1 }}>Obra Principal</span>
           </div>
           <h3 style={{ fontSize: 18, fontWeight: 800, color: '#FFF', margin: 0 }}>{primaryWork.name}</h3>
         </div>
@@ -148,14 +151,14 @@ function MinhaObraWidget({ onNavigate, primaryWork, totalSpent }: { onNavigate: 
         <div style={{ marginBottom: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
             <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>Progresso Geral</span>
-            <span style={{ fontSize: 18, fontWeight: 800, color: 'var(--color-primary)' }}>{progress}%</span>
+            <span className="mono-num" style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-primary)' }}>{progress}%</span>
           </div>
-          <div style={{ height: 8, backgroundColor: 'var(--bg-elevated)', borderRadius: 4, overflow: 'hidden' }}>
+          <div style={{ height: 7, backgroundColor: 'var(--bg-elevated)', borderRadius: 4, overflow: 'hidden' }}>
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
-              transition={{ duration: 1, delay: 0.3 }}
-              style={{ height: '100%', backgroundColor: progress === 100 ? '#10B981' : 'var(--color-primary)', borderRadius: 4 }}
+              transition={{ duration: 0.9, delay: 0.2 }}
+              style={{ height: '100%', background: progress === 100 ? 'var(--color-success)' : 'var(--color-primary-gradient)', borderRadius: 4 }}
             />
           </div>
         </div>
@@ -164,15 +167,15 @@ function MinhaObraWidget({ onNavigate, primaryWork, totalSpent }: { onNavigate: 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 16 }}>
           <div className="metric-tile" style={{ padding: 10, borderRadius: 12, textAlign: 'center' }}>
             <span style={{ fontSize: 10, color: 'var(--text-muted)', display: 'block', marginBottom: 2 }}>Orçamento</span>
-            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>{budget > 0 ? fmt(budget) : '—'}</span>
+            <span className="mono-num" style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--text-main)' }}>{budget > 0 ? fmt(budget) : '—'}</span>
           </div>
           <div className="metric-tile" style={{ padding: 10, borderRadius: 12, textAlign: 'center' }}>
             <span style={{ fontSize: 10, color: 'var(--text-muted)', display: 'block', marginBottom: 2 }}>Gasto</span>
-            <span style={{ fontSize: 13, fontWeight: 700, color: '#EF4444', fontVariantNumeric: 'tabular-nums' }}>{spent > 0 ? fmt(spent) : '—'}</span>
+            <span className="mono-num" style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--color-danger)' }}>{spent > 0 ? fmt(spent) : '—'}</span>
           </div>
           <div className="metric-tile" style={{ padding: 10, borderRadius: 12, textAlign: 'center' }}>
             <span style={{ fontSize: 10, color: 'var(--text-muted)', display: 'block', marginBottom: 2 }}>Saldo</span>
-            <span style={{ fontSize: 13, fontWeight: 700, color: saldo >= 0 ? '#10B981' : '#EF4444', fontVariantNumeric: 'tabular-nums' }}>{budget > 0 ? fmt(saldo) : '—'}</span>
+            <span className="mono-num" style={{ fontSize: 12.5, fontWeight: 700, color: saldo >= 0 ? 'var(--color-success)' : 'var(--color-danger)' }}>{budget > 0 ? fmt(saldo) : '—'}</span>
           </div>
         </div>
 
@@ -380,22 +383,53 @@ function NoPrimaryWorkState({ onNavigate }: { onNavigate: (tab: string) => void 
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       className="glass-panel"
-      style={{ padding: 32, borderRadius: 24, marginBottom: 24, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}
+      style={{ padding: 24, borderRadius: 18, marginBottom: 24, display: 'flex', flexDirection: 'column', gap: 18 }}
     >
-      <div style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: 'var(--color-primary-alpha)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Home size={36} color="var(--color-primary)" />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+        <div style={{ width: 52, height: 52, borderRadius: 14, backgroundColor: 'var(--color-primary-alpha)', border: '1px solid var(--border-glow)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <Home size={24} color="var(--color-primary)" />
+        </div>
+        <div style={{ flex: 1, minWidth: 200 }}>
+          <h3 style={{ fontSize: 19, fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
+            Comece organizando sua primeira obra
+          </h3>
+          <p style={{ fontSize: 13.5, color: 'var(--text-muted)', lineHeight: 1.5, margin: '4px 0 0 0' }}>
+            Centralize orçamento, despesas por nota fiscal e cronograma em um único painel.
+          </p>
+        </div>
       </div>
-      <h3 style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>Nenhuma Obra Cadastrada</h3>
-      <p style={{ fontSize: 14, color: 'var(--text-muted)', maxWidth: 280, lineHeight: 1.5, margin: 0 }}>
-        Crie sua primeira obra para começar a acompanhar o progresso, custos e cronograma da sua construção.
-      </p>
-      <button
-        onClick={() => onNavigate('obras')}
-        className="btn-primary"
-        style={{ padding: '12px 24px', borderRadius: 14, fontSize: 15, marginTop: 8, display: 'flex', alignItems: 'center', gap: 8 }}
-      >
-        <Home size={18} /> Criar Minha Obra
-      </button>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
+        {[
+          { num: '01', label: 'Cadastre o orçamento' },
+          { num: '02', label: 'Controle gastos e notas' },
+          { num: '03', label: 'Acompanhe o cronograma' },
+        ].map((step) => (
+          <div key={step.num} className="metric-tile" style={{ padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span className="mono-num" style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--color-primary)', padding: '3px 7px', borderRadius: 6, background: 'var(--color-primary-alpha)' }}>
+              {step.num}
+            </span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-main)' }}>{step.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <button
+          onClick={() => onNavigate('obras')}
+          className="btn-primary"
+          style={{ padding: '0 20px', fontSize: 14 }}
+        >
+          <Home size={16} /> Criar Minha Obra
+        </button>
+        <button
+          onClick={() => onNavigate('calculos')}
+          className="btn-secondary"
+          style={{ padding: '0 18px', fontSize: 14 }}
+        >
+          Explorar Calculadoras
+        </button>
+      </div>
     </motion.div>
   );
 }
@@ -437,8 +471,8 @@ export function OwnerDashboard({ onNavigate }: { onNavigate: (tab: string) => vo
         renderWidget={renderWidget}
         widgetNames={WIDGET_NAMES}
       >
-        {/* Fixed header section */}
-        <InsightsWidget onNavigate={onNavigate} />
+        {/* Fixed header section — only show insights when works exist to avoid empty duplicate banner */}
+        {works.length > 0 && <InsightsWidget onNavigate={onNavigate} />}
 
         {/* Primary work selector header */}
         {works.length > 0 && primaryWork && (
