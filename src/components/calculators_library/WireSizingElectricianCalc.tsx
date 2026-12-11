@@ -673,37 +673,37 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
   };
 
   return (
-    <div style={{ maxWidth: 1080, margin: '0 auto', padding: '24px 16px', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ width: '100%', maxWidth: 1080, margin: '0 auto', padding: '20px 16px 100px 16px', minHeight: '100vh', display: 'flex', flexDirection: 'column', boxSizing: 'border-box', overflowX: 'hidden' }}>
       
       {/* HEADER */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24, gap: 16 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20, gap: 12, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, flex: '1 1 240px' }}>
           {onBack && (
             <button 
               onClick={onBack}
-              style={{ width: 40, height: 40, borderRadius: 20, border: '1px solid var(--border-subtle)', background: 'var(--bg-elevated)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-main)' }}
+              style={{ width: 40, height: 40, borderRadius: 20, border: '1px solid var(--border-subtle)', background: 'var(--bg-elevated)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-main)', flexShrink: 0 }}
             >
               <ArrowLeft size={18} />
             </button>
           )}
-          <div style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: 'rgba(234, 179, 8, 0.15)', color: '#EAB308', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Zap size={24} />
+          <div style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: 'rgba(234, 179, 8, 0.15)', color: '#EAB308', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <Zap size={22} />
           </div>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <h1 style={{ fontSize: 22, fontWeight: 800, margin: 0, color: 'var(--text-main)' }}>Dimensionador Elétrico & Cargas</h1>
-              <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 8, backgroundColor: 'rgba(234, 179, 8, 0.15)', color: '#EAB308', fontWeight: 800 }}>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <h1 style={{ fontSize: 'clamp(18px, 4.5vw, 22px)', fontWeight: 800, margin: 0, color: 'var(--text-main)' }}>Dimensionador Elétrico & Cargas</h1>
+              <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 8, backgroundColor: 'rgba(234, 179, 8, 0.15)', color: '#EAB308', fontWeight: 800, whiteSpace: 'nowrap' }}>
                 NBR 5410
               </span>
             </div>
-            <p style={{ margin: '2px 0 0 0', color: 'var(--text-muted)', fontSize: 13 }}>
-              Metragem, Queda de Tensão, Fio Correto, Chuveiros e Corrente de Aparelhos
+            <p style={{ margin: '2px 0 0 0', color: 'var(--text-muted)', fontSize: 12.5 }}>
+              Metragem, Queda de Tensão, Fio Correto e Chuveiros
             </p>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
           <button 
             onClick={handleExportPDF}
             className="btn-secondary"
@@ -726,71 +726,77 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
       </div>
 
       {/* NAVIGATION TABS */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: 24, borderBottom: '1px solid var(--border-subtle)', paddingBottom: 8, overflowX: 'auto' }}>
+      <div className="hide-scrollbar" style={{ display: 'flex', gap: 8, marginBottom: 20, borderBottom: '1px solid var(--border-subtle)', paddingBottom: 10, overflowX: 'auto', width: '100%' }}>
         <button
           onClick={() => setActiveTab('dimensionador')}
           style={{
-            padding: '10px 18px',
+            padding: '10px 14px',
             borderRadius: 12,
             border: 'none',
             background: activeTab === 'dimensionador' ? 'var(--color-primary)' : 'transparent',
             color: activeTab === 'dimensionador' ? '#FFF' : 'var(--text-muted)',
             fontWeight: 700,
-            fontSize: 14,
+            fontSize: 13,
             display: 'flex',
             alignItems: 'center',
             gap: 8,
             cursor: 'pointer',
-            transition: 'all 0.2s'
+            transition: 'all 0.2s',
+            whiteSpace: 'nowrap',
+            flexShrink: 0
           }}
         >
-          <Zap size={18} /> Dimensionador NBR 5410
+          <Zap size={16} /> Dimensionador NBR 5410
         </button>
 
         <button
           onClick={() => setActiveTab('aparelhos')}
           style={{
-            padding: '10px 18px',
+            padding: '10px 14px',
             borderRadius: 12,
             border: 'none',
             background: activeTab === 'aparelhos' ? 'var(--color-primary)' : 'transparent',
             color: activeTab === 'aparelhos' ? '#FFF' : 'var(--text-muted)',
             fontWeight: 700,
-            fontSize: 14,
+            fontSize: 13,
             display: 'flex',
             alignItems: 'center',
             gap: 8,
             cursor: 'pointer',
-            transition: 'all 0.2s'
+            transition: 'all 0.2s',
+            whiteSpace: 'nowrap',
+            flexShrink: 0
           }}
         >
-          <Search size={18} /> Tabela de Cargas & Chuveiros ({APPLIANCE_DATABASE.length})
+          <Search size={16} /> Tabela de Cargas ({APPLIANCE_DATABASE.length})
         </button>
 
         <button
           onClick={() => { setActiveTab('materiais'); fetchPrices(); }}
           style={{
-            padding: '10px 18px',
+            padding: '10px 14px',
             borderRadius: 12,
             border: 'none',
             background: activeTab === 'materiais' ? 'var(--color-primary)' : 'transparent',
             color: activeTab === 'materiais' ? '#FFF' : 'var(--text-muted)',
             fontWeight: 700,
-            fontSize: 14,
+            fontSize: 13,
             display: 'flex',
             alignItems: 'center',
             gap: 8,
             cursor: 'pointer',
-            transition: 'all 0.2s'
+            transition: 'all 0.2s',
+            whiteSpace: 'nowrap',
+            flexShrink: 0
           }}
         >
-          <ShoppingCart size={18} /> Lista de Materiais & Preços
+          <ShoppingCart size={16} /> Materiais & Preços
         </button>
       </div>
 
       {/* TAB 1: DIMENSIONADOR NBR 5410 */}
       {activeTab === 'dimensionador' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 20, width: '100%' }}>
           
           {/* COLUMN 1: FORM INPUTS */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -846,9 +852,9 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
                 2. Parâmetros Elétricos e Metragem
               </label>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 12 }}>
                 {/* Voltage */}
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: 6 }}>Tensão da Rede</label>
                   <select 
                     value={voltage} 
@@ -863,7 +869,7 @@ export function WireSizingElectricianCalc({ onBack, onNavigate }: WireSizingProp
                 </div>
 
                 {/* Phase Type */}
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-muted)', display: 'block', marginBottom: 6 }}>Tipo de Circuito</label>
                   <select 
                     value={phaseType} 

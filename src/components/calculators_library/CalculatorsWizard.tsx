@@ -78,30 +78,30 @@ export function CalculatorsWizard({ onNavigate, initialQuery }: CalculatorsWizar
   );
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: 'var(--bg-base)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', background: 'transparent' }}>
       {/* Fake Wizard Header to make it feel like Step 0 */}
-      <div style={{ padding: '20px', display: 'flex', alignItems: 'center', gap: 12, borderBottom: '1px solid var(--border-subtle)', position: 'sticky', top: 0, backgroundColor: 'var(--bg-base)', zIndex: 10 }}>
-        <div style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: 'var(--color-primary-alpha)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Calculator size={24} />
+      <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 12, borderBottom: '1px solid var(--border-subtle)', position: 'sticky', top: 0, backgroundColor: 'var(--bg-glass)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', zIndex: 10 }}>
+        <div style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: 'var(--color-primary-alpha)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <Calculator size={22} />
         </div>
-        <div>
+        <div style={{ minWidth: 0 }}>
           <h2 style={{ fontSize: 18, fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.2 }}>Assistente de Cálculos</h2>
-          <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>O que você deseja calcular?</p>
+          <p style={{ fontSize: 13, color: 'var(--text-muted)', margin: 0 }}>O que você deseja calcular?</p>
         </div>
       </div>
 
-      <div style={{ padding: 24, paddingBottom: 100, flex: 1 }}>
-        <div className="glass-panel" style={{ padding: '12px 20px', borderRadius: 100, display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24, border: '1px solid var(--border-subtle)', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
-          <Search size={20} color="var(--color-primary)" />
+      <div style={{ padding: '20px 16px', paddingBottom: 110, flex: 1, width: '100%', boxSizing: 'border-box' }}>
+        <div className="glass-panel" style={{ padding: '10px 16px', borderRadius: 100, display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
+          <Search size={18} color="var(--color-primary)" style={{ flexShrink: 0 }} />
           <input 
             type="text" 
             placeholder="Pesquise: Pintura, Piso, Concreto..." 
             value={search}
             onChange={e => setSearch(e.target.value)}
-            style={{ border: 'none', background: 'transparent', outline: 'none', color: 'var(--text-main)', flex: 1, fontSize: 16 }}
+            style={{ border: 'none', background: 'transparent', outline: 'none', color: 'var(--text-main)', flex: 1, minWidth: 0, fontSize: 15 }}
           />
           {search && (
-            <button onClick={() => setSearch('')} style={{ background: 'var(--bg-elevated)', border: 'none', width: 28, height: 28, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', cursor: 'pointer' }}>
+            <button onClick={() => setSearch('')} style={{ background: 'var(--bg-elevated)', border: 'none', width: 28, height: 28, borderRadius: 14, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)', cursor: 'pointer', flexShrink: 0 }}>
               <X size={16} />
             </button>
           )}
@@ -116,23 +116,22 @@ export function CalculatorsWizard({ onNavigate, initialQuery }: CalculatorsWizar
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.2, delay: index * 0.03 }}
                 onClick={() => setActiveCalc(item.id)}
-                className="glass-panel"
+                className="glass-panel spotlight-card"
                 style={{
-                  display: 'flex', alignItems: 'center', gap: 16, padding: '16px 20px', borderRadius: 20,
-                  border: '1px solid var(--border-subtle)', cursor: 'pointer', textAlign: 'left',
-                  backgroundColor: 'var(--bg-glass)'
+                  display: 'flex', alignItems: 'center', gap: 12, padding: '14px 16px', borderRadius: 20,
+                  cursor: 'pointer', textAlign: 'left', width: '100%', boxSizing: 'border-box'
                 }}
-                whileHover={{ scale: 1.01, backgroundColor: 'var(--bg-surface)' }}
+                whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <div style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: 'var(--bg-elevated)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: 'var(--surface-tile-bg)', border: '1px solid var(--surface-tile-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   {item.icon}
                 </div>
-                <div style={{ flex: 1 }}>
-                  <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-main)' }}>{item.title}</h3>
-                  <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>{item.desc}</p>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-main)', margin: 0 }}>{item.title}</h3>
+                  <p style={{ fontSize: 12.5, color: 'var(--text-muted)', margin: '2px 0 0 0' }}>{item.desc}</p>
                 </div>
-                <div style={{ padding: '4px 10px', borderRadius: 100, backgroundColor: 'var(--bg-elevated)', fontSize: 11, fontWeight: 600, color: 'var(--text-muted)' }}>
+                <div style={{ padding: '4px 10px', borderRadius: 100, backgroundColor: 'var(--surface-tile-bg)', border: '1px solid var(--surface-tile-border)', fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', flexShrink: 0, whiteSpace: 'nowrap' }}>
                   {item.cat}
                 </div>
               </motion.button>

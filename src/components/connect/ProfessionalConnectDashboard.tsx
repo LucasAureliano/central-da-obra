@@ -247,7 +247,7 @@ export function ProfessionalConnectDashboard({ onNavigate }: { onNavigate: (tab:
               backgroundColor: activeTab === t.id ? 'var(--color-primary)' : 'var(--bg-glass)',
               color: activeTab === t.id ? '#FFF' : 'var(--text-main)',
               border: '1px solid',
-              borderColor: activeTab === t.id ? 'var(--color-primary)' : 'var(--border-light)',
+              borderColor: activeTab === t.id ? 'var(--color-primary)' : 'var(--surface-card-border)',
               display: 'flex',
               alignItems: 'center',
               gap: 8,

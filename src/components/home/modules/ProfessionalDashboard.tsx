@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Users, FileText, HardHat, ChevronRight, Ruler, Percent, Camera, FileOutput } from 'lucide-react';
+import { Users, FileText, HardHat, ChevronRight, Ruler, Percent, Camera, FileOutput, Zap } from 'lucide-react';
 import { InsightsWidget } from './InsightsWidget';
 import { AgendaWidget } from './AgendaWidget';
 import { ServiceFinanceWidget } from './ServiceFinanceWidget';
@@ -215,6 +215,10 @@ function PortfolioWidget({ onNavigate }: { onNavigate: (tab: string) => void }) 
 }
 
 export function ProfessionalDashboard({ onNavigate }: { onNavigate: (tab: string) => void }) {
+  const { profile } = useAuth();
+  const userSpecialty = String((profile as any)?.specialty || localStorage.getItem('pendingSpecialty') || '').toLowerCase();
+  const isElectrician = userSpecialty.includes('eletric') || userSpecialty.includes('elétric');
+
   const DEFAULT_ORDER = [
     'crm',
     'medicao',
@@ -250,6 +254,59 @@ export function ProfessionalDashboard({ onNavigate }: { onNavigate: (tab: string
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
+      {isElectrician && (
+        <div style={{ padding: '24px 20px 0 20px' }}>
+          <motion.div
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.99 }}
+            onClick={() => onNavigate('dimensionamento-eletrico')}
+            className="glass-panel"
+            style={{
+              padding: '18px 20px',
+              borderRadius: 20,
+              cursor: 'pointer',
+              borderColor: 'rgba(245, 158, 11, 0.35)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 14,
+              flexWrap: 'wrap',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, minWidth: 0, flex: '1 1 220px' }}>
+              <div style={{
+                width: 44, height: 44, borderRadius: 12,
+                background: 'rgba(245, 158, 11, 0.16)',
+                border: '1px solid rgba(245, 158, 11, 0.3)',
+                color: '#F59E0B',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                flexShrink: 0,
+              }}>
+                <Zap size={22} />
+              </div>
+              <div style={{ minWidth: 0 }}>
+                <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: 'var(--text-main)' }}>
+                  Dimensionamento Elétrico NBR 5410
+                </h3>
+                <p style={{ margin: '3px 0 0 0', fontSize: 12.5, color: 'var(--text-muted)' }}>
+                  Bitola por metragem, queda de tensão, chuveiros e disjuntores DIN
+                </p>
+              </div>
+            </div>
+            <span style={{
+              padding: '8px 14px',
+              borderRadius: 10,
+              backgroundColor: 'var(--color-primary)',
+              color: '#FFF',
+              fontSize: 12.5,
+              fontWeight: 700,
+              whiteSpace: 'nowrap',
+            }}>
+              Calcular fios
+            </span>
+          </motion.div>
+        </div>
+      )}
       <div style={{ padding: '24px 20px 0 20px' }}>
         <InsightsWidget onNavigate={onNavigate} />
       </div>

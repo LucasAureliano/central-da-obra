@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
-import type { AssistantQuery, AssistantResponse } from '../services/assistant/AssistantService';
+import { assistantService, type AssistantQuery, type AssistantResponse } from '../services/assistant/AssistantService';
 
 interface AssistantContextData {
   loading: boolean;
@@ -17,7 +17,6 @@ export const AssistantProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     try {
       setLoading(true);
       setError(null);
-      const { assistantService } = await import('../services/assistant/AssistantService');
       return await assistantService.sendMessage(query);
     } catch (err: any) {
       setError(err.message || 'Falha ao comunicar com o Assistente');

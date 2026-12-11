@@ -1,57 +1,56 @@
+import React from 'react';
 import { motion } from 'framer-motion';
 import { HardHat, Briefcase, Home, Building2 } from 'lucide-react';
 
 const profiles = [
   {
-    icon: <Home size={24} strokeWidth={1.8} />,
+    icon: Home,
     title: 'Proprietários',
-    tagline: 'Acompanhe gastos, cronograma e evite desperdícios.',
-    tags: ['Controle de Obra', 'Lista de Compras', 'Raio-X'],
+    description: 'Controle quanto você já gastou, o saldo restante e o que falta comprar.',
     color: '#10B981',
-    bg: 'rgba(16, 185, 129, 0.14)',
   },
   {
-    icon: <HardHat size={24} strokeWidth={1.8} />,
+    icon: HardHat,
     title: 'Prestadores & Eletricistas',
-    tagline: 'Dimensione fios NBR 5410 e feche orçamentos em PDF.',
-    tags: ['Fios NBR 5410', 'Orçamento PDF', 'Agenda'],
+    description: 'Calcule fios NBR 5410, crie orçamentos em PDF e organize sua agenda.',
     color: '#FF6B00',
-    bg: 'rgba(255, 107, 0, 0.14)',
   },
   {
-    icon: <Briefcase size={24} strokeWidth={1.8} />,
+    icon: Briefcase,
     title: 'Arquitetos & Engenheiros',
-    tagline: 'Gerencie projetos, vistorias técnicas e clientes.',
-    tags: ['Diário Técnico', 'Tendências', 'Normas NBR'],
+    description: 'Centralize projetos, vistorias técnicas, diário de obra e aprovações.',
     color: '#3B82F6',
-    bg: 'rgba(59, 130, 246, 0.14)',
   },
   {
-    icon: <Building2 size={24} strokeWidth={1.8} />,
+    icon: Building2,
     title: 'Construtoras',
-    tagline: 'Centralize equipes, compras e fluxo financeiro.',
-    tags: ['Multi-Obras', 'Curva S (BI)', 'DRE & Equipes'],
+    description: 'Acompanhe múltiplas obras, equipes em campo, compras e DRE por canteiro.',
     color: '#8B5CF6',
-    bg: 'rgba(139, 92, 246, 0.14)',
   },
 ];
 
 export function ProfilesSection() {
+  const handleSpotlightMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
   return (
-    <section className="landing-section">
+    <section className="landing-section" id="para-quem">
       <div className="landing-container">
         <motion.div
           className="section-header"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45 }}
         >
           <h2 className="landing-section-title">
-            Um sistema adaptado ao <span className="text-gradient">seu perfil</span>
+            Feito para <span className="text-gradient">cada perfil da obra</span>
           </h2>
           <p className="landing-section-subtitle">
-            Painel, ferramentas e métricas desenhados para quem executa, projeta ou constrói.
+            O menu e as ferramentas se adaptam automaticamente ao seu tipo de uso.
           </p>
         </motion.div>
 
@@ -59,65 +58,35 @@ export function ProfilesSection() {
           {profiles.map((profile, index) => (
             <motion.div
               key={profile.title}
-              className="landing-card"
-              style={{ textAlign: 'left', alignItems: 'flex-start' }}
-              initial={{ opacity: 0, y: 16 }}
+              className="lp-card"
+              onMouseMove={handleSpotlightMove}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
             >
-              {/* Top Color Accent Strip */}
               <div
                 style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: 3,
-                  background: `linear-gradient(90deg, ${profile.color}, transparent)`,
-                }}
-              />
-
-              <div
-                style={{
-                  width: 50,
-                  height: 50,
-                  borderRadius: 14,
-                  background: profile.bg,
+                  width: 46,
+                  height: 46,
+                  borderRadius: 13,
+                  background: `${profile.color}1A`,
+                  border: `1px solid ${profile.color}33`,
                   color: profile.color,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  marginBottom: 18,
-                  border: `1px solid ${profile.color}30`,
+                  marginBottom: 16,
                 }}
               >
-                {profile.icon}
+                <profile.icon size={22} />
               </div>
-
-              <h3 className="card-title">{profile.title}</h3>
-              <p className="card-description" style={{ marginBottom: 18, flex: 1 }}>
-                {profile.tagline}
+              <h3 style={{ fontSize: 18, fontWeight: 700, color: 'var(--text-main)', marginBottom: 8 }}>
+                {profile.title}
+              </h3>
+              <p style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.55, margin: 0 }}>
+                {profile.description}
               </p>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {profile.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    style={{
-                      fontSize: 11.5,
-                      fontWeight: 600,
-                      padding: '4px 10px',
-                      borderRadius: 999,
-                      background: 'var(--surface-tile-bg)',
-                      border: '1px solid var(--surface-tile-border)',
-                      color: 'var(--text-main)',
-                    }}
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
             </motion.div>
           ))}
         </div>

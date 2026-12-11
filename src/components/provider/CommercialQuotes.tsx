@@ -108,14 +108,14 @@ export const CommercialQuotes: React.FC<CommercialQuotesProps> = ({ onNavigate }
   return (
     <div className="screen-content hide-scrollbar" style={{ padding: '24px 20px 100px 20px', overflowX: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <div style={{ width: '100%', maxWidth: 1000 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-          <h1 style={{ fontSize: 28, fontWeight: 800, color: 'var(--text-main)', margin: 0, lineHeight: 1.2 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, gap: 12, flexWrap: 'wrap' }}>
+          <h1 style={{ fontSize: 'clamp(22px, 5vw, 28px)', fontWeight: 800, color: 'var(--text-main)', margin: 0, lineHeight: 1.2 }}>
             Orçamentos
           </h1>
           <button 
             onClick={handleNewQuote}
             className="btn-primary btn-3d"
-            style={{ borderRadius: 12, padding: '10px 16px', fontSize: 14, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, boxShadow: '0 4px 12px rgba(37, 99, 235, 0.2)' }}
+            style={{ borderRadius: 12, padding: '10px 16px', fontSize: 13.5, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, boxShadow: '0 4px 12px rgba(255, 107, 0, 0.25)', whiteSpace: 'nowrap', flexShrink: 0 }}
           >
             <Plus size={18} /> Novo Orçamento
           </button>

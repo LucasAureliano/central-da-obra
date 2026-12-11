@@ -111,12 +111,12 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
         text: `Olá! Sou a **CentralObra AI 2.0**. ${getRoleGreeting()}\n\nComo posso ajudar você agora?`,
         suggestions: [
           ...(isElectrician ? [
-            { label: '⚡ Dimensionamento Elétrico NBR 5410', action: () => onNavigate('dimensionamento-eletrico'), icon: <Zap size={16} /> }
+            { label: 'Dimensionamento Elétrico NBR 5410', action: () => onNavigate('dimensionamento-eletrico'), icon: <Zap size={16} /> }
           ] : []),
-          { label: '📷 Transcrever Nota / Orçamento', action: () => handleCameraUpload('Transcreva esta nota fiscal e extraia os itens com valores para minha obra.'), icon: <FileText size={16} /> },
-          { label: '📐 Calculadoras de Materiais', action: () => onNavigate('calculos'), icon: <Calculator size={16} /> },
-          { label: '⚡ Fios, Chuveiros & Cargas', action: () => onNavigate('dimensionamento-eletrico'), icon: <Zap size={16} /> },
-          { label: '💰 Comparar Preços nas Lojas', action: () => handleSend('Quais são os preços de cimento, areia e cabos nas lojas mais próximas?'), icon: <Store size={16} /> }
+          { label: 'Transcrever Nota / Orçamento', action: () => handleCameraUpload('Transcreva esta nota fiscal e extraia os itens com valores para minha obra.'), icon: <FileText size={16} /> },
+          { label: 'Calculadoras de Materiais', action: () => onNavigate('calculos'), icon: <Calculator size={16} /> },
+          { label: 'Fios, Chuveiros & Cargas', action: () => onNavigate('dimensionamento-eletrico'), icon: <Zap size={16} /> },
+          { label: 'Comparar Preços nas Lojas', action: () => handleSend('Quais são os preços de cimento, areia e cabos nas lojas mais próximas?'), icon: <Store size={16} /> }
         ]
       }]);
     }
@@ -268,6 +268,29 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
       case 'compras': return <ShoppingCart size={16} />;
       default: return <Sparkles size={16} />;
     }
+  };
+
+  const renderFormattedText = (text: string) => {
+    const lines = text.split('\n');
+    return lines.map((line, li) => {
+      const isHeading = line.startsWith('### ');
+      const cleanLine = isHeading ? line.slice(4) : line;
+      const parts = cleanLine.split(/(\*\*[^*]+\*\*)/g).map((part, pi) => {
+        if (part.startsWith('**') && part.endsWith('**')) {
+          return <strong key={pi} style={{ fontWeight: 700, color: 'var(--text-main)' }}>{part.slice(2, -2)}</strong>;
+        }
+        return part;
+      });
+      if (isHeading) {
+        return <div key={li} style={{ fontSize: 15, fontWeight: 800, color: 'var(--text-main)', marginBottom: 6 }}>{parts}</div>;
+      }
+      return (
+        <React.Fragment key={li}>
+          {parts}
+          {li < lines.length - 1 && '\n'}
+        </React.Fragment>
+      );
+    });
   };
 
   const handleActionClick = (actionKey: string, actionParam?: string, transcription?: TranscribedDocument) => {
@@ -502,7 +525,7 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
 
               {/* Render formatado com Markdown básico */}
               <div style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-                {msg.text}
+                {renderFormattedText(msg.text)}
               </div>
 
               {/* Botão de copiar para mensagens da IA */}
@@ -737,7 +760,7 @@ export function SmartAssistantInner({ onNavigate }: SmartAssistantProps) {
       </div>
 
       {/* Input Area Estilo ChatGPT / Gemini */}
-      <div className="glass-panel" style={{ padding: '16px 20px', borderTop: '1px solid var(--border-subtle)', zIndex: 10, borderRadius: '24px 24px 0 0', marginTop: 'auto', backdropFilter: 'blur(20px)' }}>
+      <div className="glass-panel" style={{ padding: '14px 16px 32px 16px', borderTop: '1px solid var(--border-subtle)', zIndex: 10, borderRadius: '24px 24px 0 0', marginTop: 'auto', backdropFilter: 'blur(20px)' }}>
         
         {/* Quick Chips no topo do input */}
         <div style={{ display: 'flex', overflowX: 'auto', gap: 8, paddingBottom: 12 }} className="hide-scrollbar">

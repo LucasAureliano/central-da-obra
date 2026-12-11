@@ -1,12 +1,11 @@
-﻿import { useState, useEffect } from 'react';
-import { CalculatorLandingSection } from './landing/CalculatorLandingSection';
+﻿import { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { HeroSection } from './landing/HeroSection';
+import { ProductWalkthroughSection } from './landing/ProductWalkthroughSection';
 import { ProfilesSection } from './landing/ProfilesSection';
-import { FeaturesGridSection } from './landing/FeaturesGridSection';
 import { PricingSection } from './landing/PricingSection';
 import { FaqSection } from './landing/FaqSection';
 import { InstitutionalFooter } from './landing/InstitutionalFooter';
-import { SEOArticleBlock } from './landing/SEOArticleBlock';
 import { GenericInfoPage } from './landing/GenericInfoPage';
 import { LandingNavbar } from './landing/LandingNavbar';
 
@@ -20,9 +19,14 @@ interface LandingPageProps {
 export function LandingPage({ onLogin, onRegister, theme, onToggleTheme }: LandingPageProps) {
   const [scrolled, setScrolled] = useState(false);
   const [subPage, setSubPage] = useState<'home' | 'history' | 'careers' | 'contact' | 'privacy' | 'terms'>('home');
+  const [activeWalkthrough, setActiveWalkthrough] = useState('gestao');
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({ container: scrollContainerRef });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
-    document.title = 'CentralObra | Plataforma Inteligente para Construção Civil';
+    document.title = 'CentralObra | Gestão de Obras, Cálculos e Orçamentos';
 
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -32,48 +36,24 @@ export function LandingPage({ onLogin, onRegister, theme, onToggleTheme }: Landi
     }
     metaDesc.setAttribute(
       'content',
-      'Planejamento, gestão financeira, compras, normas e mais de 80 calculadoras de materiais integradas em um único aplicativo para a construção civil.'
+      'Controle gastos, cronograma, mais de 80 calculadoras técnicas e orçamentos em PDF em um único aplicativo para a construção civil.'
     );
-
-    const scriptId = 'schema-org-data';
-    if (!document.getElementById(scriptId)) {
-      const script = document.createElement('script');
-      script.id = scriptId;
-      script.type = 'application/ld+json';
-      script.text = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'CentralObra',
-        operatingSystem: 'Web, Android, iOS',
-        applicationCategory: 'BusinessApplication',
-        description:
-          'Plataforma completa para gestão de obras, calculadoras de materiais, financeiro e biblioteca técnica.',
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'BRL',
-        },
-      });
-      document.head.appendChild(script);
-    }
   }, []);
 
-  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
+  const scrollToSection = (id: string) => {
     if (subPage !== 'home') {
       setSubPage('home');
       setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 100);
       return;
     }
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleJumpToModule = (moduleId: string) => {
+    setActiveWalkthrough(moduleId);
+    scrollToSection('o-que-faz');
   };
 
   if (subPage !== 'home') {
@@ -90,18 +70,12 @@ export function LandingPage({ onLogin, onRegister, theme, onToggleTheme }: Landi
 
   return (
     <div
+      ref={scrollContainerRef}
       className="landing-body"
-      onScroll={(e) => setScrolled((e.target as HTMLElement).scrollTop > 40)}
-      style={{ flex: 1, overflowY: 'auto', WebkitOverflowScrolling: 'touch', overflowX: 'hidden' }}
+      onScroll={(e) => setScrolled((e.target as HTMLElement).scrollTop > 36)}
     >
-      {/* Architectural Blueprint Background */}
-      <div className="landing-bg" aria-hidden="true">
-        <div className="shader-bg-wrapper">
-          <div className="shader-grid" />
-          <div className="shader-glow-1" />
-          <div className="shader-glow-2" />
-        </div>
-      </div>
+      <motion.div className="lp-scroll-bar" style={{ scaleX }} />
+      <div className="landing-bg" aria-hidden="true" />
 
       <LandingNavbar
         theme={theme}
@@ -109,32 +83,22 @@ export function LandingPage({ onLogin, onRegister, theme, onToggleTheme }: Landi
         onLogin={onLogin}
         onRegister={onRegister}
         scrolled={scrolled}
-        onNavigate={(id) => handleScrollTo({ preventDefault: () => {} } as any, id)}
+        onNavigate={scrollToSection}
       />
 
-      <HeroSection onLogin={onLogin} onRegister={onRegister} />
+      <HeroSection onLogin={onLogin} onRegister={onRegister} onJumpToModule={handleJumpToModule} />
 
-      <div id="perfis">
-        <ProfilesSection />
-      </div>
+      <ProductWalkthroughSection
+        activeTab={activeWalkthrough}
+        onTabChange={setActiveWalkthrough}
+        onAction={onRegister}
+      />
 
-      <div id="calculadoras">
-        <CalculatorLandingSection />
-      </div>
+      <ProfilesSection />
 
-      <div id="recursos">
-        <FeaturesGridSection />
-      </div>
+      <PricingSection onSubscribe={onRegister} />
 
-      <div id="planos">
-        <PricingSection onSubscribe={onRegister} />
-      </div>
-
-      <div id="como-funciona">
-        <FaqSection />
-      </div>
-
-      <SEOArticleBlock onRegister={onRegister} />
+      <FaqSection />
 
       <InstitutionalFooter theme={theme} onLogin={onLogin} onNavigate={(page) => setSubPage(page)} />
     </div>

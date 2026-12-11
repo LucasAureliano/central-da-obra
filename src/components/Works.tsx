@@ -193,27 +193,29 @@ export function Works({ onWorkSelect }: WorksProps) {
           <div className="skeleton-glass" style={{ height: 180, width: '100%', borderRadius: 24 }} />
         </div>
       ) : works.length === 0 ? (
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', marginTop: -60 }}>
-          <div style={{ width: 100, height: 100, borderRadius: 50, backgroundColor: 'var(--color-primary-alpha)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 24, boxShadow: '0 12px 40px rgba(var(--color-primary-rgb), 0.15)' }}>
-            {isOwner ? <Home size={50} color="var(--color-primary)" /> : <HardHat size={50} color="var(--color-primary)" />}
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '12px 0 80px 0' }}>
+          <div className="glass-panel" style={{ width: '100%', maxWidth: 420, padding: '32px 24px', borderRadius: 24, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+            <div style={{ width: 80, height: 80, borderRadius: 40, backgroundColor: 'var(--color-primary-alpha)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 20, boxShadow: '0 10px 30px rgba(255, 107, 0, 0.18)' }}>
+              {isOwner ? <Home size={40} color="var(--color-primary)" /> : <HardHat size={40} color="var(--color-primary)" />}
+            </div>
+            <h2 style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-main)', marginBottom: 10 }}>
+              {isOwner ? 'Nenhuma Obra Cadastrada' : 'Nenhuma Obra Ativa'}
+            </h2>
+            <p style={{ fontSize: 15, color: 'var(--text-muted)', maxWidth: 320, lineHeight: 1.55, margin: '0 0 24px 0' }}>
+              {isOwner 
+                ? 'Comece adicionando sua construção para acompanhar progresso, custos e cronograma.'
+                : 'Centralize a gestão de custos, equipes e cronogramas. Comece agora adicionando seu primeiro projeto.'}
+            </p>
+            <button 
+              onClick={() => setIsModalOpen(true)}
+              className="btn-primary hover-scale" 
+              style={{ width: '100%', height: 52, borderRadius: 16, fontSize: 15, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, boxShadow: '0 8px 24px rgba(255, 107, 0, 0.25)' }}
+            >
+              <Plus size={20} />
+              <span>{isOwner ? 'Criar Minha Obra' : 'Criar Minha Primeira Obra'}</span>
+              <ArrowRight size={18} />
+            </button>
           </div>
-          <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-main)', marginBottom: 12, textAlign: 'center' }}>
-            {isOwner ? 'Nenhuma Obra Cadastrada' : 'Nenhuma Obra Ativa'}
-          </h2>
-          <p style={{ fontSize: 16, color: 'var(--text-muted)', textAlign: 'center', maxWidth: 340, lineHeight: 1.5, marginBottom: 32 }}>
-            {isOwner 
-              ? 'Comece adicionando sua construção para acompanhar progresso, custos e cronograma.'
-              : 'Centralize a gestão de custos, equipes e cronogramas. Comece agora adicionando seu primeiro projeto.'}
-          </p>
-          <button 
-            onClick={() => setIsModalOpen(true)}
-            className="btn-primary hover-scale" 
-            style={{ padding: '0 24px', height: 56, borderRadius: 16, fontSize: 16, display: 'flex', alignItems: 'center', gap: 12, boxShadow: '0 8px 24px rgba(var(--color-primary-rgb), 0.3)' }}
-          >
-            <Plus size={24} />
-            <span>{isOwner ? 'Criar Minha Obra' : 'Criar Minha Primeira Obra'}</span>
-            <ArrowRight size={20} style={{ marginLeft: 8 }} />
-          </button>
         </div>
       ) : (
         <>

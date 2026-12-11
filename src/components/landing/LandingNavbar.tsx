@@ -46,10 +46,9 @@ export function LandingNavbar({
         <div className="nav-left">
           <motion.a
             href="/"
-            className="logo-link"
+            style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
           >
             <Logo variant="horizontal" theme={theme} />
           </motion.a>
@@ -64,68 +63,27 @@ export function LandingNavbar({
                 color: 'var(--text-main)',
                 background: 'var(--surface-tile-bg)',
                 border: '1px solid var(--surface-card-border)',
-                cursor: 'pointer',
               }}
               onClick={handleThemeToggle}
               whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.92, rotate: 180 }}
-              transition={{ type: 'spring', stiffness: 350, damping: 22 }}
-              title="Alternar Tema Claro / Escuro"
+              whileTap={{ scale: 0.9, rotate: 180 }}
               aria-label="Alternar tema claro ou escuro"
             >
-              <motion.div
-                key={theme}
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                transition={{ duration: 0.2 }}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-              >
-                {theme === 'dark' ? <Sun size={18} color="#FFB800" /> : <Moon size={18} color="#4F46E5" />}
-              </motion.div>
+              {theme === 'dark' ? <Sun size={18} color="#FFB800" /> : <Moon size={18} color="#4F46E5" />}
             </motion.button>
           </div>
         </div>
 
         <div className="nav-center mobile-hidden">
-          <motion.a
-            href="/#perfis"
-            onClick={(e) => handleScrollTo(e, 'perfis')}
-            className="landing-nav-link animated-link"
-            whileHover={{ y: -1 }}
-          >
-            Perfis
-          </motion.a>
-          <motion.a
-            href="/calculadoras"
-            className="landing-nav-link animated-link"
-            whileHover={{ y: -1 }}
-          >
-            Calculadoras
-          </motion.a>
-          <motion.a
-            href="/#recursos"
-            onClick={(e) => handleScrollTo(e, 'recursos')}
-            className="landing-nav-link animated-link"
-            whileHover={{ y: -1 }}
-          >
-            Recursos
-          </motion.a>
-          <motion.a
-            href="/#planos"
-            onClick={(e) => handleScrollTo(e, 'planos')}
-            className="landing-nav-link animated-link"
-            whileHover={{ y: -1 }}
-          >
+          <a href="/#o-que-faz" onClick={(e) => handleScrollTo(e, 'o-que-faz')} className="landing-nav-link">
+            O que faz
+          </a>
+          <a href="/#para-quem" onClick={(e) => handleScrollTo(e, 'para-quem')} className="landing-nav-link">
+            Para quem
+          </a>
+          <a href="/#planos" onClick={(e) => handleScrollTo(e, 'planos')} className="landing-nav-link">
             Planos
-          </motion.a>
-          <motion.a
-            href="/#como-funciona"
-            onClick={(e) => handleScrollTo(e, 'como-funciona')}
-            className="landing-nav-link animated-link"
-            whileHover={{ y: -1 }}
-          >
-            Dúvidas
-          </motion.a>
+          </a>
         </div>
 
         <div className="nav-right mobile-hidden">
@@ -133,8 +91,7 @@ export function LandingNavbar({
             type="button"
             onClick={onLogin}
             className="landing-nav-link"
-            style={{ color: 'var(--text-main)', fontWeight: 600, padding: '8px 14px' }}
-            whileHover={{ scale: 1.04 }}
+            style={{ color: 'var(--text-main)', fontWeight: 600, padding: '8px 12px' }}
             whileTap={{ scale: 0.96 }}
           >
             Entrar
@@ -143,11 +100,11 @@ export function LandingNavbar({
             type="button"
             onClick={onRegister}
             className="btn-landing-primary"
-            style={{ height: 42, padding: '0 20px', fontSize: 14 }}
-            whileHover={{ scale: 1.04 }}
+            style={{ height: 40, padding: '0 18px', fontSize: 14 }}
+            whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
           >
-            Começar Grátis
+            Começar grátis
           </motion.button>
         </div>
 
@@ -162,11 +119,9 @@ export function LandingNavbar({
               color: 'var(--text-main)',
               background: 'var(--surface-tile-bg)',
               border: '1px solid var(--surface-card-border)',
-              cursor: 'pointer',
             }}
             onClick={handleThemeToggle}
             whileTap={{ scale: 0.9, rotate: 180 }}
-            title="Alternar Tema"
             aria-label="Alternar tema"
           >
             {theme === 'dark' ? <Sun size={18} color="#FFB800" /> : <Moon size={18} color="#4F46E5" />}

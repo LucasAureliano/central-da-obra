@@ -111,12 +111,12 @@ export function Menu({ theme, onToggleTheme, onMenuSelect, onReplayOnboarding }:
       return (
         <div className="glass-panel" style={{ padding: 18, borderRadius: 24, marginBottom: 16, borderLeft: '4px solid var(--color-primary)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div style={{ width: 48, height: 48, borderRadius: 12, backgroundColor: 'var(--color-primary-alpha)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', ...photoStyle }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}>
+              <div style={{ width: 48, height: 48, borderRadius: 12, backgroundColor: 'var(--color-primary-alpha)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0, ...photoStyle }}>
                 {!mainWork?.image && <Building2 size={24} />}
               </div>
-              <div>
-                <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 160 }}>{workTitle}</h3>
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>{workTitle}</h3>
                 <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-primary)' }}>Obra Principal</span>
               </div>
             </div>

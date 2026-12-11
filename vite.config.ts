@@ -51,6 +51,9 @@ export default defineConfig({
             if (id.includes('react') || id.includes('framer-motion')) return 'vendor-react';
             if (id.includes('firebase')) return 'vendor-firebase';
             if (id.includes('jspdf') || id.includes('html2canvas')) return 'vendor-pdf';
+            if (id.includes('exceljs')) return 'vendor-excel';
+            if (id.includes('pdfjs-dist')) return 'vendor-pdfjs';
+            if (id.includes('recharts') || id.includes('d3-')) return 'vendor-charts';
             if (id.includes('stripe') || id.includes('mercadopago')) return 'vendor-payments';
             return 'vendor-core';
           }

@@ -16,16 +16,16 @@ function OperationsCenterWidget({ onNavigate }: { onNavigate: (tab: string) => v
       className="glass-panel"
       style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-          <MapPin size={18} color="#3B82F6" />
-          Centro de Operações
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
+          <MapPin size={18} color="#3B82F6" style={{ flexShrink: 0 }} />
+          <span>Centro de Operações</span>
         </h3>
         <button
           onClick={() => onNavigate('centro-operacoes')}
-          style={{ background: 'none', border: 'none', color: '#3B82F6', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
+          style={{ background: 'none', border: 'none', color: '#3B82F6', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
-          Painel Executivo <ChevronRight size={14} />
+          Abrir <ChevronRight size={14} />
         </button>
       </div>
 
@@ -160,14 +160,14 @@ function BIWidget({ onNavigate }: { onNavigate: (tab: string) => void }) {
       className="glass-panel"
       style={{ padding: 20, borderRadius: 24, marginBottom: 24 }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-          <BarChart3 size={18} color="#06B6D4" />
-          Indicadores BI (Curva S)
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
+          <BarChart3 size={18} color="#06B6D4" style={{ flexShrink: 0 }} />
+          <span>Indicadores BI (Curva S)</span>
         </h3>
         <button
           onClick={() => onNavigate('indicadores-bi')}
-          style={{ background: 'none', border: 'none', color: '#06B6D4', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
+          style={{ background: 'none', border: 'none', color: '#06B6D4', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Curva S <ChevronRight size={14} />
         </button>

@@ -93,12 +93,12 @@ export function ConnectProfileForm() {
         <input type="text" className="input-field" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required />
       </div>
 
-      <div style={{ display: 'flex', gap: 16 }}>
-        <div className="input-group" style={{ flex: 2 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14 }}>
+        <div className="input-group">
           <label>Especialidade Principal</label>
           <input type="text" className="input-field" placeholder="Ex: Empreiteiro, Arquiteto, Eletricista" value={formData.specialty} onChange={e => setFormData({...formData, specialty: e.target.value})} required />
         </div>
-        <div className="input-group" style={{ flex: 1 }}>
+        <div className="input-group">
           <label>Anos de Experiência</label>
           <input type="number" className="input-field" value={formData.experienceYears} onChange={e => setFormData({...formData, experienceYears: e.target.value})} />
         </div>
@@ -106,15 +106,15 @@ export function ConnectProfileForm() {
 
       <div className="input-group">
         <label>Sobre você (Bio)</label>
-        <textarea className="input-field" rows={4} placeholder="Conte um pouco sobre sua trajetória, diferenciais e como você trabalha..." value={formData.bio} onChange={e => setFormData({...formData, bio: e.target.value})} />
+        <textarea className="textarea-field" rows={4} placeholder="Conte um pouco sobre sua trajetória, diferenciais e como você trabalha..." value={formData.bio} onChange={e => setFormData({...formData, bio: e.target.value})} />
       </div>
 
-      <div style={{ display: 'flex', gap: 16 }}>
-        <div className="input-group" style={{ flex: 2 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14 }}>
+        <div className="input-group">
           <label>Cidade de Atuação</label>
           <input type="text" className="input-field" value={formData.city} onChange={e => setFormData({...formData, city: e.target.value})} required />
         </div>
-        <div className="input-group" style={{ flex: 1 }}>
+        <div className="input-group">
           <label>Estado (UF)</label>
           <input type="text" className="input-field" maxLength={2} value={formData.state} onChange={e => setFormData({...formData, state: e.target.value.toUpperCase()})} required />
         </div>
@@ -122,23 +122,23 @@ export function ConnectProfileForm() {
 
       <h3 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-main)', marginTop: 16, marginBottom: 8 }}>Contatos Públicos</h3>
       
-      <div style={{ display: 'flex', gap: 16 }}>
-        <div className="input-group" style={{ flex: 1 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14 }}>
+        <div className="input-group">
           <label>WhatsApp</label>
           <input type="tel" className="input-field" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
         </div>
-        <div className="input-group" style={{ flex: 1 }}>
+        <div className="input-group">
           <label>E-mail</label>
           <input type="email" className="input-field" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 16 }}>
-        <div className="input-group" style={{ flex: 1 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14 }}>
+        <div className="input-group">
           <label>Instagram</label>
           <input type="text" className="input-field" placeholder="@seuinstagram" value={formData.instagram} onChange={e => setFormData({...formData, instagram: e.target.value})} />
         </div>
-        <div className="input-group" style={{ flex: 1 }}>
+        <div className="input-group">
           <label>Site</label>
           <input type="url" className="input-field" placeholder="https://" value={formData.website} onChange={e => setFormData({...formData, website: e.target.value})} />
         </div>

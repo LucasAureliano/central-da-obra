@@ -9,15 +9,12 @@ interface InstitutionalFooterProps {
 }
 
 export function InstitutionalFooter({ onLogin, onNavigate }: InstitutionalFooterProps) {
-  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, id: string) => {
+  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     if (window.location.pathname !== '/' || window.location.search !== '') {
       window.location.href = '/#' + id;
     } else {
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -27,11 +24,10 @@ export function InstitutionalFooter({ onLogin, onNavigate }: InstitutionalFooter
     <footer className="landing-footer">
       <div className="landing-container">
         <div className="footer-grid">
-          {/* Col 1: Brand */}
           <div className="footer-brand">
             <Logo variant="horizontal" theme="dark" />
-            <p style={{ color: '#94A3B8', lineHeight: 1.6, margin: 0, maxWidth: '280px', fontSize: 14 }}>
-              Plataforma inteligente para construção civil. Orçamentos, normas e calculadoras em um só lugar.
+            <p style={{ color: '#94A3B8', lineHeight: 1.55, margin: 0, maxWidth: 260, fontSize: 13.5 }}>
+              Organize obras, cálculos, orçamentos e profissionais em um único aplicativo.
             </p>
             <div className="footer-socials">
               <a
@@ -43,8 +39,8 @@ export function InstitutionalFooter({ onLogin, onNavigate }: InstitutionalFooter
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
+                  width="17"
+                  height="17"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -64,42 +60,40 @@ export function InstitutionalFooter({ onLogin, onNavigate }: InstitutionalFooter
                 className="social-icon"
                 aria-label="LinkedIn"
               >
-                <Briefcase size={18} />
+                <Briefcase size={17} />
               </a>
               <a href="mailto:contato@centralobra.com.br" className="social-icon" aria-label="Contato">
-                <MessageCircle size={18} />
+                <MessageCircle size={17} />
               </a>
             </div>
           </div>
 
-          {/* Col 2: Plataforma */}
           <div>
-            <h4 className="footer-col-title">Plataforma</h4>
+            <h4 className="footer-col-title">Produto</h4>
             <ul className="footer-links">
               <li>
-                <a href="#perfis" onClick={(e) => handleScrollTo(e, 'perfis')} className="footer-link">
-                  Para Quem É
+                <a href="#o-que-faz" onClick={(e) => handleScrollTo(e, 'o-que-faz')} className="footer-link">
+                  O que o app faz
                 </a>
               </li>
               <li>
-                <a href="#recursos" onClick={(e) => handleScrollTo(e, 'recursos')} className="footer-link">
-                  Recursos & IA
+                <a href="#para-quem" onClick={(e) => handleScrollTo(e, 'para-quem')} className="footer-link">
+                  Perfis de uso
                 </a>
               </li>
               <li>
                 <a href="#planos" onClick={(e) => handleScrollTo(e, 'planos')} className="footer-link">
-                  Planos e Preços
+                  Planos
                 </a>
               </li>
               <li>
                 <a href="/calculadoras" className="footer-link" style={{ color: '#FF8533', fontWeight: 600 }}>
-                  Calculadoras Gratuitas
+                  Calculadoras Grátis
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Institucional */}
           <div>
             <h4 className="footer-col-title">Empresa</h4>
             <ul className="footer-links">
@@ -110,7 +104,7 @@ export function InstitutionalFooter({ onLogin, onNavigate }: InstitutionalFooter
               </li>
               <li>
                 <a href="/blog" className="footer-link">
-                  Blog de Engenharia
+                  Blog
                 </a>
               </li>
               <li>
@@ -121,13 +115,12 @@ export function InstitutionalFooter({ onLogin, onNavigate }: InstitutionalFooter
             </ul>
           </div>
 
-          {/* Col 4: Suporte & Legal */}
           <div>
             <h4 className="footer-col-title">Suporte</h4>
             <ul className="footer-links">
               <li>
-                <a href="#como-funciona" onClick={(e) => handleScrollTo(e, 'como-funciona')} className="footer-link">
-                  Perguntas Frequentes
+                <a href="#faq" onClick={(e) => handleScrollTo(e, 'faq')} className="footer-link">
+                  Dúvidas Frequentes
                 </a>
               </li>
               <li>
@@ -137,7 +130,7 @@ export function InstitutionalFooter({ onLogin, onNavigate }: InstitutionalFooter
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('privacy')} className="footer-link">
-                  Política de Privacidade
+                  Privacidade
                 </button>
               </li>
               <li>
@@ -151,7 +144,7 @@ export function InstitutionalFooter({ onLogin, onNavigate }: InstitutionalFooter
 
         <div className="footer-bottom">
           <p>© {currentYear} CentralObra. Todos os direitos reservados.</p>
-          <p>Feito para quem constrói com precisão.</p>
+          <p>Gestão de obras, cálculos e orçamentos.</p>
         </div>
       </div>
     </footer>
