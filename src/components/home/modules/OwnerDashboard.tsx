@@ -162,32 +162,32 @@ function MinhaObraWidget({ onNavigate, primaryWork, totalSpent }: { onNavigate: 
 
         {/* Financial Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 16 }}>
-          <div style={{ backgroundColor: 'var(--bg-elevated)', padding: 10, borderRadius: 12, textAlign: 'center' }}>
+          <div className="metric-tile" style={{ padding: 10, borderRadius: 12, textAlign: 'center' }}>
             <span style={{ fontSize: 10, color: 'var(--text-muted)', display: 'block', marginBottom: 2 }}>Orçamento</span>
-            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)' }}>{budget > 0 ? fmt(budget) : '—'}</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>{budget > 0 ? fmt(budget) : '—'}</span>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-elevated)', padding: 10, borderRadius: 12, textAlign: 'center' }}>
+          <div className="metric-tile" style={{ padding: 10, borderRadius: 12, textAlign: 'center' }}>
             <span style={{ fontSize: 10, color: 'var(--text-muted)', display: 'block', marginBottom: 2 }}>Gasto</span>
-            <span style={{ fontSize: 13, fontWeight: 700, color: '#EF4444' }}>{spent > 0 ? fmt(spent) : '—'}</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: '#EF4444', fontVariantNumeric: 'tabular-nums' }}>{spent > 0 ? fmt(spent) : '—'}</span>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-elevated)', padding: 10, borderRadius: 12, textAlign: 'center' }}>
+          <div className="metric-tile" style={{ padding: 10, borderRadius: 12, textAlign: 'center' }}>
             <span style={{ fontSize: 10, color: 'var(--text-muted)', display: 'block', marginBottom: 2 }}>Saldo</span>
-            <span style={{ fontSize: 13, fontWeight: 700, color: saldo >= 0 ? '#10B981' : '#EF4444' }}>{budget > 0 ? fmt(saldo) : '—'}</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: saldo >= 0 ? '#10B981' : '#EF4444', fontVariantNumeric: 'tabular-nums' }}>{budget > 0 ? fmt(saldo) : '—'}</span>
           </div>
         </div>
 
         {/* Stages Info */}
         <div style={{ display: 'flex', gap: 12, marginBottom: 16 }}>
           {stagesInfo.nextStage && (
-            <div style={{ flex: 1, backgroundColor: 'var(--color-primary-alpha)', padding: 10, borderRadius: 12 }}>
+            <div style={{ flex: 1, backgroundColor: 'var(--color-primary-alpha)', padding: 10, borderRadius: 12, border: '1px solid rgba(255, 107, 0, 0.2)' }}>
               <span style={{ fontSize: 10, color: 'var(--text-muted)', display: 'block', marginBottom: 2 }}>Próxima etapa</span>
               <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--color-primary)' }}>{stagesInfo.nextStage}</span>
             </div>
           )}
           {stagesInfo.total > 0 && (
-            <div style={{ backgroundColor: 'var(--bg-elevated)', padding: 10, borderRadius: 12, minWidth: 80, textAlign: 'center' }}>
+            <div className="metric-tile" style={{ padding: 10, borderRadius: 12, minWidth: 80, textAlign: 'center' }}>
               <span style={{ fontSize: 10, color: 'var(--text-muted)', display: 'block', marginBottom: 2 }}>Etapas</span>
-              <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)' }}>{stagesInfo.completed}/{stagesInfo.total}</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>{stagesInfo.completed}/{stagesInfo.total}</span>
             </div>
           )}
         </div>
@@ -263,13 +263,13 @@ function OwnerFinanceWidget({ onNavigate, primaryWork, totalSpent }: { onNavigat
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 14 }}>
-        <div style={{ backgroundColor: 'var(--bg-elevated)', padding: 12, borderRadius: 12 }}>
+        <div className="metric-tile" style={{ padding: 12, borderRadius: 12 }}>
           <span style={{ fontSize: 11, color: 'var(--text-muted)', display: 'block', marginBottom: 4 }}>Previsto</span>
-          <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-main)' }}>{budget > 0 ? fmt(budget) : '—'}</span>
+          <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>{budget > 0 ? fmt(budget) : '—'}</span>
         </div>
-        <div style={{ backgroundColor: 'var(--bg-elevated)', padding: 12, borderRadius: 12 }}>
+        <div className="metric-tile" style={{ padding: 12, borderRadius: 12 }}>
           <span style={{ fontSize: 11, color: 'var(--text-muted)', display: 'block', marginBottom: 4 }}>Gasto</span>
-          <span style={{ fontSize: 15, fontWeight: 700, color: '#EF4444' }}>{spent > 0 ? fmt(spent) : '—'}</span>
+          <span style={{ fontSize: 15, fontWeight: 700, color: '#EF4444', fontVariantNumeric: 'tabular-nums' }}>{spent > 0 ? fmt(spent) : '—'}</span>
         </div>
       </div>
 
@@ -350,21 +350,21 @@ function OwnerShoppingWidget({ onNavigate, primaryWork }: { onNavigate: (tab: st
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-        <div style={{ backgroundColor: 'var(--bg-elevated)', padding: 12, borderRadius: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: 'rgba(245, 158, 11, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="metric-tile" style={{ padding: 12, borderRadius: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: 'rgba(245, 158, 11, 0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Package size={18} color="#F59E0B" />
           </div>
           <div>
-            <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>{pending}</span>
+            <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-main)', display: 'block', fontVariantNumeric: 'tabular-nums' }}>{pending}</span>
             <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Pendentes</span>
           </div>
         </div>
-        <div style={{ backgroundColor: 'var(--bg-elevated)', padding: 12, borderRadius: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: 'rgba(16, 185, 129, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="metric-tile" style={{ padding: 12, borderRadius: 12, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: 'rgba(16, 185, 129, 0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <CheckCircle size={18} color="#10B981" />
           </div>
           <div>
-            <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-main)', display: 'block' }}>{purchased}</span>
+            <span style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-main)', display: 'block', fontVariantNumeric: 'tabular-nums' }}>{purchased}</span>
             <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Comprados</span>
           </div>
         </div>

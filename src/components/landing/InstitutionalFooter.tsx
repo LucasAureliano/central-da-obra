@@ -8,7 +8,7 @@ interface InstitutionalFooterProps {
   onNavigate: (page: 'home' | 'history' | 'careers' | 'contact' | 'privacy' | 'terms') => void;
 }
 
-export function InstitutionalFooter({ theme, onLogin, onNavigate }: InstitutionalFooterProps) {
+export function InstitutionalFooter({ onLogin, onNavigate }: InstitutionalFooterProps) {
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, id: string) => {
     e.preventDefault();
     if (window.location.pathname !== '/' || window.location.search !== '') {
@@ -16,7 +16,7 @@ export function InstitutionalFooter({ theme, onLogin, onNavigate }: Institutiona
     } else {
       const element = document.getElementById(id);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
   };
@@ -24,67 +24,134 @@ export function InstitutionalFooter({ theme, onLogin, onNavigate }: Institutiona
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="landing-footer" style={{ position: 'relative', zIndex: 10 }} >
+    <footer className="landing-footer">
       <div className="landing-container">
         <div className="footer-grid">
           {/* Col 1: Brand */}
-          <div className="footer-brand" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <div className="footer-brand">
             <Logo variant="horizontal" theme="dark" />
-            <p style={{ color: '#A3A3A3', lineHeight: 1.6, margin: 0, maxWidth: '280px' }}>
+            <p style={{ color: '#94A3B8', lineHeight: 1.6, margin: 0, maxWidth: '280px', fontSize: 14 }}>
               Plataforma inteligente para construção civil. Orçamentos, normas e calculadoras em um só lugar.
             </p>
             <div className="footer-socials">
-              <a href="https://www.instagram.com/centralobra.app/" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Instagram">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-instagram"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              <a
+                href="https://www.instagram.com/centralobra.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-icon"
+                aria-label="Instagram"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
               </a>
-              <a href="https://linkedin.com/company/centralobra" target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="LinkedIn">
-                <Briefcase size={20} />
+              <a
+                href="https://linkedin.com/company/centralobra"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-icon"
+                aria-label="LinkedIn"
+              >
+                <Briefcase size={18} />
               </a>
               <a href="mailto:contato@centralobra.com.br" className="social-icon" aria-label="Contato">
-                <MessageCircle size={20} />
+                <MessageCircle size={18} />
               </a>
             </div>
           </div>
 
-          {/* Col 2: Empresa */}
+          {/* Col 2: Plataforma */}
+          <div>
+            <h4 className="footer-col-title">Plataforma</h4>
+            <ul className="footer-links">
+              <li>
+                <a href="#perfis" onClick={(e) => handleScrollTo(e, 'perfis')} className="footer-link">
+                  Para Quem É
+                </a>
+              </li>
+              <li>
+                <a href="#recursos" onClick={(e) => handleScrollTo(e, 'recursos')} className="footer-link">
+                  Recursos & IA
+                </a>
+              </li>
+              <li>
+                <a href="#planos" onClick={(e) => handleScrollTo(e, 'planos')} className="footer-link">
+                  Planos e Preços
+                </a>
+              </li>
+              <li>
+                <a href="/calculadoras" className="footer-link" style={{ color: '#FF8533', fontWeight: 600 }}>
+                  Calculadoras Gratuitas
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 3: Institucional */}
           <div>
             <h4 className="footer-col-title">Empresa</h4>
             <ul className="footer-links">
-              <li><a href="/sobre" className="footer-link">Sobre nós</a></li>
-              <li><a href="#recursos" onClick={(e) => handleScrollTo(e, 'recursos')} className="footer-link">Recursos</a></li>
-              <li><a href="/contato" className="footer-link">Contato</a></li>
+              <li>
+                <button type="button" onClick={() => onNavigate('history')} className="footer-link">
+                  Sobre nós
+                </button>
+              </li>
+              <li>
+                <a href="/blog" className="footer-link">
+                  Blog de Engenharia
+                </a>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('contact')} className="footer-link">
+                  Contato
+                </button>
+              </li>
             </ul>
           </div>
 
-          {/* Col 3: Produto */}
-          <div>
-            <h4 className="footer-col-title">Produto</h4>
-            <ul className="footer-links">
-              <li><a href="/calculadoras" className="footer-link" style={{ color: 'var(--color-primary)' }}>Calculadoras Gratuitas</a></li>
-              <li><a href="/blog" className="footer-link" style={{ color: 'var(--color-primary)' }}>Blog de Engenharia</a></li>
-              <li><a href="#recursos" onClick={(e) => handleScrollTo(e, 'recursos')} className="footer-link">Gestão Financeira</a></li>
-              <li><a href="#biblioteca" onClick={(e) => handleScrollTo(e, 'biblioteca')} className="footer-link">Biblioteca Técnica</a></li>
-              <li><a href="#demonstracao" onClick={(e) => handleScrollTo(e, 'demonstracao')} className="footer-link">Demonstração</a></li>
-            </ul>
-          </div>
-
-          {/* Col 4: Suporte */}
+          {/* Col 4: Suporte & Legal */}
           <div>
             <h4 className="footer-col-title">Suporte</h4>
             <ul className="footer-links">
-              <li><a href="#faq" onClick={(e) => handleScrollTo(e, 'faq')} className="footer-link">FAQ</a></li>
-              <li><button onClick={onLogin} className="footer-link">Central de Ajuda</button></li>
-              <li><a href="/privacidade" className="footer-link">Política de Privacidade</a></li>
-              <li><a href="/termos" className="footer-link">Termos de Uso</a></li>
+              <li>
+                <a href="#como-funciona" onClick={(e) => handleScrollTo(e, 'como-funciona')} className="footer-link">
+                  Perguntas Frequentes
+                </a>
+              </li>
+              <li>
+                <button type="button" onClick={onLogin} className="footer-link">
+                  Entrar no App
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('privacy')} className="footer-link">
+                  Política de Privacidade
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('terms')} className="footer-link">
+                  Termos de Uso
+                </button>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p>© {currentYear} CentralObra. Todos os direitos reservados.</p>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#A3A3A3', fontSize: '14px', marginTop: '8px' }}>
-            Feito com dedicação para a construção civil.
-          </div>
+          <p>Feito para quem constrói com precisão.</p>
         </div>
       </div>
     </footer>

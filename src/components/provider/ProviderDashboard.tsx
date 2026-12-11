@@ -243,8 +243,8 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
           <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-main)', marginBottom: 20 }}>Insights</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 32 }}>
             {insights.map(insight => (
-              <div key={insight.id} style={{ 
-                padding: 16, borderRadius: 16, backgroundColor: 'var(--bg-base)', 
+              <div key={insight.id} className="glass-panel" style={{ 
+                padding: 16, borderRadius: 16, 
                 borderLeft: `4px solid ${insight.type === 'delayed' ? '#EF4444' : '#3B82F6'}`,
                 display: 'flex', gap: 12, alignItems: 'center'
               }}>
@@ -262,7 +262,7 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
       {/* MINHA EMPRESA - SUPER CARD */}
       <h2 style={{ fontSize: 24, fontWeight: 800, color: 'var(--text-main)', marginBottom: 20 }}>Minha Empresa</h2>
       
-      <div style={{ backgroundColor: 'var(--bg-base)', borderRadius: 24, padding: 24, border: '1px solid var(--border-subtle)', marginBottom: 32, boxShadow: '0 4px 20px rgba(0,0,0,0.05)' }}>
+      <div className="glass-panel" style={{ borderRadius: 24, padding: 24, marginBottom: 32 }}>
         
         {/* ATALHOS REAIS */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, marginBottom: 24 }}>
@@ -286,25 +286,25 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
 
         {/* ESTATÍSTICAS INTEGRADAS */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-          <div style={{ backgroundColor: 'var(--bg-body)', padding: 16, borderRadius: 16 }}>
+          <div className="metric-tile" style={{ padding: 16, borderRadius: 16 }}>
             <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Serviços Ativos</div>
-            <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-main)' }}>{servicesCount}</div>
+            <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>{servicesCount}</div>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-body)', padding: 16, borderRadius: 16 }}>
+          <div className="metric-tile" style={{ padding: 16, borderRadius: 16 }}>
             <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Clientes Ativos</div>
-            <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--color-primary)' }}>{activeClientsCount}</div>
+            <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--color-primary)', fontVariantNumeric: 'tabular-nums' }}>{activeClientsCount}</div>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-body)', padding: 16, borderRadius: 16 }}>
+          <div className="metric-tile" style={{ padding: 16, borderRadius: 16 }}>
             <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Orçamento (Mês)</div>
-            <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)' }}>{fmt(monthlyQuotes)}</div>
+            <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>{fmt(monthlyQuotes)}</div>
             <div style={{ fontSize: 11, color: 'var(--color-success)', marginTop: 4 }}>{conversionRate}% aprovadas</div>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-body)', padding: 16, borderRadius: 16 }}>
+          <div className="metric-tile" style={{ padding: 16, borderRadius: 16 }}>
             <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Faturamento (Mês)</div>
-            <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)' }}>{fmt(receivedBilling)}</div>
+            <div style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>{fmt(receivedBilling)}</div>
             <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>Prev: {fmt(expectedBilling)}</div>
           </div>
-          <div style={{ backgroundColor: 'var(--bg-body)', padding: 16, borderRadius: 16, gridColumn: 'span 2' }}>
+          <div className="metric-tile" style={{ padding: 16, borderRadius: 16, gridColumn: 'span 2' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>Próximos Atendimentos</div>
@@ -320,7 +320,7 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
       <h2 style={{ fontSize: 20, fontWeight: 800, color: 'var(--text-main)', marginBottom: 16 }}>Agenda</h2>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 32 }}>
         {nextAppointments.length > 0 ? nextAppointments.map((app, idx) => (
-          <div key={idx} style={{ padding: 16, borderRadius: 16, backgroundColor: 'var(--bg-base)', borderLeft: '4px solid #F59E0B' }} onClick={() => onNavigate('agenda-completa')}>
+          <div key={idx} className="glass-panel" style={{ padding: 16, borderRadius: 16, borderLeft: '4px solid #F59E0B' }} onClick={() => onNavigate('agenda-completa')}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <p style={{ margin: 0, fontWeight: 700, fontSize: 14 }}>{app.title}</p>
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>
@@ -330,7 +330,7 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
             {app.clientName && <p style={{ margin: '4px 0 0 0', fontSize: 13, color: 'var(--text-muted)' }}>Cliente: {app.clientName}</p>}
           </div>
         )) : (
-          <div style={{ padding: 20, textAlign: 'center', backgroundColor: 'var(--bg-base)', borderRadius: 16, border: '1px dashed var(--border-subtle)' }} onClick={() => onNavigate('agenda-completa')}>
+          <div className="glass-panel" style={{ padding: 20, textAlign: 'center', borderRadius: 16 }} onClick={() => onNavigate('agenda-completa')}>
              <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>Sem agendamentos próximos.</p>
           </div>
         )}
@@ -343,15 +343,15 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 32 }}>
         {latestQuotes.length > 0 ? latestQuotes.map(q => (
-          <div key={q.id} style={{ padding: 16, borderRadius: 16, backgroundColor: 'var(--bg-base)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div key={q.id} className="glass-panel" style={{ padding: 16, borderRadius: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
               <p style={{ margin: 0, fontWeight: 700, fontSize: 14 }}>{q.clientName || 'Cliente'}</p>
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{q.status}</span>
             </div>
-            <div style={{ fontWeight: 800, color: 'var(--text-main)' }}>{fmt(q.totalValue || q.value || 0)}</div>
+            <div style={{ fontWeight: 800, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>{fmt(q.totalValue || q.value || 0)}</div>
           </div>
         )) : (
-          <div style={{ padding: 20, textAlign: 'center', backgroundColor: 'var(--bg-base)', borderRadius: 16, border: '1px dashed var(--border-subtle)' }} onClick={() => onNavigate('orcamentos')}>
+          <div className="glass-panel" style={{ padding: 20, textAlign: 'center', borderRadius: 16 }} onClick={() => onNavigate('orcamentos')}>
              <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>Nenhum orçamento recente.</p>
           </div>
         )}
@@ -364,15 +364,15 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 32 }}>
         {latestReceipts.length > 0 ? latestReceipts.map(r => (
-          <div key={r.id} style={{ padding: 16, borderRadius: 16, backgroundColor: 'var(--bg-base)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderLeft: `4px solid ${r.status === 'Recebido' ? '#10B981' : r.status === 'Vencido' ? '#EF4444' : '#F59E0B'}` }}>
+          <div key={r.id} className="glass-panel" style={{ padding: 16, borderRadius: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderLeft: `4px solid ${r.status === 'Recebido' ? '#10B981' : r.status === 'Vencido' ? '#EF4444' : '#F59E0B'}` }}>
             <div>
               <p style={{ margin: 0, fontWeight: 700, fontSize: 14 }}>{r.description || 'Recebimento'}</p>
               <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{r.status}</span>
             </div>
-            <div style={{ fontWeight: 800, color: 'var(--text-main)' }}>{fmt(r.amount || 0)}</div>
+            <div style={{ fontWeight: 800, color: 'var(--text-main)', fontVariantNumeric: 'tabular-nums' }}>{fmt(r.amount || 0)}</div>
           </div>
         )) : (
-          <div style={{ padding: 20, textAlign: 'center', backgroundColor: 'var(--bg-base)', borderRadius: 16, border: '1px dashed var(--border-subtle)' }} onClick={() => onNavigate('recebimentos')}>
+          <div className="glass-panel" style={{ padding: 20, textAlign: 'center', borderRadius: 16 }} onClick={() => onNavigate('recebimentos')}>
              <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>Nenhum recebimento registrado.</p>
           </div>
         )}
@@ -385,7 +385,7 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 32 }}>
         {latestClients.length > 0 ? latestClients.map(c => (
-          <div key={c.id} style={{ padding: 16, borderRadius: 16, backgroundColor: 'var(--bg-base)', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div key={c.id} className="glass-panel" style={{ padding: 16, borderRadius: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: 'var(--color-primary-alpha)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
               {c.name ? c.name.charAt(0).toUpperCase() : 'C'}
             </div>
@@ -395,7 +395,7 @@ export function ProviderDashboard({ onNavigate }: { onNavigate: (page: string) =
             </div>
           </div>
         )) : (
-          <div style={{ padding: 20, textAlign: 'center', backgroundColor: 'var(--bg-base)', borderRadius: 16, border: '1px dashed var(--border-subtle)' }} onClick={() => onNavigate('clientes')}>
+          <div className="glass-panel" style={{ padding: 20, textAlign: 'center', borderRadius: 16 }} onClick={() => onNavigate('clientes')}>
              <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>Nenhum cliente cadastrado.</p>
           </div>
         )}

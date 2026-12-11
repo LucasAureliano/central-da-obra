@@ -1,48 +1,102 @@
-﻿import React from 'react';
+﻿import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react';
 
-export function SEOArticleBlock() {
+interface SEOArticleBlockProps {
+  onRegister?: () => void;
+}
+
+export function SEOArticleBlock({ onRegister }: SEOArticleBlockProps) {
   return (
-    <section style={{ padding: '80px 20px', backgroundColor: 'var(--bg-base)', borderTop: '1px solid var(--border-subtle)', position: 'relative', zIndex: 1 }}>
-      <div style={{ maxWidth: 800, margin: '0 auto', color: 'var(--text-main)', lineHeight: 1.8, fontSize: '1rem' }}>
-        <h2 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '24px', color: 'var(--color-primary)' }}>
-          Gestão de Obras e Orçamentos da Construção Civil
-        </h2>
-        
-        <p style={{ marginBottom: '16px' }}>
-          O setor da construção civil está passando por uma revolução tecnológica profunda. O gerenciamento tradicional de canteiros de obras — dependente de anotações em papel, planilhas dispersas e falta de comunicação em tempo real — não é mais suficiente para garantir a lucratividade e o cumprimento dos cronogramas. A <strong>CentralObra</strong> surge como uma plataforma unificada e inteligente para solucionar os principais gargalos enfrentados por arquitetos, engenheiros, mestres de obras e construtoras em todo o Brasil.
-        </p>
+    <section className="landing-section" style={{ paddingTop: 24, paddingBottom: 72 }}>
+      <div className="landing-container">
+        {/* Final Conversion CTA Card */}
+        <div
+          className="landing-card"
+          style={{
+            padding: '44px 28px',
+            textAlign: 'center',
+            alignItems: 'center',
+            background:
+              'radial-gradient(ellipse 80% 70% at 50% 0%, rgba(255, 107, 0, 0.16), transparent 65%), var(--surface-card-bg)',
+            borderColor: 'rgba(255, 107, 0, 0.28)',
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '5px 12px',
+              borderRadius: 999,
+              backgroundColor: 'rgba(255, 107, 0, 0.14)',
+              color: '#FF6B00',
+              fontSize: 12,
+              fontWeight: 700,
+              marginBottom: 16,
+            }}
+          >
+            <Sparkles size={13} /> Pronto para começar
+          </span>
 
-        <h3 style={{ fontSize: '1.5rem', fontWeight: 700, margin: '32px 0 16px', color: 'var(--text-main)' }}>
-          A Importância do Cálculo Exato de Materiais
-        </h3>
-        
-        <p style={{ marginBottom: '16px' }}>
-          O desperdício de materiais pode representar até 8% do custo total de um empreendimento imobiliário, de acordo com as diretrizes e estudos do setor. Nossas calculadoras interativas permitem projetar o consumo de cimento, areia, brita (traços de concreto), assentamento de alvenaria e revestimentos (pisos e tintas) com base nas normas da <em>Associação Brasileira de Normas Técnicas (ABNT)</em> e nas tabelas TCPO e SINAPI.
-        </p>
+          <h2
+            className="landing-section-title"
+            style={{ maxWidth: 620, margin: '0 auto 12px auto', fontSize: 'clamp(26px, 4vw, 38px)' }}
+          >
+            Comece sua próxima obra com <span className="text-gradient">precisão total</span>
+          </h2>
 
-        <p style={{ marginBottom: '16px' }}>
-          Isso significa que, antes mesmo da concretagem ou da pintura, o profissional pode obter a quantificação exata dos insumos necessários. Um planejamento de excelência mitiga os riscos de superfaturamento e paralisação dos serviços devido à falta repentina de estoques no canteiro de obras.
-        </p>
+          <p className="landing-section-subtitle" style={{ marginBottom: 28 }}>
+            Crie sua conta gratuita em segundos e tenha calculadoras, orçamentos e IA sempre à mão.
+          </p>
 
-        <h3 style={{ fontSize: '1.5rem', fontWeight: 700, margin: '32px 0 16px', color: 'var(--text-main)' }}>
-          Acompanhamento de Obras em Tempo Real e Diário Técnico
-        </h3>
-        
-        <p style={{ marginBottom: '16px' }}>
-          O Diário de Obra (RDO - Relatório Diário de Obra) é um documento legal fundamental para o registro de ocorrências climáticas, alocação de mão de obra (pedreiros, serventes, carpinteiros, armadores) e medições de atividades diárias. Manter um RDO organizado protege a construtora contra litígios trabalhistas e validações de contratos de prestação de serviços. A plataforma da CentralObra digitaliza e automatiza a coleta desses dados, conectando as frentes de serviço diretamente com a engenharia no escritório, eliminando o retrabalho de digitação.
-        </p>
-        
-        <h3 style={{ fontSize: '1.5rem', fontWeight: 700, margin: '32px 0 16px', color: 'var(--text-main)' }}>
-          Gestão Financeira, Planejamento e Inteligência Artificial
-        </h3>
+          <button
+            type="button"
+            onClick={onRegister}
+            className="btn-landing-primary"
+            style={{ padding: '0 32px', height: 50, fontSize: 16 }}
+          >
+            Criar Conta Grátis <ArrowRight size={18} />
+          </button>
+        </div>
 
-        <p style={{ marginBottom: '16px' }}>
-          Além do controle físico, a integração financeira (contas a pagar, contas a receber, centro de custos, fluxo de caixa e cotação de fornecedores) transforma a obra em um verdadeiro centro de lucro. Nossa Inteligência Artificial atua como um braço direito do orçamentista, sugerindo equalizações de propostas e oferecendo respostas rápidas a dúvidas sobre práticas construtivas e leitura de projetos elétricos, hidráulicos e estruturais.
-        </p>
-
-        <p style={{ marginBottom: '0' }}>
-          Explore nosso hub de ferramentas, bibliotecas técnicas, índices da construção (CUB e INCC), painéis de produtividade e relatórios profissionais. Ao adotar o software correto, a eficiência do ciclo construtivo é ampliada, entregando projetos pontuais, duráveis e dentro da estimativa de custo base, promovendo sustentabilidade e alta performance técnica.
-        </p>
+        {/* Collapsible Technical Overview (Zero clutter by default, SEO-indexed) */}
+        <details
+          style={{
+            maxWidth: 780,
+            margin: '28px auto 0 auto',
+            padding: '14px 20px',
+            borderRadius: 16,
+            background: 'var(--surface-tile-bg)',
+            border: '1px solid var(--surface-tile-border)',
+            color: 'var(--text-muted)',
+            fontSize: 13.5,
+          }}
+        >
+          <summary
+            style={{
+              cursor: 'pointer',
+              fontWeight: 600,
+              color: 'var(--text-main)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              listStyle: 'none',
+            }}
+          >
+            <span>Sobre a metodologia CentralObra (ABNT, SINAPI, TCPO e RDO)</span>
+            <ChevronDown size={16} />
+          </summary>
+          <div style={{ marginTop: 14, lineHeight: 1.7 }}>
+            <p style={{ margin: '0 0 10px 0' }}>
+              A <strong>CentralObra</strong> integra calculadoras baseadas nas normas da ABNT (como NBR 5410 e NBR
+              6118), composições TCPO/SINAPI, Relatório Diário de Obra (RDO) e controle financeiro por centro de
+              custos para proprietários, eletricistas, arquitetos, engenheiros e construtoras.
+            </p>
+            <p style={{ margin: 0 }}>
+              O cálculo exato de concreto, alvenaria, revestimentos e fiação reduz desperdícios de até 8% no canteiro e
+              mantém o cronograma físico-financeiro alinhado do projeto à entrega das chaves.
+            </p>
+          </div>
+        </details>
       </div>
     </section>
   );

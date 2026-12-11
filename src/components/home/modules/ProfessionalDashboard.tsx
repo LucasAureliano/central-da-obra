@@ -53,14 +53,14 @@ function CRMBusinessWidget({ onNavigate }: { onNavigate: (tab: string) => void }
       className="glass-panel"
       style={{ padding: 20, borderRadius: 24, marginBottom: 24, border: '1px solid rgba(59, 130, 246, 0.2)' }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-          <Users size={18} color="#3B82F6" />
-          Funil de Negócios (CRM)
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+        <h3 style={{ fontSize: 16, fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: 8, margin: 0, minWidth: 0 }}>
+          <Users size={18} color="#3B82F6" style={{ flexShrink: 0 }} />
+          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>Funil de Negócios (CRM)</span>
         </h3>
         <button
           onClick={() => onNavigate('crm')}
-          style={{ background: 'none', border: 'none', color: '#3B82F6', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
+          style={{ background: 'none', border: 'none', color: '#3B82F6', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0 }}
         >
           Ver Todos <ChevronRight size={14} />
         </button>
@@ -68,7 +68,7 @@ function CRMBusinessWidget({ onNavigate }: { onNavigate: (tab: string) => void }
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {/* Leads */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'var(--bg-elevated)', padding: 12, borderRadius: 14 }}>
+        <div className="metric-tile" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 12, borderRadius: 14 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: 'rgba(245, 158, 11, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Users size={16} color="#F59E0B" />
@@ -78,11 +78,11 @@ function CRMBusinessWidget({ onNavigate }: { onNavigate: (tab: string) => void }
               <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Rascunho e Negociação</span>
             </div>
           </div>
-          <span style={{ fontSize: 14, fontWeight: 900, color: '#F59E0B' }}>{stats.leads}</span>
+          <span style={{ fontSize: 14, fontWeight: 900, color: '#F59E0B', fontVariantNumeric: 'tabular-nums' }}>{stats.leads}</span>
         </div>
 
         {/* Orçamentos */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'var(--bg-elevated)', padding: 12, borderRadius: 14 }}>
+        <div className="metric-tile" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 12, borderRadius: 14 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: 'rgba(59, 130, 246, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <FileText size={16} color="#3B82F6" />
@@ -92,11 +92,11 @@ function CRMBusinessWidget({ onNavigate }: { onNavigate: (tab: string) => void }
               <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Enviados / Aguardando</span>
             </div>
           </div>
-          <span style={{ fontSize: 14, fontWeight: 900, color: '#3B82F6' }}>{stats.orcamentos}</span>
+          <span style={{ fontSize: 14, fontWeight: 900, color: '#3B82F6', fontVariantNumeric: 'tabular-nums' }}>{stats.orcamentos}</span>
         </div>
 
         {/* Obras Ativas */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'var(--bg-elevated)', padding: 12, borderRadius: 14 }}>
+        <div className="metric-tile" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: 12, borderRadius: 14 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <HardHat size={16} color="#10B981" />
@@ -106,7 +106,7 @@ function CRMBusinessWidget({ onNavigate }: { onNavigate: (tab: string) => void }
               <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Execução em andamento</span>
             </div>
           </div>
-          <span style={{ fontSize: 14, fontWeight: 900, color: '#10B981' }}>{stats.ativas}</span>
+          <span style={{ fontSize: 14, fontWeight: 900, color: '#10B981', fontVariantNumeric: 'tabular-nums' }}>{stats.ativas}</span>
         </div>
       </div>
     </motion.div>
@@ -142,7 +142,7 @@ function MeasurementWidget({ onNavigate }: { onNavigate: (tab: string) => void }
         Registre o quanto você já executou de cada serviço para solicitar a parcela de pagamento do cliente.
       </p>
 
-      <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <Percent size={18} color="#10B981" />
           <div>
@@ -183,8 +183,9 @@ function PortfolioWidget({ onNavigate }: { onNavigate: (tab: string) => void }) 
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
         <button
+          className="metric-tile"
           onClick={() => onNavigate('portfolio')}
-          style={{ padding: 14, borderRadius: 14, backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, cursor: 'pointer' }}
+          style={{ padding: 14, borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, cursor: 'pointer' }}
         >
           <div style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: 'rgba(236, 72, 153, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Camera size={14} color="#EC4899" />
@@ -196,8 +197,9 @@ function PortfolioWidget({ onNavigate }: { onNavigate: (tab: string) => void }) 
         </button>
 
         <button
+          className="metric-tile"
           onClick={() => onNavigate('novo-orcamento')}
-          style={{ padding: 14, borderRadius: 14, backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, cursor: 'pointer' }}
+          style={{ padding: 14, borderRadius: 14, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 6, cursor: 'pointer' }}
         >
           <div style={{ width: 28, height: 28, borderRadius: 8, backgroundColor: 'rgba(245, 158, 11, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <FileOutput size={14} color="#F59E0B" />

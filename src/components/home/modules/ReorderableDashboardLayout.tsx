@@ -114,7 +114,7 @@ export function ReorderableDashboardLayout({ defaultOrder, renderWidget, widgetN
         </motion.div>
       )}
 
-      <div style={{ marginTop: 32, padding: 20, backgroundColor: 'var(--bg-glass)', borderRadius: 16, border: '1px solid var(--border-light)' }}>
+      <div className="glass-panel" style={{ marginTop: 32, padding: 20, borderRadius: 20 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
           <Settings size={20} color="var(--color-primary)" />
           <h4 style={{ fontSize: 16, fontWeight: 700, color: 'var(--text-main)' }}>Personalize sua tela</h4>

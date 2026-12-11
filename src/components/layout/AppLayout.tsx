@@ -25,10 +25,12 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   activeRole
 }) => {
   return (
-    <div style={{ display: 'flex', flexDirection: 'row', flex: 1, position: 'relative', height: '100%', overflow: 'hidden' }}>
+    <div style={{ display: 'flex', flexDirection: 'row', flex: 1, position: 'relative', height: '100%', overflow: 'hidden', background: 'var(--bg-gradient-app)' }}>
+      {/* Architectural Blueprint Ambient Layer */}
+      <div className="app-ambient-backdrop" aria-hidden="true" />
       
       {/* Desktop Sidebar Navigation */}
-      <aside className="sidebar-nav glass-panel" style={{ height: '100%', overflow: 'hidden' }}>
+      <aside className="sidebar-nav glass-panel" style={{ height: '100%', overflow: 'hidden', position: 'relative', zIndex: 2 }}>
         <div style={{ padding: '24px 20px', borderBottom: '1px solid var(--border-subtle)', marginBottom: 16 }}>
           <CustomLogo theme={theme} />
         </div>
@@ -98,7 +100,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
 
         </div>
 
-        <div style={{ padding: 20, borderTop: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
+        <div style={{ padding: 16, borderTop: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0, background: 'var(--surface-tile-bg)' }}>
           <div style={{ 
             width: 32, 
             height: 32, 
@@ -122,7 +124,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
       </aside>
 
       {/* Main Content Container (Header + Content + Bottom Nav) */}
-      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, height: '100%', overflow: 'hidden' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', flex: 1, height: '100%', overflow: 'hidden', position: 'relative', zIndex: 1 }}>
         
         <GlobalHeader 
           theme={theme} 

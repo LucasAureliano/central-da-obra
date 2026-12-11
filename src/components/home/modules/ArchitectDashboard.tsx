@@ -35,16 +35,18 @@ function InteriorDesignWidget({ onNavigate }: { onNavigate: (tab: string) => voi
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
         <button
+          className="metric-tile"
           onClick={() => onNavigate('studio-interiores')}
-          style={{ padding: 12, borderRadius: 14, backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', textAlign: 'left', cursor: 'pointer' }}
+          style={{ padding: 12, borderRadius: 14, textAlign: 'left', cursor: 'pointer' }}
         >
           <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Inspirações</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Projetos em alta</span>
         </button>
 
         <button
+          className="metric-tile"
           onClick={() => onNavigate('studio-interiores')}
-          style={{ padding: 12, borderRadius: 14, backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)', textAlign: 'left', cursor: 'pointer' }}
+          style={{ padding: 12, borderRadius: 14, textAlign: 'left', cursor: 'pointer' }}
         >
           <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Moodboards</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Materiais e cores</span>
@@ -75,7 +77,7 @@ function EngineeringProjectsWidget({ onNavigate }: { onNavigate: (tab: string) =
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12 }}>
         {/* Luminotécnico */}
-        <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ backgroundColor: 'rgba(245, 158, 11, 0.1)', padding: 8, borderRadius: 10 }}>
               <Lightbulb size={20} color="#F59E0B" />
@@ -89,7 +91,7 @@ function EngineeringProjectsWidget({ onNavigate }: { onNavigate: (tab: string) =
         </div>
 
         {/* Elétrico */}
-        <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ backgroundColor: 'rgba(234, 179, 8, 0.1)', padding: 8, borderRadius: 10 }}>
               <Zap size={20} color="#EAB308" />
@@ -103,7 +105,7 @@ function EngineeringProjectsWidget({ onNavigate }: { onNavigate: (tab: string) =
         </div>
 
         {/* Hidráulico */}
-        <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ backgroundColor: 'rgba(14, 165, 233, 0.1)', padding: 8, borderRadius: 10 }}>
               <Droplet size={20} color="#0EA5E9" />
@@ -173,7 +175,7 @@ function SiteVisitsWidget({ onNavigate }: { onNavigate: (tab: string) => void })
         </button>
       </div>
 
-      <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Visitas Técnicas & Laudos PDF</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Registro de campo e relatórios técnicos</span>
@@ -211,7 +213,7 @@ function InspectionsWidget({ onNavigate }: { onNavigate: (tab: string) => void }
         </button>
       </div>
 
-      <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Checklist por Disciplina</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Fundação, estrutura, acabamento e instalações</span>

@@ -60,12 +60,12 @@ export function CalculatorsCentralWidget({ onNavigate }: CalculatorsCentralWidge
         {shortcuts.map((calc) => (
           <motion.button
             key={calc.id}
+            className="metric-tile"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => onNavigate('calculos', calc.id)}
             style={{
               display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px',
-              backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-subtle)',
               borderRadius: 16, cursor: 'pointer', textAlign: 'left'
             }}
           >

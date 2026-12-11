@@ -4,25 +4,30 @@ import { ChevronDown, MessageCircle } from 'lucide-react';
 
 const faqs = [
   {
-    question: "O aplicativo funciona sem internet (offline)?",
-    answer: "Sim! A CentralObra foi desenvolvida com suporte total offline (Progressive Web App). Você pode realizar cálculos, consultar normas e adicionar notas enquanto estiver no canteiro sem sinal. Assim que reconectar, seus dados serão sincronizados com a nuvem automaticamente."
+    question: 'O aplicativo funciona sem internet no canteiro?',
+    answer:
+      'Sim. A CentralObra possui suporte offline (PWA) para você calcular materiais, consultar normas e registrar notas mesmo sem sinal, sincronizando ao reconectar.',
   },
   {
-    question: "Preciso pagar para usar as calculadoras de materiais?",
-    answer: "As calculadoras básicas de materiais são gratuitas. Oferecemos um plano Premium que libera funcionalidades avançadas de gestão financeira, relatórios analíticos, exportação em PDF e acesso ilimitado à biblioteca técnica."
+    question: 'Preciso pagar para usar as calculadoras de materiais?',
+    answer:
+      'Não. As calculadoras técnicas e o dimensionador de fios NBR 5410 estão liberados gratuitamente; os planos pagos desbloqueiam múltiplas obras, PDF White-Label e IA avançada.',
   },
   {
-    question: "As normas (NBRs) estão atualizadas?",
-    answer: "Trabalhamos constantemente para manter a nossa base de dados alinhada com as publicações mais recentes da ABNT. Além disso, as calculadoras incorporam regras de melhores práticas e taxas de perda/desperdício reais do mercado."
+    question: 'As normas técnicas (NBR) estão atualizadas?',
+    answer:
+      'Sim. Mantemos as regras de alvenaria, concreto, instalações elétricas (NBR 5410) e índices SINAPI/TCPO atualizados com margens reais de obra.',
   },
   {
-    question: "Posso compartilhar um orçamento com meu cliente?",
-    answer: "Sim, no plano Premium você pode gerar relatórios e orçamentos em PDF com a sua logomarca, formatados de maneira profissional e prontos para envio direto via WhatsApp ou E-mail."
+    question: 'Posso enviar orçamentos em PDF com minha logomarca?',
+    answer:
+      'Sim. Nos planos pagos você gera propostas profissionais e relatórios técnicos em PDF personalizados para envio imediato por WhatsApp ou e-mail.',
   },
   {
-    question: "Meus dados financeiros estão seguros?",
-    answer: "Nossa infraestrutura utiliza os mesmos protocolos de criptografia e segurança de grandes bancos (Firebase/Google Cloud), garantindo que apenas você e as pessoas que você autorizar tenham acesso aos números da sua obra."
-  }
+    question: 'Meus dados financeiros ficam seguros?',
+    answer:
+      'Sim. Utilizamos criptografia e infraestrutura Google Cloud/Firebase com controle de acesso individual por usuário e obra compartilhada.',
+  },
 ];
 
 export function FaqSection() {
@@ -33,41 +38,34 @@ export function FaqSection() {
   };
 
   return (
-    <section className="landing-section">
+    <section className="landing-section" id="faq">
       <div className="landing-container">
-        <motion.div 
+        <motion.div
           className="section-header"
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h2 className="landing-section-title">Perguntas <span className="text-gradient">Frequentes</span></h2>
-          <p className="landing-section-subtitle">Tire suas principais dúvidas sobre o aplicativo.</p>
+          <h2 className="landing-section-title">
+            Perguntas <span className="text-gradient">Frequentes</span>
+          </h2>
+          <p className="landing-section-subtitle">Respostas diretas sobre como a plataforma funciona.</p>
         </motion.div>
 
         <div className="faq-list">
           {faqs.map((faq, index) => (
-            <motion.div 
-              key={index} 
-              className="faq-item"
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
-            >
-              <button 
-                className="faq-question"
-                onClick={() => toggleOpen(index)}
-              >
+            <div key={faq.question} className="faq-item">
+              <button type="button" className="faq-question" onClick={() => toggleOpen(index)}>
                 <span>{faq.question}</span>
-                <ChevronDown 
-                  size={20} 
-                  style={{ 
+                <ChevronDown
+                  size={18}
+                  style={{
+                    flexShrink: 0,
                     transform: openIndex === index ? 'rotate(180deg)' : 'rotate(0deg)',
-                    transition: 'transform 0.3s ease',
-                    color: openIndex === index ? 'var(--color-primary)' : 'var(--text-muted)'
-                  }} 
+                    transition: 'transform 0.25s ease',
+                    color: openIndex === index ? 'var(--color-primary)' : 'var(--text-muted)',
+                  }}
                 />
               </button>
               <AnimatePresence>
@@ -76,29 +74,23 @@ export function FaqSection() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ type: "spring", bounce: 0, duration: 0.4 }}
+                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                     style={{ overflow: 'hidden' }}
                   >
                     <p className="faq-answer">{faq.answer}</p>
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        <motion.div 
-          style={{ textAlign: 'center', marginTop: 48 }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ type: "spring", bounce: 0, duration: 0.4 }}
-        >
-          <p style={{ color: 'var(--text-muted)', marginBottom: 16 }}>Ainda tem dúvidas?</p>
+        <div style={{ textAlign: 'center', marginTop: 36 }}>
+          <p style={{ color: 'var(--text-muted)', marginBottom: 14, fontSize: 14.5 }}>Ainda tem alguma dúvida?</p>
           <a href="mailto:contato@centralobra.com.br" className="btn-landing-secondary">
-            Fale com a nossa equipe <MessageCircle size={18} />
+            Fale com a equipe <MessageCircle size={17} />
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

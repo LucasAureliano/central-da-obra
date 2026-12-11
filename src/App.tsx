@@ -315,6 +315,7 @@ function App() {
       <>
         <LandingPage 
           theme={theme}
+          onToggleTheme={toggleTheme}
           onLogin={() => {
             setAuthView('login');
             openAuthModal();

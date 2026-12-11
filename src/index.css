@@ -4,12 +4,12 @@
 
 
 :root {
-  /* Dark Mode Default (Premium Dark) */
-  --bg-base: #0d0e12;
-  --bg-surface: #161821;
-  --bg-surface-solid: #1c1e28;
-  --bg-glass: rgba(22, 24, 33, 0.95);
-  --bg-elevated: #212430;
+  /* Dark Mode Default ("Architectural Blueprint Obsidian") */
+  --bg-base: #090C14;
+  --bg-surface: #121726;
+  --bg-surface-solid: #161C2D;
+  --bg-glass: rgba(18, 23, 38, 0.72);
+  --bg-elevated: #1B2337;
   
   --color-primary: #FF6B00;
   --color-primary-hover: #E66000;
@@ -26,16 +26,23 @@
   --bg-input-glass-hover: rgba(255, 255, 255, 0.06);
   --bg-card-glass: rgba(255, 255, 255, 0.01);
   --bg-card-glass-hover: rgba(255, 255, 255, 0.04);
+
+  --surface-card-bg: linear-gradient(155deg, rgba(28, 35, 52, 0.78) 0%, rgba(15, 20, 32, 0.88) 100%);
+  --surface-card-border: rgba(255, 255, 255, 0.09);
+  --surface-card-highlight: rgba(255, 255, 255, 0.11);
+  --surface-tile-bg: rgba(255, 255, 255, 0.035);
+  --surface-tile-border: rgba(255, 255, 255, 0.07);
+  --blueprint-grid-color: rgba(148, 163, 184, 0.045);
   
   --shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.5);
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
-  --shadow-card-hover: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 20px 44px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 107, 0, 0.22);
   --color-primary-glow: rgba(255, 107, 0, 0.35);
   --border-glow: rgba(255, 107, 0, 0.25);
-  --bg-gradient-app: radial-gradient(at 0% 0%, rgba(255, 107, 0, 0.09) 0px, transparent 50%),
-                     radial-gradient(at 100% 15%, rgba(59, 130, 246, 0.08) 0px, transparent 45%),
-                     radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.06) 0px, transparent 55%),
-                     linear-gradient(180deg, #0e1017 0%, #08090c 100%);
+  --bg-gradient-app: radial-gradient(ellipse 65% 50% at 8% 0%, rgba(255, 107, 0, 0.14) 0%, transparent 60%),
+                     radial-gradient(ellipse 60% 50% at 95% 12%, rgba(59, 130, 246, 0.13) 0%, transparent 58%),
+                     radial-gradient(ellipse 55% 45% at 50% 100%, rgba(16, 185, 129, 0.07) 0%, transparent 60%),
+                     linear-gradient(165deg, #0D1220 0%, #090C14 55%, #0C101B 100%);
   
   /* Status */
   --color-success: #10B981;
@@ -47,18 +54,18 @@
 }
 
 [data-theme='light'] {
-  --bg-base: #F7F8F9;
+  --bg-base: #F3F6FB;
   --bg-surface: #FFFFFF;
   --bg-surface-solid: #FFFFFF;
-  --bg-glass: rgba(255, 255, 255, 0.95);
-  --bg-elevated: #F0F2F4;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-elevated: #EDF2F8;
   
   --color-primary: #FF6B00;
   --color-primary-hover: #E66000;
   --color-primary-alpha: rgba(255, 107, 0, 0.1);
   
-  --text-main: #111827;
-  --text-muted: #6B7280;
+  --text-main: #0F172A;
+  --text-muted: #526075;
   --text-inverse: #FFFFFF;
   
   --border-subtle: rgba(0, 0, 0, 0.06);
@@ -68,16 +75,23 @@
   --bg-input-glass-hover: rgba(0, 0, 0, 0.06);
   --bg-card-glass: rgba(0, 0, 0, 0.01);
   --bg-card-glass-hover: rgba(0, 0, 0, 0.04);
+
+  --surface-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 249, 253, 0.88) 100%);
+  --surface-card-border: rgba(15, 23, 42, 0.08);
+  --surface-card-highlight: rgba(255, 255, 255, 0.95);
+  --surface-tile-bg: rgba(15, 23, 42, 0.03);
+  --surface-tile-border: rgba(15, 23, 42, 0.07);
+  --blueprint-grid-color: rgba(15, 23, 42, 0.04);
   
   --shadow-elevated: 0 4px 24px rgba(0, 0, 0, 0.06);
-  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
-  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 10px 28px -8px rgba(15, 23, 42, 0.08);
+  --shadow-card-hover: 0 18px 40px -10px rgba(15, 23, 42, 0.13), 0 0 0 1px rgba(255, 107, 0, 0.2);
   --color-primary-glow: rgba(255, 107, 0, 0.25);
   --border-glow: rgba(255, 107, 0, 0.2);
-  --bg-gradient-app: radial-gradient(at 0% 0%, rgba(255, 107, 0, 0.06) 0px, transparent 50%),
-                     radial-gradient(at 100% 15%, rgba(59, 130, 246, 0.05) 0px, transparent 45%),
-                     radial-gradient(at 50% 100%, rgba(240, 243, 248, 0.8) 0px, transparent 55%),
-                     linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%);
+  --bg-gradient-app: radial-gradient(ellipse 65% 50% at 8% 0%, rgba(255, 107, 0, 0.07) 0%, transparent 60%),
+                     radial-gradient(ellipse 60% 50% at 95% 12%, rgba(59, 130, 246, 0.07) 0%, transparent 58%),
+                     radial-gradient(ellipse 55% 45% at 50% 100%, rgba(226, 232, 240, 0.65) 0%, transparent 60%),
+                     linear-gradient(165deg, #F4F7FC 0%, #E8EEF7 100%);
 }
 
 /* Base Styles */
@@ -258,13 +272,14 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Components */
 .card-premium {
-  background-color: var(--bg-glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--surface-card-bg);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
   border-radius: 24px;
   padding: 24px;
-  border: 1px solid var(--border-subtle);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  border: 1px solid var(--surface-card-border);
+  box-shadow: inset 0 1px 0 var(--surface-card-highlight), var(--shadow-card);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .card-premium-active {
@@ -1081,10 +1096,76 @@ h3, h4 {
   }
 /* 3D and Premium Effects */
 .glass-panel {
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  background: var(--bg-glass) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  background: var(--surface-card-bg) !important;
+  border: 1px solid var(--surface-card-border) !important;
+  box-shadow: inset 0 1px 0 var(--surface-card-highlight), var(--shadow-card);
+}
+
+.sidebar-nav.glass-panel {
+  border-radius: 0 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: 1px solid var(--border-subtle) !important;
+  box-shadow: none !important;
+}
+
+.mobile-header.glass-panel {
+  border-radius: 0 !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.bottom-nav.glass-panel {
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
   border-top: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+.app-ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(255, 107, 0, 0.10), transparent 40%),
+    radial-gradient(circle at 86% 22%, rgba(59, 130, 246, 0.10), transparent 44%),
+    linear-gradient(to right, var(--blueprint-grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--blueprint-grid-color) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+.metric-tile {
+  background: var(--surface-tile-bg);
+  border: 1px solid var(--surface-tile-border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.metric-tile:hover {
+  border-color: rgba(255, 107, 0, 0.24);
+}
+
+.wrap-heading {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-body,
+  .shader-glow-1,
+  .shader-glow-2,
+  .pulse-icon,
+  .skeleton {
+    animation: none !important;
+  }
 }
 
 .premium-hover {

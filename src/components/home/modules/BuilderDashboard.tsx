@@ -29,7 +29,7 @@ function OperationsCenterWidget({ onNavigate }: { onNavigate: (tab: string) => v
         </button>
       </div>
 
-      <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Comando Geral das Obras</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Indicadores em tempo real e mão de obra</span>
@@ -65,7 +65,7 @@ function CorporateFinanceWidget({ onNavigate }: { onNavigate: (tab: string) => v
         </button>
       </div>
 
-      <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>DRE por Centro de Custo</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Margem de lucro por obra e despesas</span>
@@ -101,7 +101,7 @@ function TeamsWidget({ onNavigate }: { onNavigate: (tab: string) => void }) {
         </button>
       </div>
 
-      <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Distribuição nos Canteiros</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Movimentação e cadastro de equipes</span>
@@ -137,7 +137,7 @@ function ProcurementWidget({ onNavigate }: { onNavigate: (tab: string) => void }
         </button>
       </div>
 
-      <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Fluxo em 6 Etapas</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Da solicitação até a conferência de insumos</span>
@@ -173,7 +173,7 @@ function BIWidget({ onNavigate }: { onNavigate: (tab: string) => void }) {
         </button>
       </div>
 
-      <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Avanço Físico x Financeiro</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Desempenho consolidado de obras</span>
@@ -209,7 +209,7 @@ function CorporateScheduleWidget({ onNavigate }: { onNavigate: (tab: string) => 
         </button>
       </div>
 
-      <div style={{ padding: 14, backgroundColor: 'var(--bg-elevated)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="metric-tile" style={{ padding: 14, borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
           <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-main)', display: 'block' }}>Reuniões, Concretagens e Compras</span>
           <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Cronograma executivo</span>
